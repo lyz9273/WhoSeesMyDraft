@@ -106,6 +106,10 @@ python whoseesmydraft.py --project D:\research\my-paper
 - 条款风险是对条款快照的人工评级，按默认状态评，不构成法律意见；以条款原文为准。
 - 检查的是设置有没有关，不监测实际网络流量。
 
+## 配套调研
+
+报告里的"条款风险"来自同一仓库的 [条款调研](research/)：逐条阅读了约 122 个 AI 产品（按版本拆成 166 行）的服务条款和隐私政策，以及 21 个会议、期刊、基金的审稿 AI 政策，每行附官方原文链接。完整报告是中文的，附英文摘要；数据有 CSV 和 JSON 两种格式，可以直接拿去用。
+
 ## 参与贡献
 
 欢迎补充工具、更正过时的设置项。规则是每个工具一个 JSON 文件，格式和核实要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。改动后运行测试：
@@ -116,4 +120,4 @@ python -m unittest discover -s tests -v
 
 ## 许可
 
-[MIT](LICENSE)。文中提到的产品名称和商标归各自所有者，本项目与它们没有关联。
+代码以 [MIT](LICENSE) 发布；[`research/`](research/) 里的报告和数据以 [CC BY 4.0](research/LICENSE) 发布。文中提到的产品名称和商标归各自所有者，本项目与它们没有关联。

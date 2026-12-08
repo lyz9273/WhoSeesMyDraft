@@ -118,6 +118,19 @@ class RuleFiles(unittest.TestCase):
             for r in rows:
                 self.assertIn(f'{r["service"]}|{r["tier"]}', tos["en"], f"缺英文译文: {ref}")
 
+    def test_terms_snapshot_matches_published_study(self):
+        """data/tos_rows.json（工具用）和 research/data/terms.json（公开的调研数据）必须一致。"""
+        study = json.loads((ROOT / "research" / "data" / "terms.json").read_text(encoding="utf-8"))
+        by_key = {f'{r["service"]}|{r["tier"]}': r for r in study["rows"]}
+        std = {"已核实", "部分核实", "次级来源", "未核实"}
+        self.assertTrue(all(r["verification"] in std for r in study["rows"]))
+        tos = w.load_tos()
+        self.assertEqual(tos["as_of"], study["as_of"])
+        for r in tos["rows"]:
+            key = f'{r["service"]}|{r["tier"]}'
+            self.assertIn(key, by_key, key)
+            self.assertEqual((r["risk_default"], r["risk_safe"]), (by_key[key]["risk_default"], by_key[key]["risk_safe_config"]), key)
+
     def test_validator_reports_planted_errors(self):
         tmp = Path(tempfile.mkdtemp(prefix="wsmd-rules-"))
         try:

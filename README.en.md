@@ -106,6 +106,10 @@ Trust the app. Apps rename settings between versions; each tool shows when its r
 - Terms risk is a manual rating of a terms snapshot (default state), not legal advice; the original terms prevail. Terms-tier names and notes were translated from a Chinese-language study.
 - It checks whether settings are off; it does not monitor actual network traffic.
 
+## Companion study
+
+The "terms risk" ratings come from the [terms study](research/) in this repository: a clause-by-clause reading of the terms and privacy policies of about 122 AI products (166 rows by plan), plus the reviewer AI policies of 21 conferences, journals and funders, each row linked to the official text. The full report is in Chinese with an English summary; the data is available as CSV and JSON.
+
 ## Contributing
 
 New tools and corrections to outdated settings are welcome. Rules are one JSON file per tool; see [CONTRIBUTING.md](CONTRIBUTING.md) for the format and verification standard. Run the tests after changes:
@@ -116,4 +120,4 @@ python -m unittest discover -s tests -v
 
 ## License
 
-[MIT](LICENSE). Product names and trademarks belong to their owners; this project is not affiliated with them.
+Code under the [MIT License](LICENSE); the report and data in [`research/`](research/) under [CC BY 4.0](research/LICENSE). Product names and trademarks belong to their owners; this project is not affiliated with them.
