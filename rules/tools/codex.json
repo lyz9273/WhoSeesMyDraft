@@ -1,0 +1,164 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "codex",
+  "name": "OpenAI Codex（桌面版 / CLI / VS Code）",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "appx",
+      "pattern": "^OpenAI\\.Codex"
+    },
+    {
+      "type": "path",
+      "path": "~/.codex"
+    },
+    {
+      "type": "command",
+      "name": "codex"
+    },
+    {
+      "type": "editor_ext",
+      "pattern": "^openai\\.(chatgpt|codex)"
+    }
+  ],
+  "tos": [
+    "OpenAI Codex|ChatGPT 个人版登录（Free/Plus/Pro）",
+    "OpenAI Codex|ChatGPT Business/Enterprise/Edu",
+    "OpenAI Codex CLI|OpenAI API key"
+  ],
+  "checks": [
+    {
+      "id": "codex_analytics",
+      "what": "Codex 内置指标上报（Statsig）",
+      "format": "toml",
+      "location": [
+        "%CODEX_HOME%/config.toml",
+        "~/.codex/config.toml"
+      ],
+      "skip_if_missing": false,
+      "key": "analytics.enabled",
+      "safe": {
+        "equals": false
+      },
+      "any_of": [
+        {
+          "key": "analytics.enabled",
+          "safe": {
+            "equals": false
+          }
+        },
+        {
+          "key": "otel.metrics_exporter",
+          "safe": {
+            "equals": "none"
+          }
+        }
+      ],
+      "default": "开启",
+      "fix": "~/.codex/config.toml 加\n[analytics]\nenabled = false",
+      "source": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "verification": "已核实",
+      "severity": "usage"
+    },
+    {
+      "id": "codex_feedback",
+      "what": "/feedback 提交（个人版点赞/点踩可能让整段对话用于改进模型）",
+      "format": "toml",
+      "location": [
+        "%CODEX_HOME%/config.toml",
+        "~/.codex/config.toml"
+      ],
+      "key": "feedback.enabled",
+      "info_only": true,
+      "default": "true（只有主动提交才上传）",
+      "fix": "不想误用可设 [feedback] enabled = false",
+      "source": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "verification": "已核实",
+      "severity": "on_demand"
+    },
+    {
+      "id": "codex_otel_prompt",
+      "what": "自配 OTel 导出是否记录原始提示词",
+      "format": "toml",
+      "location": [
+        "%CODEX_HOME%/config.toml",
+        "~/.codex/config.toml"
+      ],
+      "key": "otel.log_user_prompt",
+      "info_only": true,
+      "default": "false",
+      "source": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "verification": "已核实"
+    },
+    {
+      "id": "codex_history",
+      "what": "本地会话记录保存方式",
+      "format": "toml",
+      "location": [
+        "%CODEX_HOME%/config.toml",
+        "~/.codex/config.toml"
+      ],
+      "key": "history.persistence",
+      "info_only": true,
+      "source": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "verification": "已核实"
+    },
+    {
+      "id": "codex_auth_mode",
+      "what": "登录方式（apikey = API 条款，默认不训练；chatgpt = 跟随 ChatGPT 账号设置）",
+      "format": "json",
+      "location": [
+        "%CODEX_HOME%/auth.json",
+        "~/.codex/auth.json"
+      ],
+      "key": "auth_mode",
+      "info_only": true,
+      "note": "只读 auth_mode 这一字段；令牌不读不显示。旧版文件可能没有这个字段。",
+      "source": "https://github.com/openai/codex/blob/main/codex-rs/login/src/auth/storage.rs",
+      "verification": "部分核实"
+    }
+  ],
+  "account": [
+    {
+      "what": "用 ChatGPT 个人账号登录时：在 ChatGPT 关闭“Improve the model for everyone”",
+      "where": "ChatGPT → 头像 → Settings → Data controls",
+      "default": "个人版默认开启；Business/Enterprise/Edu/API 默认不训练",
+      "note": "Codex 设置里另有“完整环境训练”相关开关，具体位置未逐字核实。",
+      "source": "https://help.openai.com/en/articles/7730893-data-controls-faq",
+      "verification": "部分核实"
+    }
+  ],
+  "en": {
+    "name": "OpenAI Codex (desktop / CLI / VS Code)",
+    "checks": {
+      "codex_analytics": {
+        "what": "Built-in metrics reporting (Statsig)",
+        "default": "On",
+        "fix": "In ~/.codex/config.toml add\n[analytics]\nenabled = false"
+      },
+      "codex_feedback": {
+        "what": "/feedback submissions (on personal plans, a rating may let the whole conversation be used to improve models)",
+        "default": "true (uploads only when you submit)",
+        "fix": "To avoid accidental use, set [feedback] enabled = false"
+      },
+      "codex_otel_prompt": {
+        "what": "Does your own OTel export log raw prompts?"
+      },
+      "codex_history": {
+        "what": "How local session history is stored"
+      },
+      "codex_auth_mode": {
+        "what": "Login method (apikey = API terms, no training by default; chatgpt = follows your ChatGPT account setting)",
+        "note": "Only the auth_mode field is read; tokens are never read or shown. Older files may lack this field."
+      }
+    },
+    "account": [
+      {
+        "what": "If you sign in with a personal ChatGPT account: turn off “Improve the model for everyone” in ChatGPT",
+        "where": "ChatGPT → Profile → Settings → Data controls",
+        "default": "On for personal plans; Business/Enterprise/Edu/API are not trained on by default",
+        "note": "Codex settings also have a training switch for full environments; its exact location was not verified word for word."
+      }
+    ]
+  }
+}

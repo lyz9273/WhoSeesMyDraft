@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "github-copilot",
+  "name": "GitHub Copilot",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "editor_ext",
+      "pattern": "^github\\.copilot"
+    }
+  ],
+  "tos": [
+    "GitHub Copilot|个人版 Free/Pro/Pro+/Max",
+    "GitHub Copilot|Business/Enterprise"
+  ],
+  "checks": [
+    {
+      "id": "copilot_otel_content",
+      "what": "Copilot Chat 的 OTel 导出是否包含对话内容",
+      "format": "json",
+      "location": "%APPDATA%/Code/User/settings.json",
+      "key": "github.copilot.chat.otel.captureContent",
+      "safe": {
+        "equals": false
+      },
+      "default": "false",
+      "default_safe": true,
+      "fix": "settings.json 设 \"github.copilot.chat.otel.captureContent\": false",
+      "note": "导出到你自己配置的端点；这项不控制训练，训练开关在账号里。",
+      "source": "https://code.visualstudio.com/docs/copilot/reference/copilot-settings",
+      "verification": "已核实",
+      "severity": "content"
+    },
+    {
+      "id": "copilot_session_sync",
+      "what": "聊天会话同步到云端（实验性）",
+      "format": "json",
+      "location": "%APPDATA%/Code/User/settings.json",
+      "key": "chat.sessionSync.enabled",
+      "safe": {
+        "equals": false
+      },
+      "default": "false",
+      "default_safe": true,
+      "fix": "settings.json 设 \"chat.sessionSync.enabled\": false",
+      "source": "https://code.visualstudio.com/docs/copilot/reference/copilot-settings",
+      "verification": "已核实",
+      "severity": "content"
+    }
+  ],
+  "account": [
+    {
+      "what": "关闭“Allow GitHub to use my data for AI model training”（选 Disabled）",
+      "where": "https://github.com/settings/copilot",
+      "default": "个人方案 Free/Pro/Pro+/Max 自 2026-04-24 起默认开启；Business/Enterprise 不适用",
+      "note": "以前关过“允许收集数据用于产品改进”的账号会保留原选择。入口：头像 → Copilot settings。",
+      "source": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "GitHub Copilot",
+    "checks": {
+      "copilot_otel_content": {
+        "what": "Does Copilot Chat's OTel export include conversation content?",
+        "default": "false",
+        "fix": "Set \"github.copilot.chat.otel.captureContent\": false in settings.json",
+        "note": "Exports go to an endpoint you configure; this does not control training, which is an account setting."
+      },
+      "copilot_session_sync": {
+        "what": "Chat session sync to the cloud (experimental)",
+        "default": "false",
+        "fix": "Set \"chat.sessionSync.enabled\": false in settings.json"
+      }
+    },
+    "account": [
+      {
+        "what": "Turn off “Allow GitHub to use my data for AI model training” (choose Disabled)",
+        "default": "On for personal Free/Pro/Pro+/Max plans since 2026-04-24; not applicable to Business/Enterprise",
+        "note": "Accounts that had already turned off data collection for product improvement keep that choice. Path: avatar → Copilot settings."
+      }
+    ]
+  }
+}

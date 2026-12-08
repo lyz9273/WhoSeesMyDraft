@@ -1,0 +1,51 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "chatbox",
+  "name": "Chatbox",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "%APPDATA%/xyz.chatboxapp.ce"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/xyz.chatboxapp.app"
+    },
+    {
+      "type": "registry",
+      "pattern": "^Chatbox"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "chatbox_tracking",
+      "what": "错误报告与使用统计（Sentry、GA、Plausible）",
+      "severity": "usage",
+      "format": "json",
+      "location": [
+        "%APPDATA%/xyz.chatboxapp.ce/config.json",
+        "%APPDATA%/xyz.chatboxapp.app/config.json"
+      ],
+      "key": "settings.allowReportingAndTracking",
+      "safe": {
+        "equals": false
+      },
+      "default": "true",
+      "fix": "设置 → 关闭“允许报告和追踪”（allowReportingAndTracking）",
+      "source": "https://github.com/chatboxai/chatbox/blob/main/src/main/adapters/sentry.ts",
+      "verification": "部分核实"
+    }
+  ],
+  "en": {
+    "name": "Chatbox",
+    "checks": {
+      "chatbox_tracking": {
+        "what": "Error reporting and usage tracking (Sentry, GA, Plausible)",
+        "default": "true",
+        "fix": "Settings → turn off “Allow reporting and tracking” (allowReportingAndTracking)"
+      }
+    }
+  }
+}

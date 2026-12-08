@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+  project-only-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests (Windows-only cases are skipped)
+        run: python -m unittest discover -s tests -v
+      - name: Non-Windows run stops with a clear message
+        run: |
+          set +e
+          python whoseesmydraft.py
+          test $? -eq 3
+      - name: Project-only scan works
+        run: python whoseesmydraft.py --project-only --project . --out /tmp/wsmd

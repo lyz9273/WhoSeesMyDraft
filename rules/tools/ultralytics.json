@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "ultralytics",
+  "name": "Ultralytics（YOLO）",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "command",
+      "name": "yolo"
+    },
+    {
+      "type": "path",
+      "path": "~/AppData/Roaming/Ultralytics"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "ultralytics_sync",
+      "what": "Ultralytics 使用统计和崩溃报告（含数据集名、模型文件名、GPU 型号、训练集大小）",
+      "severity": "usage",
+      "format": "json",
+      "location": [
+        "%YOLO_CONFIG_DIR%/Ultralytics/settings.json",
+        "~/AppData/Roaming/Ultralytics/settings.json"
+      ],
+      "key": "sync",
+      "safe": {
+        "exact": false
+      },
+      "skip_if_missing": true,
+      "default": "true",
+      "fix": "yolo settings sync=False",
+      "note": "必须是 JSON 布尔值 false；写成字符串 \"false\" 会被当成无效值重置为 true。数据集名取自 data= 参数的文件名，未发表项目的命名会随之发出。设置文件里还存有 api_key，本脚本只读 sync。",
+      "source": "https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/events.py",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Ultralytics (YOLO)",
+    "checks": {
+      "ultralytics_sync": {
+        "what": "Ultralytics usage analytics and crash reports (dataset name, model filename, GPU model, training-set size)",
+        "default": "true",
+        "fix": "yolo settings sync=False",
+        "note": "Must be the JSON boolean false; the string \"false\" is treated as invalid and reset to true. The dataset name is the file name of the data= argument, so unpublished project names are sent. The settings file also holds api_key; this script reads only sync."
+      }
+    }
+  }
+}

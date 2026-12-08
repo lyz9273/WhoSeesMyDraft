@@ -1,0 +1,413 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "claude-code",
+  "name": "Claude Code",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "~/.claude"
+    },
+    {
+      "type": "command",
+      "name": "claude"
+    },
+    {
+      "type": "editor_ext",
+      "pattern": "^anthropic\\.claude-code$"
+    }
+  ],
+  "tos": [
+    "Claude Code（Anthropic）|个人版 Free/Pro/Max/Ultra",
+    "Claude Code（Anthropic）|商业版（Team/Enterprise/API/第三方平台/Gov）"
+  ],
+  "checks": [
+    {
+      "id": "claude_telemetry",
+      "what": "使用指标遥测（延迟、可靠性、使用模式）",
+      "format": "env",
+      "key": "DISABLE_TELEMETRY",
+      "safe": {
+        "regex": ".+"
+      },
+      "any_of": [
+        {
+          "key": "DISABLE_TELEMETRY",
+          "safe": {
+            "regex": ".+"
+          },
+          "also_in": [
+            {
+              "location": "C:/Program Files/ClaudeCode/managed-settings.json",
+              "format": "json",
+              "key": "env.DISABLE_TELEMETRY"
+            },
+            {
+              "location": "%CLAUDE_CONFIG_DIR%/settings.json",
+              "format": "json",
+              "key": "env.DISABLE_TELEMETRY"
+            },
+            {
+              "location": "~/.claude/settings.json",
+              "format": "json",
+              "key": "env.DISABLE_TELEMETRY"
+            }
+          ]
+        },
+        {
+          "key": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+          "safe": {
+            "regex": ".+"
+          },
+          "also_in": [
+            {
+              "location": "C:/Program Files/ClaudeCode/managed-settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+            },
+            {
+              "location": "%CLAUDE_CONFIG_DIR%/settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+            },
+            {
+              "location": "~/.claude/settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+            }
+          ]
+        },
+        {
+          "key": "DO_NOT_TRACK",
+          "safe": {
+            "equals": true
+          },
+          "also_in": [
+            {
+              "location": "C:/Program Files/ClaudeCode/managed-settings.json",
+              "format": "json",
+              "key": "env.DO_NOT_TRACK"
+            },
+            {
+              "location": "%CLAUDE_CONFIG_DIR%/settings.json",
+              "format": "json",
+              "key": "env.DO_NOT_TRACK"
+            },
+            {
+              "location": "~/.claude/settings.json",
+              "format": "json",
+              "key": "env.DO_NOT_TRACK"
+            }
+          ]
+        }
+      ],
+      "default": "直连 Claude API 时开启；Bedrock / Vertex / Foundry 时关闭",
+      "fix": "~/.claude/settings.json 的 env 里加 \"DISABLE_TELEMETRY\": \"1\"，或设同名环境变量",
+      "note": "按官方文档，DISABLE_TELEMETRY 设成任何非空值（包括 \"0\"）都算关闭。关闭后也不再拉取功能开关，Remote Control 可能用不了。 也会读取机构下发的 C:\\Program Files\\ClaudeCode\\managed-settings.json 和 CLAUDE_CONFIG_DIR 下的 settings.json。",
+      "source": "https://code.claude.com/docs/en/data-usage",
+      "verification": "已核实",
+      "severity": "usage"
+    },
+    {
+      "id": "claude_error_reporting",
+      "what": "错误报告（错误信息和堆栈发往第三方错误跟踪服务）",
+      "format": "env",
+      "key": "DISABLE_ERROR_REPORTING",
+      "safe": {
+        "regex": ".+"
+      },
+      "any_of": [
+        {
+          "key": "DISABLE_ERROR_REPORTING",
+          "safe": {
+            "regex": ".+"
+          },
+          "also_in": [
+            {
+              "location": "C:/Program Files/ClaudeCode/managed-settings.json",
+              "format": "json",
+              "key": "env.DISABLE_ERROR_REPORTING"
+            },
+            {
+              "location": "%CLAUDE_CONFIG_DIR%/settings.json",
+              "format": "json",
+              "key": "env.DISABLE_ERROR_REPORTING"
+            },
+            {
+              "location": "~/.claude/settings.json",
+              "format": "json",
+              "key": "env.DISABLE_ERROR_REPORTING"
+            }
+          ]
+        },
+        {
+          "key": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+          "safe": {
+            "regex": ".+"
+          },
+          "also_in": [
+            {
+              "location": "C:/Program Files/ClaudeCode/managed-settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+            },
+            {
+              "location": "%CLAUDE_CONFIG_DIR%/settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+            },
+            {
+              "location": "~/.claude/settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+            }
+          ]
+        }
+      ],
+      "default": "订阅登录（Pro/Max/Ultra）或直连 Claude API 时开启",
+      "fix": "env 里加 \"DISABLE_ERROR_REPORTING\": \"1\"",
+      "source": "https://code.claude.com/docs/en/data-usage",
+      "verification": "已核实",
+      "severity": "usage"
+    },
+    {
+      "id": "claude_feedback_survey",
+      "what": "会话质量调查（后续会问“是否允许查看本次会话记录”）",
+      "format": "env",
+      "key": "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY",
+      "safe": {
+        "regex": ".+"
+      },
+      "any_of": [
+        {
+          "key": "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY",
+          "safe": {
+            "regex": ".+"
+          },
+          "also_in": [
+            {
+              "location": "C:/Program Files/ClaudeCode/managed-settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY"
+            },
+            {
+              "location": "%CLAUDE_CONFIG_DIR%/settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY"
+            },
+            {
+              "location": "~/.claude/settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY"
+            }
+          ]
+        },
+        {
+          "format": "json",
+          "location": "~/.claude/settings.json",
+          "key": "feedbackSurveyRate",
+          "safe": {
+            "equals": 0
+          }
+        },
+        {
+          "key": "DISABLE_TELEMETRY",
+          "safe": {
+            "regex": ".+"
+          },
+          "also_in": [
+            {
+              "location": "C:/Program Files/ClaudeCode/managed-settings.json",
+              "format": "json",
+              "key": "env.DISABLE_TELEMETRY"
+            },
+            {
+              "location": "%CLAUDE_CONFIG_DIR%/settings.json",
+              "format": "json",
+              "key": "env.DISABLE_TELEMETRY"
+            },
+            {
+              "location": "~/.claude/settings.json",
+              "format": "json",
+              "key": "env.DISABLE_TELEMETRY"
+            }
+          ]
+        },
+        {
+          "key": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+          "safe": {
+            "regex": ".+"
+          },
+          "also_in": [
+            {
+              "location": "C:/Program Files/ClaudeCode/managed-settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+            },
+            {
+              "location": "%CLAUDE_CONFIG_DIR%/settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+            },
+            {
+              "location": "~/.claude/settings.json",
+              "format": "json",
+              "key": "env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+            }
+          ]
+        }
+      ],
+      "default": "开启",
+      "fix": "env 里加 \"CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY\": \"1\"，或 settings.json 顶层 \"feedbackSurveyRate\": 0",
+      "note": "只有你在调查里点同意，才会上传会话记录；关掉可以避免误点。",
+      "source": "https://code.claude.com/docs/en/data-usage",
+      "verification": "已核实",
+      "severity": "on_demand"
+    },
+    {
+      "id": "claude_feedback_command",
+      "what": "/feedback（/bug、/share）会上传对话记录（含代码）",
+      "format": "env",
+      "key": "DISABLE_FEEDBACK_COMMAND",
+      "alt_keys": [
+        "DISABLE_BUG_COMMAND"
+      ],
+      "info_only": true,
+      "also_in": [
+        {
+          "location": "~/.claude/settings.json",
+          "format": "json",
+          "key": "env.DISABLE_FEEDBACK_COMMAND"
+        }
+      ],
+      "default": "可用（只有你主动执行命令才上传）",
+      "fix": "不想误用可在 env 里加 \"DISABLE_FEEDBACK_COMMAND\": \"1\"",
+      "source": "https://code.claude.com/docs/en/env-vars",
+      "verification": "已核实",
+      "severity": "on_demand"
+    },
+    {
+      "id": "claude_otel",
+      "what": "自配的 OpenTelemetry 导出（发往你指定的端点）",
+      "format": "env",
+      "key": "CLAUDE_CODE_ENABLE_TELEMETRY",
+      "info_only": true,
+      "also_in": [
+        {
+          "location": "~/.claude/settings.json",
+          "format": "json",
+          "key": "env.CLAUDE_CODE_ENABLE_TELEMETRY"
+        }
+      ],
+      "default": "未开启",
+      "note": "名字容易和 DISABLE_TELEMETRY 混淆：这是开启“你自己的”遥测，不是发给 Anthropic。",
+      "source": "https://code.claude.com/docs/en/env-vars",
+      "verification": "已核实"
+    },
+    {
+      "id": "claude_cleanup",
+      "what": "本地明文会话记录保留天数",
+      "format": "json",
+      "location": "~/.claude/settings.json",
+      "key": "cleanupPeriodDays",
+      "info_only": true,
+      "default": "30",
+      "note": "会话记录以明文存在 ~/.claude 下。CLAUDE_CODE_SKIP_PROMPT_HISTORY=1 可以完全不写。",
+      "source": "https://code.claude.com/docs/en/data-usage",
+      "verification": "已核实"
+    },
+    {
+      "id": "claude_api_key",
+      "what": "是否用 API key 登录（API 属商业条款，默认不训练）",
+      "format": "env",
+      "key": "ANTHROPIC_API_KEY",
+      "info_only": true,
+      "presence_only": true,
+      "also_in": [
+        {
+          "location": "~/.claude/settings.json",
+          "format": "json",
+          "key": "env.ANTHROPIC_API_KEY"
+        }
+      ],
+      "note": "只判断是否设置，不读取取值。设置了 API key 时优先于订阅登录。",
+      "source": "https://code.claude.com/docs/en/env-vars",
+      "verification": "已核实"
+    },
+    {
+      "id": "claude_cloud_provider",
+      "what": "是否走 Bedrock / Vertex / Foundry（云厂商商业条款）",
+      "format": "env",
+      "key": "CLAUDE_CODE_USE_BEDROCK",
+      "alt_keys": [
+        "CLAUDE_CODE_USE_VERTEX",
+        "CLAUDE_CODE_USE_FOUNDRY"
+      ],
+      "info_only": true,
+      "presence_only": true,
+      "source": "https://code.claude.com/docs/en/env-vars",
+      "verification": "部分核实"
+    }
+  ],
+  "account": [
+    {
+      "what": "订阅登录（Free/Pro/Max/Ultra）时：关闭“Help improve Claude / Model improvement”",
+      "where": "https://claude.ai/settings/data-privacy-controls",
+      "default": "官方页面未写明默认值",
+      "note": "API key、Team/Enterprise、云厂商渠道默认不训练，无需此项。",
+      "source": "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
+      "verification": "部分核实"
+    }
+  ],
+  "en": {
+    "name": "Claude Code",
+    "checks": {
+      "claude_telemetry": {
+        "what": "Usage telemetry (latency, reliability, usage patterns)",
+        "default": "On with the Claude API directly; off on Bedrock / Vertex / Foundry",
+        "fix": "Add \"DISABLE_TELEMETRY\": \"1\" to the env block of ~/.claude/settings.json, or set the env var",
+        "note": "Per the docs, any non-empty value (even \"0\") disables it. It also stops feature-flag fetching, so Remote Control may stop working. The org-managed C:\\Program Files\\ClaudeCode\\managed-settings.json and settings.json under CLAUDE_CONFIG_DIR are also read."
+      },
+      "claude_error_reporting": {
+        "what": "Error reporting (errors and stack traces sent to a third-party error tracker)",
+        "default": "On with a Pro/Max/Ultra subscription or the Claude API directly",
+        "fix": "Add \"DISABLE_ERROR_REPORTING\": \"1\" to env"
+      },
+      "claude_feedback_survey": {
+        "what": "Session quality survey (follow-up asks whether Anthropic may view the transcript)",
+        "default": "On",
+        "fix": "Add \"CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY\": \"1\" to env, or set top-level \"feedbackSurveyRate\": 0",
+        "note": "The transcript is uploaded only if you agree in the survey; turning it off avoids accidental clicks."
+      },
+      "claude_feedback_command": {
+        "what": "/feedback (/bug, /share) uploads the conversation, including code",
+        "default": "Available (uploads only when you run the command)",
+        "fix": "To avoid accidental use, add \"DISABLE_FEEDBACK_COMMAND\": \"1\" to env"
+      },
+      "claude_otel": {
+        "what": "Your own OpenTelemetry export (sent to an endpoint you choose)",
+        "default": "Off",
+        "note": "Easy to confuse with DISABLE_TELEMETRY: this turns on your own telemetry, not reporting to Anthropic."
+      },
+      "claude_cleanup": {
+        "what": "Days to keep local plaintext transcripts",
+        "default": "30",
+        "note": "Transcripts are stored in plaintext under ~/.claude. CLAUDE_CODE_SKIP_PROMPT_HISTORY=1 stops writing them."
+      },
+      "claude_api_key": {
+        "what": "Signed in with an API key? (API is under commercial terms, no training by default)",
+        "note": "Only checks whether it is set; the value is never read out. An API key takes precedence over a subscription login."
+      },
+      "claude_cloud_provider": {
+        "what": "Using Bedrock / Vertex / Foundry? (cloud provider's commercial terms)"
+      }
+    },
+    "account": [
+      {
+        "what": "With a subscription login (Free/Pro/Max/Ultra): turn off “Help improve Claude / Model improvement”",
+        "default": "Default not stated on official pages",
+        "note": "API keys, Team/Enterprise and cloud-provider access are not trained on by default; skip this for those."
+      }
+    ]
+  }
+}

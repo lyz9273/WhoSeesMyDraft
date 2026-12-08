@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "zotero",
+  "name": "Zotero",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^Zotero"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/Zotero"
+    },
+    {
+      "type": "browser_ext",
+      "name_pattern": "Zotero Connector",
+      "ids": [
+        "ekhagklcjbdpajgpjgmbionohlpdbjgc"
+      ]
+    }
+  ],
+  "tos": [
+    "Zotero|全部版本（免费/付费存储）"
+  ],
+  "checks": [
+    {
+      "id": "zotero_sync",
+      "what": "是否登录了 Zotero 同步（文库和笔记会上传到 Zotero 服务器）",
+      "format": "prefs.js",
+      "location": "%APPDATA%/Zotero/Zotero/Profiles/*/prefs.js",
+      "key": "extensions.zotero.sync.server.username",
+      "info_only": true,
+      "presence_only": true,
+      "default": "未登录",
+      "note": "只判断是否登录，不显示用户名。",
+      "source": "https://github.com/zotero/zotero/blob/main/defaults/preferences/zotero.js",
+      "verification": "已核实"
+    },
+    {
+      "id": "zotero_file_sync",
+      "what": "附件（PDF）文件同步",
+      "format": "prefs.js",
+      "location": "%APPDATA%/Zotero/Zotero/Profiles/*/prefs.js",
+      "key": "extensions.zotero.sync.storage.enabled",
+      "info_only": true,
+      "default": "true（登录同步后生效）",
+      "note": "不想把 PDF 传到 Zotero 服务器：关掉这项，或改用自建 WebDAV（sync.storage.protocol = webdav）。",
+      "source": "https://github.com/zotero/zotero/blob/main/defaults/preferences/zotero.js",
+      "verification": "已核实"
+    },
+    {
+      "id": "zotero_fulltext_sync",
+      "what": "全文索引同步",
+      "format": "prefs.js",
+      "location": "%APPDATA%/Zotero/Zotero/Profiles/*/prefs.js",
+      "key": "extensions.zotero.sync.fulltext.enabled",
+      "info_only": true,
+      "default": "true（登录同步后生效）",
+      "source": "https://github.com/zotero/zotero/blob/main/defaults/preferences/zotero.js",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Zotero",
+    "checks": {
+      "zotero_sync": {
+        "what": "Signed in to Zotero sync? (library and notes are uploaded to Zotero's servers)",
+        "default": "not signed in",
+        "note": "Only checks whether you are signed in; the username is not shown."
+      },
+      "zotero_file_sync": {
+        "what": "Attachment (PDF) file sync",
+        "default": "true (applies once sync is on)",
+        "note": "To keep PDFs off Zotero's servers, turn this off or use your own WebDAV (sync.storage.protocol = webdav)."
+      },
+      "zotero_fulltext_sync": {
+        "what": "Full-text index sync",
+        "default": "true (applies once sync is on)"
+      }
+    }
+  }
+}

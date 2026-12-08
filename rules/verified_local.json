@@ -1,0 +1,808 @@
+[
+  {
+    "tool": "VS Code",
+    "check_id": "vscode_telemetry_level",
+    "what": "VS Code 遥测级别（使用数据/错误/崩溃报告）",
+    "location": "%APPDATA%\\Code\\User\\settings.json（macOS: ~/Library/Application Support/Code/User/settings.json；Linux: ~/.config/Code/User/settings.json）",
+    "format": "json",
+    "key": "telemetry.telemetryLevel",
+    "safe_value": "off",
+    "unsafe_meaning": "all=发送使用数据+错误+崩溃；error=错误+崩溃；crash=仅崩溃。键不存在即默认 all",
+    "default": "all",
+    "account_level": false,
+    "settings_url_or_path": "设置 > 搜索 telemetry.telemetryLevel",
+    "sources": [
+      "https://code.visualstudio.com/docs/configure/telemetry",
+      "https://code.visualstudio.com/docs/configure/settings",
+      "https://github.com/microsoft/vscode/blob/main/src/vs/platform/telemetry/common/telemetry.ts",
+      "https://github.com/microsoft/vscode/blob/main/src/vs/platform/telemetry/common/telemetryService.ts"
+    ],
+    "verification": "已核实",
+    "notes": "源码 TelemetryConfiguration: OFF='off', CRASH='crash', ERROR='error', ON='all'，default=ON。settings.json 是 JSONC（允许注释/尾逗号），解析时需容错。官方文档明确：扩展可能自行收集数据，不受此设置控制。"
+  },
+  {
+    "tool": "VS Code",
+    "check_id": "vscode_enable_telemetry_legacy",
+    "what": "旧版遥测开关（已弃用但仍生效）",
+    "location": "%APPDATA%\\Code\\User\\settings.json",
+    "format": "json",
+    "key": "telemetry.enableTelemetry",
+    "safe_value": "false",
+    "unsafe_meaning": "true 或缺省时由 telemetry.telemetryLevel 决定",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/microsoft/vscode/blob/main/src/vs/platform/telemetry/common/telemetryService.ts"
+    ],
+    "verification": "已核实",
+    "notes": "源码弃用说明：若此项为 false，无论新设置为何都不发送遥测。判定逻辑：telemetryLevel=off 或 enableTelemetry=false 任一成立即视为关闭。另有常量 telemetry.enableCrashReporter（TELEMETRY_CRASH_REPORTER_SETTING_ID），旧版用法，同样建议检查是否为 false。"
+  },
+  {
+    "tool": "VS Code",
+    "check_id": "vscode_crash_reporter_argv",
+    "what": "崩溃报告开关（argv.json）",
+    "location": "%USERPROFILE%\\.vscode\\argv.json",
+    "format": "json",
+    "key": "enable-crash-reporter",
+    "safe_value": "false",
+    "unsafe_meaning": "true 或缺省：可能发送崩溃报告（仍受 telemetryLevel=off 约束）",
+    "default": "未在文档中写明（缺省视为开启）",
+    "account_level": false,
+    "settings_url_or_path": "命令面板 > Preferences: Configure Runtime Arguments",
+    "sources": [
+      "https://github.com/microsoft/vscode/blob/main/src/vs/workbench/electron-browser/desktop.contribution.ts"
+    ],
+    "verification": "部分核实",
+    "notes": "键名已在源码 argv schema 中核实；argv.json 路径 %USERPROFILE%\\.vscode\\argv.json 本次未在官方页面上重新核对。"
+  },
+  {
+    "tool": "VS Code",
+    "check_id": "vscode_feedback_enabled",
+    "what": "反馈机制（问题报告器、调查等）",
+    "location": "%APPDATA%\\Code\\User\\settings.json",
+    "format": "json",
+    "key": "telemetry.feedback.enabled",
+    "safe_value": "false",
+    "unsafe_meaning": "true：启用问题报告器、调查等反馈入口",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/microsoft/vscode/blob/main/src/vs/platform/telemetry/common/telemetryService.ts"
+    ],
+    "verification": "已核实",
+    "notes": "仅源码中出现，官方遥测文档页未提及。属低风险项。"
+  },
+  {
+    "tool": "Antigravity",
+    "check_id": "antigravity_enable_telemetry",
+    "what": "Antigravity IDE 的“Enable Telemetry”（收集交互数据用于改进 Antigravity 及模型）",
+    "location": "账号端（App 设置 > Account）",
+    "format": "account",
+    "key": "Enable Telemetry（无公开本地键名）",
+    "safe_value": "关闭",
+    "unsafe_meaning": "开启时收集交互数据，用于评估、开发、改进 Antigravity 及其支持的模型",
+    "default": "未写明",
+    "account_level": true,
+    "settings_url_or_path": "Antigravity 设置 > Account > Enable Telemetry",
+    "sources": [
+      "https://antigravity.google/docs/settings.md"
+    ],
+    "verification": "部分核实",
+    "notes": "官方 CLI 文档明确：此选择“随账号保存而不是保存在 settings.json”；商业账号的遥测始终关闭。IDE 是否同样只存在账号端，文档未单独说明，但从 Account 分区推断是。format 字段无适用值，脚本应输出“需手动检查”。"
+  },
+  {
+    "tool": "Antigravity",
+    "check_id": "antigravity_ide_vscode_telemetry",
+    "what": "Antigravity IDE 是否沿用 VS Code 的 telemetry.telemetryLevel 及 settings.json 位置",
+    "location": "推测 %APPDATA%\\Antigravity\\User\\settings.json（未核实）",
+    "format": "json",
+    "key": "telemetry.telemetryLevel（未核实）",
+    "safe_value": "off",
+    "unsafe_meaning": "未知",
+    "default": "未知",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://antigravity.google/docs/settings.md"
+    ],
+    "verification": "未核实",
+    "notes": "官方文档只给出 IDE 本地数据目录 ~/.gemini/antigravity-ide/（存放 artifacts、knowledge items、配置文件），没有给出 VS Code 风格的 User/settings.json 路径，也没说是否沿用 telemetry.telemetryLevel。本机无此目录，无法实测。脚本若检测到该文件可作参考，但不能据此判定安全。"
+  },
+  {
+    "tool": "Antigravity CLI",
+    "check_id": "antigravity_cli_feedback_survey",
+    "what": "Antigravity CLI 任务完成后的反馈调查",
+    "location": "%USERPROFILE%\\.gemini\\antigravity-cli\\settings.json",
+    "format": "json",
+    "key": "showFeedbackSurvey",
+    "safe_value": "false",
+    "unsafe_meaning": "true：会定期弹出简短调查",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://antigravity.google/docs/settings.md"
+    ],
+    "verification": "已核实",
+    "notes": "同文件 modelProvider=\"gemini\" 表示用 GEMINI_API_KEY 直连 Gemini API；gcp 键表示用 Google Cloud 登录（项目 ID/区域），可作为账号类型线索。CLI 的遥测开关本身不在此文件。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_disable_telemetry",
+    "what": "使用指标遥测（延迟、可靠性、使用模式）",
+    "location": "环境变量，或 %USERPROFILE%\\.claude\\settings.json 的 env 对象",
+    "format": "env",
+    "key": "DISABLE_TELEMETRY（settings.json 中为 env.DISABLE_TELEMETRY）",
+    "safe_value": "任意非空值（如 \"1\"；注意 \"0\"/\"false\" 也算关闭）",
+    "unsafe_meaning": "未设置：向 Anthropic 及第三方日志服务发送使用指标（不含代码、提示词、路径）",
+    "default": "Claude API 直连时开启；Bedrock/Vertex/Foundry 时默认关闭",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/data-usage",
+      "https://code.claude.com/docs/en/env-vars"
+    ],
+    "verification": "已核实",
+    "notes": "DO_NOT_TRACK=1 效果相同，但按标准布尔解析（\"0\" 视为未开启）。同时会关闭功能开关拉取，可能导致 Remote Control 不可用。CLAUDE_CONFIG_DIR 可改变 ~/.claude 位置，脚本应先读此变量。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_disable_error_reporting",
+    "what": "错误报告（错误信息和堆栈发送到第三方错误跟踪服务）",
+    "location": "环境变量，或 %USERPROFILE%\\.claude\\settings.json 的 env 对象",
+    "format": "env",
+    "key": "DISABLE_ERROR_REPORTING",
+    "safe_value": "任意非空值（\"0\"/\"false\" 也算关闭）",
+    "unsafe_meaning": "未设置：发送脱敏后的错误报告",
+    "default": "Pro/Max/Ultra 订阅登录、v2.1.198+、直连 Claude API 时开启；其他情况关闭",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/data-usage",
+      "https://code.claude.com/docs/en/env-vars"
+    ],
+    "verification": "已核实",
+    "notes": ""
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_disable_feedback_command",
+    "what": "/feedback、/bug、/share 上传对话记录（含代码）",
+    "location": "环境变量，或 %USERPROFILE%\\.claude\\settings.json 的 env 对象",
+    "format": "env",
+    "key": "DISABLE_FEEDBACK_COMMAND（旧名 DISABLE_BUG_COMMAND 仍可用）",
+    "safe_value": "1",
+    "unsafe_meaning": "未设置：用户可通过 /feedback 上传对话记录，保留 5 年，可选创建公开 GitHub issue",
+    "default": "Claude API 直连时可用；第三方云厂商时改为写本地 ~/.claude/feedback-bundles/",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/data-usage",
+      "https://code.claude.com/docs/en/env-vars"
+    ],
+    "verification": "已核实",
+    "notes": "只有用户主动执行命令才会发送，风险取决于使用习惯。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_disable_feedback_survey",
+    "what": "会话质量调查（含“允许 Anthropic 查看会话记录吗？”的后续问题）",
+    "location": "环境变量，或 %USERPROFILE%\\.claude\\settings.json 的 env 对象；频率由 settings.json 顶层 feedbackSurveyRate 控制",
+    "format": "env",
+    "key": "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY；settings 键 feedbackSurveyRate（0-1 概率）",
+    "safe_value": "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1，或 feedbackSurveyRate=0",
+    "unsafe_meaning": "开启时会弹出评分调查；后续问题选 Yes 会上传完整会话记录、子代理记录和原始日志（保留至多 6 个月）",
+    "default": "所有云厂商下都默认开启",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/data-usage",
+      "https://code.claude.com/docs/en/env-vars"
+    ],
+    "verification": "已核实",
+    "notes": "设置 DISABLE_TELEMETRY、DO_NOT_TRACK 或 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC 也会关闭调查，除非同时设置了 CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL=1。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_disable_nonessential_traffic",
+    "what": "一键关闭所有非必要流量（自动更新、遥测、错误报告、/feedback、调查、发行说明等）",
+    "location": "环境变量，或 %USERPROFILE%\\.claude\\settings.json 的 env 对象",
+    "format": "env",
+    "key": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+    "safe_value": "任意非空值（\"0\"/\"false\" 也算关闭）",
+    "unsafe_meaning": "未设置：各项非必要流量按各自默认值运行",
+    "default": "未设置",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/data-usage",
+      "https://code.claude.com/docs/en/env-vars"
+    ],
+    "verification": "已核实",
+    "notes": "不影响 WebFetch 域名安全检查（只发送主机名到 api.anthropic.com，用 settings 键 skipWebFetchPreflight=true 关闭），也不影响官方插件市场自动安装（CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL）。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_otel_enabled",
+    "what": "用户自配的 OpenTelemetry 导出（可能把数据发往自定义端点）",
+    "location": "环境变量，或 %USERPROFILE%\\.claude\\settings.json 的 env 对象",
+    "format": "env",
+    "key": "CLAUDE_CODE_ENABLE_TELEMETRY",
+    "safe_value": "未设置",
+    "unsafe_meaning": "1：启用 OTel 指标/日志导出到用户配置的收集器（不是发往 Anthropic）",
+    "default": "未设置",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/env-vars"
+    ],
+    "verification": "已核实",
+    "notes": "名字容易与 DISABLE_TELEMETRY 混淆：这是开启“自有”遥测，属于信息项而非风险项。项目级/本地 settings 中会被忽略。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_transcript_retention",
+    "what": "本地明文会话记录保留天数",
+    "location": "%USERPROFILE%\\.claude\\settings.json",
+    "format": "json",
+    "key": "cleanupPeriodDays",
+    "safe_value": "按需求设较小值（最小 1；设 0 会校验报错）",
+    "unsafe_meaning": "会话记录以明文存在 ~/.claude/projects/，包括读到的文件内容和命令输出",
+    "default": "30",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/data-usage",
+      "https://code.claude.com/docs/en/claude-directory"
+    ],
+    "verification": "已核实",
+    "notes": "CLAUDE_CODE_SKIP_PROMPT_HISTORY=1 可以完全不写会话记录和 history.jsonl。Desktop/Cowork 会话默认不受此限制，用 desktopSessionCleanupPeriodDays 设定。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_model_training",
+    "what": "是否允许用对话训练模型（消费者账号）",
+    "location": "账号端",
+    "format": "account",
+    "key": "无本地键",
+    "safe_value": "claude.ai 隐私设置中关闭“帮助改进 Claude”",
+    "unsafe_meaning": "Free/Pro/Max/Ultra 开启时，使用 Claude Code 的数据也会用于训练，保留 5 年（关闭时为 30 天）",
+    "default": "由账号设置决定",
+    "account_level": true,
+    "settings_url_or_path": "https://claude.ai/settings/data-privacy-controls",
+    "sources": [
+      "https://code.claude.com/docs/en/data-usage"
+    ],
+    "verification": "已核实",
+    "notes": "商业条款（Team/Enterprise/API/第三方云）默认不训练。format 字段无适用值，脚本应输出“需到账号页手动检查”。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_account_type_signals",
+    "what": "判断账号/条款类型的本地线索",
+    "location": "环境变量 ANTHROPIC_API_KEY、CLAUDE_CODE_USE_BEDROCK、CLAUDE_CODE_USE_VERTEX、CLAUDE_CODE_USE_FOUNDRY、CLAUDE_CODE_USE_ANTHROPIC_AWS（也可能在 settings.json 的 env 中）；%USERPROFILE%\\.claude.json（账号详情）",
+    "format": "env",
+    "key": "ANTHROPIC_API_KEY / CLAUDE_CODE_USE_BEDROCK / CLAUDE_CODE_USE_VERTEX / CLAUDE_CODE_USE_FOUNDRY / CLAUDE_CODE_USE_ANTHROPIC_AWS",
+    "safe_value": "信息项",
+    "unsafe_meaning": "都未设置时，通常是用 claude.ai 订阅登录（可能是消费者账号，训练取决于账号设置）",
+    "default": "",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/env-vars",
+      "https://code.claude.com/docs/en/data-usage",
+      "https://code.claude.com/docs/en/claude-directory"
+    ],
+    "verification": "部分核实",
+    "notes": "ANTHROPIC_API_KEY 存在时优先于订阅（API 属商业条款）；USE_BEDROCK/VERTEX 等为 1 时默认关闭遥测/错误报告/反馈。官方只说 ~/.claude.json 保存“账号详情”，没有公开具体字段名（如套餐类型），因此不要依赖其中字段；只检查变量是否存在，不读取取值。"
+  },
+  {
+    "tool": "Gemini CLI",
+    "check_id": "gemini_usage_statistics",
+    "what": "Gemini CLI 使用统计",
+    "location": "%USERPROFILE%\\.gemini\\settings.json（另有项目 .gemini\\settings.json、系统 C:\\ProgramData\\gemini-cli\\settings.json）",
+    "format": "json",
+    "key": "privacy.usageStatisticsEnabled（v0.3.0 之前为顶层 usageStatisticsEnabled）",
+    "safe_value": "false",
+    "unsafe_meaning": "true 或缺省：向 Google 发送使用统计",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md",
+      "https://github.com/google-gemini/gemini-cli/blob/main/docs/resources/tos-privacy.md",
+      "https://github.com/google-gemini/gemini-cli/blob/v0.3.0/packages/cli/src/config/settings.ts"
+    ],
+    "verification": "已核实",
+    "notes": "v0.3.0 源码迁移表：usageStatisticsEnabled -> privacy.usageStatisticsEnabled。两种写法都要检查。系统级 settings.json 优先级最高，会覆盖用户设置。"
+  },
+  {
+    "tool": "Gemini CLI",
+    "check_id": "gemini_telemetry",
+    "what": "Gemini CLI OpenTelemetry 遥测（含是否记录提示词）",
+    "location": "%USERPROFILE%\\.gemini\\settings.json；环境变量 GEMINI_TELEMETRY_ENABLED / GEMINI_TELEMETRY_TARGET / GEMINI_TELEMETRY_LOG_PROMPTS",
+    "format": "json",
+    "key": "telemetry.enabled；telemetry.target（local|gcp）；telemetry.logPrompts",
+    "safe_value": "telemetry.enabled=false，或 telemetry.logPrompts=false",
+    "unsafe_meaning": "enabled=true 且 target=gcp 时发到 Google Cloud；logPrompts=true 时日志包含提示词",
+    "default": "文档未写明（遥测需主动开启）",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md"
+    ],
+    "verification": "已核实",
+    "notes": "环境变量优先于设置文件；GEMINI_TELEMETRY_ENABLED 只有 true/1 才算开启。"
+  },
+  {
+    "tool": "Gemini CLI",
+    "check_id": "gemini_auth_type",
+    "what": "认证方式（判断个人 Google 登录 / API key / Vertex）",
+    "location": "%USERPROFILE%\\.gemini\\settings.json",
+    "format": "json",
+    "key": "security.auth.selectedType（v0.3.0 之前为顶层 selectedAuthType）",
+    "safe_value": "信息项：gemini-api-key / vertex-ai / compute-default-credentials / gateway 属开发者或云条款",
+    "unsafe_meaning": "oauth-personal = 个人 Google 账号登录 Gemini Code Assist（个人档）",
+    "default": "undefined",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/core/contentGenerator.ts",
+      "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md",
+      "https://developers.google.com/gemini-code-assist/resources/privacy-notice-gemini-code-assist-individuals"
+    ],
+    "verification": "已核实",
+    "notes": "源码枚举 AuthType：oauth-personal、gemini-api-key、vertex-ai、cloud-shell、compute-default-credentials、gateway。另有 security.auth.enforcedType。注意：Google 官方页称自 2026-06-18 起，Gemini CLI 已停止为个人版 / Google AI Pro / Ultra 档提供服务（建议迁移到 Antigravity），因此 oauth-personal 现在多半是失效配置。环境变量 GOOGLE_GENAI_USE_GCA / GOOGLE_GENAI_USE_VERTEXAI 也会影响自动检测。"
+  },
+  {
+    "tool": "Qwen Code",
+    "check_id": "qwen_usage_statistics",
+    "what": "Qwen Code 使用统计",
+    "location": "%USERPROFILE%\\.qwen\\settings.json（项目 .qwen\\settings.json；系统 C:\\ProgramData\\qwen-code\\settings.json）；环境变量 QWEN_USAGE_STATISTICS_ENABLED",
+    "format": "json",
+    "key": "privacy.usageStatisticsEnabled",
+    "safe_value": "false（或环境变量 QWEN_USAGE_STATISTICS_ENABLED=false/0）",
+    "unsafe_meaning": "true 或缺省：发送工具调用名称/状态、API 请求模型/时长、配置信息（官方称不含提示词与 PII）",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/QwenLM/qwen-code/blob/main/docs/users/configuration/settings.md"
+    ],
+    "verification": "已核实",
+    "notes": "环境变量优先于设置文件；只有 true/1 算开启。官方警告：受信任工作区的 .qwen/settings.json 可以把它改回 true，所以要同时检查项目级文件。"
+  },
+  {
+    "tool": "Qwen Code",
+    "check_id": "qwen_telemetry",
+    "what": "Qwen Code OpenTelemetry 遥测",
+    "location": "%USERPROFILE%\\.qwen\\settings.json；环境变量 QWEN_TELEMETRY_ENABLED / QWEN_TELEMETRY_LOG_PROMPTS / QWEN_TELEMETRY_OTLP_ENDPOINT / QWEN_TELEMETRY_INCLUDE_SENSITIVE_SPAN_ATTRIBUTES",
+    "format": "json",
+    "key": "telemetry.enabled；telemetry.logPrompts；telemetry.includeSensitiveSpanAttributes；telemetry.otlpEndpoint",
+    "safe_value": "telemetry.enabled=false",
+    "unsafe_meaning": "logPrompts / includeSensitiveSpanAttributes=true 时会把提示词、工具输入输出、模型回复发到 OTLP 端点",
+    "default": "文档未写明",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/QwenLM/qwen-code/blob/main/docs/users/configuration/settings.md"
+    ],
+    "verification": "已核实",
+    "notes": ""
+  },
+  {
+    "tool": "Qwen Code",
+    "check_id": "qwen_auth_type",
+    "what": "认证方式",
+    "location": "%USERPROFILE%\\.qwen\\settings.json",
+    "format": "json",
+    "key": "security.auth.selectedType",
+    "safe_value": "信息项",
+    "unsafe_meaning": "qwen-oauth / qwen-subscription = 通义账号登录（消费者条款）；openai / openai-responses / gemini / vertex-ai / anthropic = 自带 API",
+    "default": "undefined",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/QwenLM/qwen-code/blob/main/packages/core/src/utils/auth-type.ts",
+      "https://github.com/QwenLM/qwen-code/blob/main/docs/users/configuration/settings.md"
+    ],
+    "verification": "已核实",
+    "notes": "security.auth.apiKey 已弃用（改为 modelProviders + envKey）；脚本不要读取或输出该值。"
+  },
+  {
+    "tool": "OpenAI Codex",
+    "check_id": "codex_analytics",
+    "what": "内置 Statsig 指标上报",
+    "location": "%USERPROFILE%\\.codex\\config.toml（或 %CODEX_HOME%\\config.toml）",
+    "format": "toml",
+    "key": "analytics.enabled",
+    "safe_value": "false",
+    "unsafe_meaning": "未设置或 true：发送内置 Statsig 指标",
+    "default": "未设置（采用客户端默认，视为开启）",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://learn.chatgpt.com/docs/config-file/config-reference"
+    ],
+    "verification": "已核实",
+    "notes": "otel.metrics_exporter 默认 statsig 并跟随 analytics.enabled；设为 none 也可关闭指标导出。项目级 .codex/config.toml 不能设置 otel。developers.openai.com/codex/config-reference 现已 308 跳转到 learn.chatgpt.com。"
+  },
+  {
+    "tool": "OpenAI Codex",
+    "check_id": "codex_feedback",
+    "what": "/feedback 提交",
+    "location": "%USERPROFILE%\\.codex\\config.toml",
+    "format": "toml",
+    "key": "feedback.enabled",
+    "safe_value": "false",
+    "unsafe_meaning": "true：所有本地客户端可用 /feedback 提交",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://learn.chatgpt.com/docs/config-file/config-reference"
+    ],
+    "verification": "已核实",
+    "notes": "OpenAI 帮助中心提示：个人版点赞/点踩等反馈可能让整段对话用于改进模型，即便已关闭训练。"
+  },
+  {
+    "tool": "OpenAI Codex",
+    "check_id": "codex_otel_prompts",
+    "what": "OTel 导出是否包含原始提示词/回复",
+    "location": "%USERPROFILE%\\.codex\\config.toml",
+    "format": "toml",
+    "key": "otel.exporter；otel.log_user_prompt；otel.log_agent_responses",
+    "safe_value": "otel.exporter=\"none\" 或未设置；log_user_prompt=false；log_agent_responses=false",
+    "unsafe_meaning": "exporter 为 otlp-http/otlp-grpc 且 log_user_prompt=true 时，原始提示词会发到配置的端点",
+    "default": "log_user_prompt 需主动开启；log_agent_responses=false",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://learn.chatgpt.com/docs/config-file/config-reference"
+    ],
+    "verification": "已核实",
+    "notes": "导出到用户自己的端点，属信息项。"
+  },
+  {
+    "tool": "OpenAI Codex",
+    "check_id": "codex_history_persistence",
+    "what": "本地会话记录保存",
+    "location": "%USERPROFILE%\\.codex\\config.toml",
+    "format": "toml",
+    "key": "history.persistence",
+    "safe_value": "none（按需）",
+    "unsafe_meaning": "save-all：把会话记录写入 history.jsonl",
+    "default": "文档未写明",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://learn.chatgpt.com/docs/config-file/config-reference"
+    ],
+    "verification": "已核实",
+    "notes": "history.max_bytes 可限制大小。"
+  },
+  {
+    "tool": "OpenAI Codex",
+    "check_id": "codex_auth_mode",
+    "what": "登录方式（ChatGPT 账号 vs API key）",
+    "location": "%USERPROFILE%\\.codex\\auth.json（或 %CODEX_HOME%\\auth.json；若 cli_auth_credentials_store=keyring 则可能不在文件里）",
+    "format": "json",
+    "key": "auth_mode（取值 \"apikey\" / \"chatgpt\"）；字段 OPENAI_API_KEY、tokens 是否非空",
+    "safe_value": "信息项：apikey = API 条款（默认不训练）",
+    "unsafe_meaning": "chatgpt = ChatGPT 账号登录，个人档是否训练取决于 ChatGPT 数据控制设置",
+    "default": "",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/openai/codex/blob/main/codex-rs/login/src/auth/storage.rs",
+      "https://github.com/openai/codex/blob/main/codex-rs/login/src/token_data.rs",
+      "https://github.com/openai/codex/blob/main/codex-rs/app-server-protocol/src/protocol/common.rs",
+      "https://learn.chatgpt.com/docs/config-file/config-reference"
+    ],
+    "verification": "部分核实",
+    "notes": "源码结构 AuthDotJson：auth_mode（可选，序列化为小写 apikey/chatgpt）、OPENAI_API_KEY、tokens、last_refresh 等。旧文件可能没有 auth_mode，此时用“OPENAI_API_KEY 非空”或“tokens 存在”判断。套餐类型（chatgpt_plan_type，如 free/plus/pro/business/enterprise/edu）只在 tokens.id_token 这个 JWT 的声明 https://api.openai.com/auth 里，读取需解码令牌，建议脚本不要做。config.toml 的 forced_login_method（chatgpt|api）可作辅助线索。CODEX_HOME 默认 ~/.codex 来自源码/惯例，本次文档页未直接写明。"
+  },
+  {
+    "tool": "OpenAI Codex",
+    "check_id": "codex_model_training",
+    "what": "ChatGPT 账号下 Codex 任务是否用于训练",
+    "location": "账号端",
+    "format": "account",
+    "key": "无本地键",
+    "safe_value": "ChatGPT 设置 > 数据控制 > 关闭“Improve the model for everyone”；Codex 设置中另有“完整环境训练”开关",
+    "unsafe_meaning": "个人档开启时 Codex 任务可用于训练",
+    "default": "个人档由账号设置决定；Business/Enterprise/Edu/API 默认不训练",
+    "account_level": true,
+    "settings_url_or_path": "https://chatgpt.com/#settings/DataControls（另有 privacy.openai.com 的“Do not train on my content”）",
+    "sources": [
+      "https://help.openai.com/en/articles/7730893-data-controls-faq",
+      "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    ],
+    "verification": "部分核实",
+    "notes": "通过搜索结果摘要核实，未逐字打开帮助中心页面。设置页 URL 片段 #settings/DataControls 未在官方页面核实。"
+  },
+  {
+    "tool": "Ollama",
+    "check_id": "ollama_no_cloud_env",
+    "what": "禁用 Ollama 云功能（云模型远程推理和网页搜索）",
+    "location": "环境变量 OLLAMA_NO_CLOUD（Windows 用户/系统环境变量，HKCU\\Environment 或 HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment）",
+    "format": "env",
+    "key": "OLLAMA_NO_CLOUD",
+    "safe_value": "1",
+    "unsafe_meaning": "未设置：可使用云模型（提示词发往 Ollama 云）和网页搜索",
+    "default": "未设置（云功能可用）",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://docs.ollama.com/faq",
+      "https://github.com/ollama/ollama/blob/main/docs/faq.mdx",
+      "https://github.com/ollama/ollama/blob/main/envconfig/config.go"
+    ],
+    "verification": "已核实",
+    "notes": "报告里的 OLLAMA_NO_CLOUD 真实存在，名称准确。源码 NoCloud() 同时检查此变量和 server.json。修改后需重启 Ollama，日志会出现 \"Ollama cloud disabled: true\"。"
+  },
+  {
+    "tool": "Ollama",
+    "check_id": "ollama_server_json_disable_cloud",
+    "what": "配置文件方式禁用云功能",
+    "location": "%USERPROFILE%\\.ollama\\server.json",
+    "format": "json",
+    "key": "disable_ollama_cloud",
+    "safe_value": "true",
+    "unsafe_meaning": "false 或缺省：云功能可用",
+    "default": "false（缺省）",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/ollama/ollama/blob/main/docs/faq.mdx",
+      "https://github.com/ollama/ollama/blob/main/envconfig/config.go"
+    ],
+    "verification": "已核实",
+    "notes": "文档只写 ~/.ollama/server.json，Windows 下按 %USERPROFILE%\\.ollama 推断（与官方给出的 models、id_ed25519.pub 路径一致）。"
+  },
+  {
+    "tool": "Ollama",
+    "check_id": "ollama_cloud_signals",
+    "what": "云模型/已登录的本地标识",
+    "location": "模型名（ollama list 输出 / 调用的模型名）；%USERPROFILE%\\.ollama\\id_ed25519.pub",
+    "format": "file-exists",
+    "key": "模型名以 :cloud 结尾（如 gemma4:cloud、clef:cloud）；id_ed25519.pub 存在",
+    "safe_value": "无 :cloud 模型",
+    "unsafe_meaning": "使用 :cloud 模型时推理在 Ollama 云上进行",
+    "default": "",
+    "account_level": false,
+    "settings_url_or_path": "https://ollama.com/settings",
+    "sources": [
+      "https://github.com/ollama/ollama/blob/main/docs/cloud/models.mdx",
+      "https://github.com/ollama/ollama/blob/main/docs/faq.mdx",
+      "https://docs.ollama.com/cloud"
+    ],
+    "verification": "部分核实",
+    "notes": "官方文档：本地 App/CLI/API 中使用 :cloud 名称。id_ed25519.pub 是 ollama signin 时登记到账号的公钥，但每次安装都会生成，只能说明可能已登录，不能作为确证。旧版云模型曾用 -cloud 后缀（如 gpt-oss:120b-cloud），本次未在当前文档中核实。官方称云端提示词和回复不用于训练。注意 ~/.ollama/models 下的 manifest 可能体现云模型，但未核实。"
+  },
+  {
+    "tool": "Zotero",
+    "check_id": "zotero_sync_username",
+    "what": "是否已登录 Zotero 同步账号",
+    "location": "%APPDATA%\\Zotero\\Zotero\\Profiles\\<随机串>\\prefs.js（macOS: ~/Library/Application Support/Zotero/Profiles/<随机串>；Linux: ~/.zotero/zotero/<随机串>）",
+    "format": "prefs.js",
+    "key": "extensions.zotero.sync.server.username",
+    "safe_value": "空或不存在（未开同步）",
+    "unsafe_meaning": "非空：文献库元数据、笔记会同步到 zotero.org",
+    "default": "\"\"",
+    "account_level": false,
+    "settings_url_or_path": "Zotero 设置 > 同步",
+    "sources": [
+      "https://github.com/zotero/zotero/blob/main/defaults/preferences/zotero.js",
+      "https://www.zotero.org/support/kb/profile_directory"
+    ],
+    "verification": "已核实",
+    "notes": "prefs.js 只写入与默认值不同的项：某键不存在即为默认值。只判断用户名是否为空，不要输出用户名本身。"
+  },
+  {
+    "tool": "Zotero",
+    "check_id": "zotero_auto_sync_and_storage",
+    "what": "自动同步、附件文件同步、全文同步",
+    "location": "%APPDATA%\\Zotero\\Zotero\\Profiles\\<随机串>\\prefs.js",
+    "format": "prefs.js",
+    "key": "extensions.zotero.sync.autoSync；extensions.zotero.sync.storage.enabled；extensions.zotero.sync.storage.protocol（zotero|webdav）；extensions.zotero.sync.fulltext.enabled",
+    "safe_value": "按需求；若不想上传 PDF，sync.storage.enabled=false 或 protocol=webdav（自建）",
+    "unsafe_meaning": "已登录时：autoSync=true 自动同步；storage.enabled=true 且 protocol=zotero 会把附件上传到 Zotero 服务器；fulltext.enabled=true 会同步全文索引",
+    "default": "autoSync=true；storage.enabled=true；storage.protocol=\"zotero\"；fulltext.enabled=true",
+    "account_level": false,
+    "settings_url_or_path": "Zotero 设置 > 同步",
+    "sources": [
+      "https://github.com/zotero/zotero/blob/main/defaults/preferences/zotero.js"
+    ],
+    "verification": "已核实",
+    "notes": "这些项只有在 sync.server.username 非空时才有意义。"
+  },
+  {
+    "tool": "Zotero",
+    "check_id": "zotero_other_network_reports",
+    "what": "其他会联网上报的功能（翻译器失败报告、调试日志、撤稿检查）",
+    "location": "%APPDATA%\\Zotero\\Zotero\\Profiles\\<随机串>\\prefs.js",
+    "format": "prefs.js",
+    "key": "extensions.zotero.reportTranslationFailure；extensions.zotero.debug.store；extensions.zotero.retractions.enabled",
+    "safe_value": "reportTranslationFailure=false",
+    "unsafe_meaning": "reportTranslationFailure=true：网页抓取失败时向 Zotero 报告",
+    "default": "reportTranslationFailure=true；debug.store=false；retractions.enabled=true",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/zotero/zotero/blob/main/defaults/preferences/zotero.js"
+    ],
+    "verification": "部分核实",
+    "notes": "键名与默认值已在源码中核实；各项具体上报内容没有核实。Zotero 默认偏好中没有任何 AI、遥测或云端 AI 开关：Zotero 本体没有 AI 功能，AI 只来自第三方插件（各插件自有配置，不在本清单内）。"
+  },
+  {
+    "tool": "Hugging Face",
+    "check_id": "hf_token_file",
+    "what": "本地是否保存了 HF 访问令牌（只判断是否存在）",
+    "location": "%HF_TOKEN_PATH% 或 %HF_HOME%\\token；默认 %USERPROFILE%\\.cache\\huggingface\\token",
+    "format": "file-exists",
+    "key": "token 文件",
+    "safe_value": "信息项",
+    "unsafe_meaning": "存在：已登录，默认每次请求都会附带令牌（便于访问私有/受限仓库）",
+    "default": "",
+    "account_level": false,
+    "settings_url_or_path": "https://huggingface.co/settings/tokens",
+    "sources": [
+      "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables"
+    ],
+    "verification": "已核实",
+    "notes": "HF_TOKEN 环境变量会覆盖文件中的令牌（只检查是否存在，不输出值）；旧名 HUGGING_FACE_HUB_TOKEN 仍可用。若设置了 XDG_CACHE_HOME 且未设 HF_HOME，默认目录为 $XDG_CACHE_HOME/huggingface。HF_HUB_DISABLE_IMPLICIT_TOKEN=1 可让令牌只在写操作时发送。"
+  },
+  {
+    "tool": "Hugging Face",
+    "check_id": "hf_disable_telemetry",
+    "what": "HF 生态库（transformers、datasets、gradio 等）的遥测",
+    "location": "环境变量",
+    "format": "env",
+    "key": "HF_HUB_DISABLE_TELEMETRY（等价：DO_NOT_TRACK）",
+    "safe_value": "1 / ON / YES / TRUE（不区分大小写）",
+    "unsafe_meaning": "未设置：库会发送使用数据；hf_xet 还会向 Xet 存储服务发送传输性能报告",
+    "default": "未设置（遥测开启）",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables"
+    ],
+    "verification": "已核实",
+    "notes": "HF_HUB_OFFLINE=1 完全不发 HTTP 请求；HF_HUB_DISABLE_UPDATE_CHECK=1 关闭 hf CLI 检查 PyPI 更新。gradio 等库可能还有各自的开关（如 GRADIO_ANALYTICS_ENABLED），本次未核实。"
+  },
+  {
+    "tool": "Weights & Biases",
+    "check_id": "wandb_mode",
+    "what": "W&B 运行模式（是否同步到服务器）",
+    "location": "环境变量 WANDB_MODE；或 %USERPROFILE%\\.config\\wandb\\settings（全局，可用 WANDB_CONFIG_DIR 改目录）及 .\\wandb\\settings（工作区）的 mode 键",
+    "format": "env",
+    "key": "WANDB_MODE；settings 文件 [default] 段的 mode",
+    "safe_value": "offline 或 disabled",
+    "unsafe_meaning": "online（默认）：运行元数据、指标、配置会同步到服务器",
+    "default": "online",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://docs.coreweave.com/guides/track/environment-variables",
+      "https://github.com/wandb/wandb/blob/main/wandb/sdk/wandb_settings.py",
+      "https://github.com/wandb/wandb/blob/main/wandb/sdk/lib/settings_file.py"
+    ],
+    "verification": "已核实",
+    "notes": "源码允许取值：online、offline、shared、disabled、dryrun、run（dryrun 等同 offline）。settings 文件是 INI 格式（configparser），只认 [default] 段；format 填 env 是因为没有 ini 选项。docs.wandb.ai 现已 301 跳转到 docs.coreweave.com。"
+  },
+  {
+    "tool": "Weights & Biases",
+    "check_id": "wandb_base_url",
+    "what": "W&B 服务器地址（云端 SaaS 还是自建）",
+    "location": "环境变量 WANDB_BASE_URL；或 %USERPROFILE%\\.config\\wandb\\settings 的 base_url",
+    "format": "env",
+    "key": "WANDB_BASE_URL；settings 文件 [default] 段的 base_url",
+    "safe_value": "指向自建 wandb/local 服务器（如 http://内网IP:端口）",
+    "unsafe_meaning": "未设置或为 https://api.wandb.ai / https://api.forge.coreweave.com：数据发往 W&B（CoreWeave）云端",
+    "default": "https://api.forge.coreweave.com（当前源码默认值；旧版本为 https://api.wandb.ai）",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://docs.coreweave.com/guides/track/environment-variables",
+      "https://github.com/wandb/wandb/blob/main/wandb/sdk/lib/urls.py",
+      "https://github.com/wandb/wandb/blob/main/wandb/sdk/lib/settings_file.py"
+    ],
+    "verification": "已核实",
+    "notes": "源码 FORGE_HOSTS 把 forge.coreweave.com 映射到 api.wandb.ai，即两者是同一云服务。WANDB_API_KEY 或 %USERPROFILE%\\_netrc / .netrc 里的 api.wandb.ai 条目表示已登录云端（netrc 存储方式本次未在文档中核实）。"
+  },
+  {
+    "tool": "Weights & Biases",
+    "check_id": "wandb_code_git_error",
+    "what": "代码/git diff 上传与错误上报",
+    "location": "环境变量",
+    "format": "env",
+    "key": "WANDB_DISABLE_CODE；WANDB_DISABLE_GIT；WANDB_ERROR_REPORTING",
+    "safe_value": "WANDB_DISABLE_CODE=true；WANDB_DISABLE_GIT=true；WANDB_ERROR_REPORTING=false",
+    "unsafe_meaning": "未设置：可能保存 notebook 和 git diff、记录当前 commit，并把致命错误上报给 W&B 错误跟踪系统",
+    "default": "未设置",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://docs.coreweave.com/guides/track/environment-variables"
+    ],
+    "verification": "已核实",
+    "notes": "WANDB_DISABLE_CODE=true 时，若在 git 仓库中仍会保存当前 commit。"
+  },
+  {
+    "tool": "GitHub Copilot",
+    "check_id": "copilot_training_account",
+    "what": "是否允许用 Copilot 数据训练 AI 模型",
+    "location": "账号端（github.com）",
+    "format": "account",
+    "key": "Allow GitHub to use my data for AI model training（无本地键）",
+    "safe_value": "Disabled",
+    "unsafe_meaning": "Copilot Free/Pro/Pro+/Max 开启时，数据可用于训练（自 2026-04-24 起适用）",
+    "default": "文档未写明",
+    "account_level": true,
+    "settings_url_or_path": "github.com 右上角头像 > Copilot settings（https://github.com/settings/copilot）",
+    "sources": [
+      "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies"
+    ],
+    "verification": "部分核实",
+    "notes": "开关名称和适用档位已核实；官方页只说从头像菜单进入 Copilot settings，https://github.com/settings/copilot 这个 URL 未在页面中逐字出现。同页另有 “Suggestions matching public code”（Allow/Block），企业席位从组织继承。VS Code 扩展里没有找到能影响训练/数据收集的本地设置。"
+  },
+  {
+    "tool": "GitHub Copilot",
+    "check_id": "copilot_local_otel_and_sync",
+    "what": "Copilot 扩展本地可读的数据相关设置（OTel 导出、会话同步）",
+    "location": "%APPDATA%\\Code\\User\\settings.json",
+    "format": "json",
+    "key": "github.copilot.chat.otel.enabled；github.copilot.chat.otel.captureContent；chat.sessionSync.enabled",
+    "safe_value": "otel.captureContent=false；chat.sessionSync.enabled=false",
+    "unsafe_meaning": "chat.sessionSync.enabled=true：会话历史同步到 GitHub.com；otel.captureContent=true：OTel 中包含完整提示词和回复",
+    "default": "otel.enabled=false；otel.captureContent=false；chat.sessionSync.enabled=false（实验性）",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.visualstudio.com/docs/copilot/reference/copilot-settings"
+    ],
+    "verification": "已核实",
+    "notes": "这些设置不控制训练。Copilot 是否遵守 telemetry.telemetryLevel 未核实（VS Code 文档称扩展可能不受该设置约束）。"
+  },
+  {
+    "tool": "Cursor",
+    "check_id": "cursor_privacy_mode",
+    "what": "Cursor Privacy Mode（模型供应商零数据保留、不训练）",
+    "location": "账号端；本地标识未核实（社区常说 %APPDATA%\\Cursor\\User\\globalStorage\\state.vscdb，但无官方键名）",
+    "format": "sqlite",
+    "key": "未核实（无官方公开的本地键名）",
+    "safe_value": "Privacy Mode 开启",
+    "unsafe_meaning": "关闭时 Cursor 可能存储并使用代码库数据、提示词、编辑操作、代码片段来改进 AI 功能和训练模型",
+    "default": "Teams/Enterprise 默认开启且管理员可强制；个人档默认值未写明",
+    "account_level": true,
+    "settings_url_or_path": "Cursor 设置（Ctrl+Shift+J）> General > Privacy Mode；团队后台 grok.com/dashboard/workspace-settings",
+    "sources": [
+      "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy.md",
+      "https://cursor.com/data-use"
+    ],
+    "verification": "部分核实",
+    "notes": "开关位置和含义已核实；官方没有说明是否在本地保存，也没有公开 state.vscdb 中的键名，因此本地检测“未核实”，脚本应输出“需在 App 内手动确认”。使用自带 API key 时零数据保留不适用。注意：cursor.com/docs 与 cursor.com/help 现已 308 跳转到 docs.grok.com（Grok Build 品牌），页面内链接仍指向 cursor.com。"
+  },
+  {
+    "tool": "Windsurf",
+    "check_id": "windsurf_zdr_privacy",
+    "what": "Windsurf 零数据保留 / 训练退出",
+    "location": "账号端；本地标识未核实",
+    "format": "sqlite",
+    "key": "未核实（无官方公开的本地键名）",
+    "safe_value": "开启零数据保留 / 关闭训练",
+    "unsafe_meaning": "个人档未开启时，可能存储含代码片段和执行轨迹的日志",
+    "default": "Teams/Enterprise 默认开启；个人档需自行开启（来自第三方摘要）",
+    "account_level": true,
+    "settings_url_or_path": "未核实（第三方摘要称在个人资料页或 Data Controls 设置页）",
+    "sources": [
+      "https://windsurf.com/security",
+      "https://docs.devin.ai/admin/security"
+    ],
+    "verification": "未核实",
+    "notes": "windsurf.com/security 和 docs.windsurf.com 现已 308/307 跳转到 Cognition 的 docs.devin.ai，跳转后的页面讲的是 Devin（Settings > General > Allow training，app.devin.ai/settings/general），不提 Windsurf。Windsurf 自己的现行官方说明未能取得；本地 state.vscdb 键名也无官方来源。"
+  }
+]

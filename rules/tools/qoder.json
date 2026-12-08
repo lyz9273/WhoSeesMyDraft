@@ -1,0 +1,105 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "qoder",
+  "name": "Qoder",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "~/.qoder"
+    },
+    {
+      "type": "command",
+      "name": "qodercli"
+    },
+    {
+      "type": "registry",
+      "pattern": "^Qoder"
+    }
+  ],
+  "tos": [
+    "Qoder|国际版（个人）",
+    "Qoder|国际版 Teams / Enterprise",
+    "Qoder CN|个人 / 企业"
+  ],
+  "checks": [
+    {
+      "id": "qoder_usage",
+      "what": "Qoder CLI 使用数据共享（关闭即进入隐私模式）",
+      "severity": "content",
+      "format": "json",
+      "location": [
+        "%QODER_CONFIG_DIR%/settings.json",
+        "~/.qoder/settings.json"
+      ],
+      "skip_if_missing": false,
+      "key": "privacy.usageStatisticsEnabled",
+      "safe": {
+        "equals": false
+      },
+      "default": "true",
+      "fix": "~/.qoder/settings.json 加 \"privacy\": {\"usageStatisticsEnabled\": false}",
+      "note": "这是 CLI 的设置；Qoder 桌面应用的隐私开关在 设置 → 通用，本地键名未核实。",
+      "source": "https://docs.qoder.com/cli/settings-reference",
+      "verification": "已核实"
+    },
+    {
+      "id": "qoder_ai_code_stats",
+      "what": "上报 AI 生成代码的统计",
+      "severity": "usage",
+      "format": "json",
+      "location": [
+        "%QODER_CONFIG_DIR%/settings.json",
+        "~/.qoder/settings.json"
+      ],
+      "key": "aiCodeStatistics.enabled",
+      "safe": {
+        "equals": false
+      },
+      "default": "true",
+      "fix": "~/.qoder/settings.json 加 \"aiCodeStatistics\": {\"enabled\": false}，然后重启",
+      "source": "https://docs.qoder.com/cli/settings-reference",
+      "verification": "已核实"
+    }
+  ],
+  "project_checks": [
+    {
+      "id": "qoder_usage_project",
+      "what": "项目里的 .qoder/settings.json 是否打开了使用数据共享",
+      "severity": "content",
+      "format": "json",
+      "location": [
+        "{project}/.qoder/settings.local.json",
+        "{project}/.qoder/settings.json"
+      ],
+      "inherit_if_absent": true,
+      "key": "privacy.usageStatisticsEnabled",
+      "safe": {
+        "equals": false
+      },
+      "fix": "删掉这一项，或改为 false",
+      "source": "https://docs.qoder.com/cli/settings-reference",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Qoder",
+    "checks": {
+      "qoder_usage": {
+        "what": "Qoder CLI usage data sharing (turning it off enters Privacy mode)",
+        "default": "true",
+        "fix": "In ~/.qoder/settings.json add \"privacy\": {\"usageStatisticsEnabled\": false}",
+        "note": "This is the CLI setting; the Qoder desktop app's privacy switch is under Settings → General and its local key is unverified."
+      },
+      "qoder_ai_code_stats": {
+        "what": "Report statistics on AI-generated code",
+        "default": "true",
+        "fix": "In ~/.qoder/settings.json add \"aiCodeStatistics\": {\"enabled\": false}, then restart"
+      },
+      "qoder_usage_project": {
+        "what": "Does the project's .qoder/settings.json turn usage data sharing on?",
+        "fix": "Remove the key or set it to false"
+      }
+    }
+  }
+}

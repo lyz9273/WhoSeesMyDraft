@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "cursor",
+  "name": "Cursor",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "%APPDATA%/Cursor"
+    },
+    {
+      "type": "registry",
+      "pattern": "^Cursor"
+    }
+  ],
+  "tos": [
+    "Cursor|个人默认（Privacy Mode 关闭）",
+    "Cursor|Privacy Mode 开启 / Team / Enterprise"
+  ],
+  "account": [
+    {
+      "what": "开启 Privacy Mode（模型供应商零数据保留、不训练）",
+      "where": "Cursor → Settings → General → Privacy Mode",
+      "default": "Team/Enterprise 默认开启；个人档默认值未写明",
+      "note": "官方没有公开本地键名，脚本读不到，请在 App 里确认。使用自己的 API key 时零数据保留不适用。",
+      "source": "https://cursor.com/data-use",
+      "verification": "部分核实"
+    }
+  ],
+  "en": {
+    "name": "Cursor",
+    "account": [
+      {
+        "what": "Turn on Privacy Mode (zero data retention at model providers, no training)",
+        "where": "Cursor → Settings → General → Privacy Mode",
+        "default": "On by default for Team/Enterprise; personal default not stated",
+        "note": "No official local key is published, so the script cannot read it; confirm in the app. Zero retention does not apply when you bring your own API key."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "ollama",
+  "name": "Ollama",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "~/.ollama"
+    },
+    {
+      "type": "command",
+      "name": "ollama"
+    },
+    {
+      "type": "registry",
+      "pattern": "^Ollama"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "ollama_no_cloud",
+      "what": "禁用 Ollama 云功能（云模型远程推理、网页搜索）",
+      "format": "env",
+      "key": "OLLAMA_NO_CLOUD",
+      "safe": {
+        "truthy": true
+      },
+      "any_of": [
+        {
+          "format": "env",
+          "key": "OLLAMA_NO_CLOUD",
+          "safe": {
+            "truthy": true
+          }
+        },
+        {
+          "format": "json",
+          "location": "~/.ollama/server.json",
+          "key": "disable_ollama_cloud",
+          "safe": {
+            "equals": true
+          }
+        }
+      ],
+      "default": "云功能可用",
+      "fix": "设用户环境变量 OLLAMA_NO_CLOUD=1，或在 ~/.ollama/server.json 写 {\"disable_ollama_cloud\": true}，然后重启 Ollama",
+      "note": "只用本地模型时风险很低；名字以 :cloud 结尾的模型会把提示词发到 Ollama 云端。",
+      "source": "https://docs.ollama.com/faq",
+      "verification": "已核实",
+      "severity": "on_demand",
+      "fix_optin": true
+    }
+  ],
+  "en": {
+    "name": "Ollama",
+    "checks": {
+      "ollama_no_cloud": {
+        "what": "Disable Ollama cloud features (remote cloud models, web search)",
+        "default": "Cloud features available",
+        "fix": "Set the user env var OLLAMA_NO_CLOUD=1, or put {\"disable_ollama_cloud\": true} in ~/.ollama/server.json, then restart Ollama",
+        "note": "Low risk if you only use local models; models whose names end in :cloud send prompts to Ollama's cloud."
+      }
+    }
+  }
+}

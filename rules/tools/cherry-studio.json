@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "cherry-studio",
+  "name": "Cherry Studio",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "%APPDATA%/CherryStudio"
+    },
+    {
+      "type": "registry",
+      "pattern": "^Cherry Studio$"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "cherry_data_collection",
+      "what": "匿名数据收集（使用统计 + Sentry 崩溃报告，v2）",
+      "severity": "usage",
+      "format": "sqlite",
+      "location": "%APPDATA%/CherryStudio/Data/cherrystudio.sqlite",
+      "query": "SELECT value FROM preference WHERE scope = 'default' AND key = 'app.privacy.data_collection.enabled'",
+      "key": "app.privacy.data_collection.enabled",
+      "safe": {
+        "equals": false
+      },
+      "default": "true",
+      "fix": "设置 → 隐私/常规 → 关闭数据收集",
+      "note": "只检查 v2.x（SQLite）。v1.x 存在浏览器 localStorage 里，脚本读不到；v1 默认同样开启。",
+      "source": "https://github.com/CherryHQ/cherry-studio/blob/v2.2.7/src/shared/data/preference/preferenceSchemas.ts",
+      "verification": "部分核实"
+    }
+  ],
+  "en": {
+    "name": "Cherry Studio",
+    "checks": {
+      "cherry_data_collection": {
+        "what": "Anonymous data collection (usage stats + Sentry crash reports, v2)",
+        "default": "true",
+        "fix": "Settings → Privacy/General → turn off data collection",
+        "note": "Only v2.x (SQLite) is checked. v1.x keeps it in browser localStorage, which the script cannot read; it is also on by default there."
+      }
+    }
+  }
+}

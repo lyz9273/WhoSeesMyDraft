@@ -1,0 +1,113 @@
+[
+  {
+    "tool": "DVC",
+    "check_id": "dvc_analytics",
+    "version": "3.67.1，treeverse/dvc main@b59add9（2026-11-06）",
+    "facts": [
+      "环境变量 DVC_NO_ANALYTICS：enabled = not os.getenv(...)，任何非空值都关闭（含 0/false），空串不关闭",
+      "配置键 core.analytics，默认 True，Bool 只接受 true/false",
+      "全局配置 %LOCALAPPDATA%\\iterative\\dvc\\config（INI/configobj），系统级 C:\\ProgramData\\iterative\\dvc\\config，项目 .dvc/config 与 .dvc/config.local；环境变量优先于配置",
+      "发送：命令类、返回码、版本、系统信息、随机 user_id、remotes、git 远程路径 MD5；不含文件内容",
+      "另有更新检查 core.check_update"
+    ],
+    "sources": [
+      "https://github.com/treeverse/dvc/blob/main/dvc/analytics.py#L47-L94",
+      "https://github.com/treeverse/dvc/blob/main/dvc/config_schema.py#L289",
+      "https://github.com/treeverse/dvc/blob/main/dvc/dirs.py#L12-L21",
+      "https://dvc.org/doc/user-guide/analytics"
+    ],
+    "verification": "已核实"
+  },
+  {
+    "tool": "Gradio",
+    "check_id": "gradio_analytics",
+    "version": "6.33.0，main@76932b2（2026-12-07）",
+    "facts": [
+      "os.getenv('GRADIO_ANALYTICS_ENABLED','True') == 'True'，区分大小写；其他任何值都关闭",
+      "gr.Blocks(analytics_enabled=...) 优先于环境变量",
+      "无配置文件、无 CLI",
+      "发送版本、组件和事件名、启动方式等，不含输入输出；经 huggingface_hub._send_telemetry_in_thread，不受 HF_HUB_DISABLE_TELEMETRY / DO_NOT_TRACK 影响",
+      "同一开关控制版本检查；share=True 隧道请求不受控"
+    ],
+    "sources": [
+      "https://github.com/gradio-app/gradio/blob/main/gradio/analytics.py#L42-L46",
+      "https://github.com/gradio-app/gradio/blob/main/gradio/blocks.py#L1394-L1402",
+      "https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/10_environment-variables.md",
+      "https://github.com/huggingface/huggingface_hub/blob/main/src/huggingface_hub/utils/_telemetry.py"
+    ],
+    "verification": "已核实"
+  },
+  {
+    "tool": "Streamlit",
+    "check_id": "streamlit_usage_stats",
+    "version": "1.68.0，develop@c8edc05（2026-12-08）",
+    "facts": [
+      "browser.gatherUsageStats，bool，默认 True",
+      "全局 %USERPROFILE%\\.streamlit\\config.toml，项目 .streamlit/config.toml；优先级：默认 < 全局 < 项目 < 脚本目录 < 环境变量 < 命令行",
+      "环境变量 STREAMLIT_BROWSER_GATHER_USAGE_STATS，按 Click BOOL 解析",
+      "统计由查看者浏览器发送，含 window.location.href、页面标题、st 命令使用情况",
+      "首次运行填写的邮箱单独上报，不受此开关控制"
+    ],
+    "sources": [
+      "https://github.com/streamlit/streamlit/blob/develop/lib/streamlit/config.py#L1520-L1526",
+      "https://github.com/streamlit/streamlit/blob/develop/lib/streamlit/config_option.py#L321-L324",
+      "https://github.com/streamlit/streamlit/blob/develop/frontend/app/src/MetricsManager.ts",
+      "https://docs.streamlit.io/develop/concepts/configuration/options"
+    ],
+    "verification": "已核实"
+  },
+  {
+    "tool": "Ultralytics",
+    "check_id": "ultralytics_sync",
+    "version": "8.4.230，main@8dd3b8e（2026-12-08），settings 0.0.8",
+    "facts": [
+      "设置文件 Path.home()/AppData/Roaming/Ultralytics/settings.json，可用 YOLO_CONFIG_DIR 改基目录",
+      "sync 默认 true；类型校验，非布尔值被重置为默认 true",
+      "yolo settings sync=False",
+      "GA 上报含模型文件名、GPU、数据集名（data= 文件名）、训练集大小等；Sentry 崩溃报告（需装 sentry_sdk）",
+      "YOLO_OFFLINE 仅见于源码，会同时阻止联网功能，不作为修复建议"
+    ],
+    "sources": [
+      "https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/__init__.py#L1242-L1297",
+      "https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/events.py",
+      "https://docs.ultralytics.com/help/privacy/",
+      "https://docs.ultralytics.com/usage/settings/"
+    ],
+    "verification": "已核实"
+  },
+  {
+    "tool": "conda",
+    "check_id": "conda_anaconda_telemetry",
+    "version": "conda-anaconda-telemetry 0.4.0（ade18b4），conda main@576a6d4",
+    "facts": [
+      "plugins.anaconda_telemetry，PrimitiveParameter(True, bool)",
+      "conda config --set plugins.anaconda_telemetry false，或卸载插件",
+      "环境变量 CONDA_PLUGINS_ANACONDA_TELEMETRY（按 conda 插件配置规则映射，文档未单列）",
+      "Miniconda 26.9.4、Anaconda Distribution 默认附带",
+      "请求头含当前环境全部已装包、搜索词、安装参数；另有 OpenTelemetry 事件"
+    ],
+    "sources": [
+      "https://github.com/anaconda/conda-anaconda-telemetry/blob/main/conda_anaconda_telemetry/hooks.py#L56-L305",
+      "https://github.com/conda/conda/blob/main/conda/plugins/config.py#L101-L105"
+    ],
+    "verification": "已核实"
+  },
+  {
+    "tool": "conda",
+    "check_id": "conda_anon_usage",
+    "version": "anaconda-anon-usage 0.8.1（0be1360）",
+    "facts": [
+      "anaconda_anon_usage，PrimitiveParameter(True)，boolify 接受 false/off/no",
+      "conda config --set anaconda_anon_usage off",
+      "环境变量 CONDA_ANACONDA_ANON_USAGE（conda 通用 CONDA_<NAME> 规则）",
+      ".condarc 搜索路径见 conda/base/constants.py；系统级 #!final 可强制开启",
+      "附带客户端/会话/环境随机标识，登录后附带 Anaconda 账号 ID；关闭后仍发送版本号"
+    ],
+    "sources": [
+      "https://github.com/anaconda/anaconda-anon-usage/blob/main/anaconda_anon_usage/patch.py#L144-L158",
+      "https://github.com/anaconda/anaconda-anon-usage/blob/main/README.md",
+      "https://github.com/conda/conda/blob/main/conda/base/constants.py#L39-L73"
+    ],
+    "verification": "已核实"
+  }
+]

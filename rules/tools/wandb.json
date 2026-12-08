@@ -1,0 +1,140 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "wandb",
+  "name": "Weights & Biases",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "~/.config/wandb"
+    },
+    {
+      "type": "command",
+      "name": "wandb"
+    },
+    {
+      "type": "env",
+      "name": "WANDB_API_KEY"
+    }
+  ],
+  "tos": [
+    "Weights & Biases|多租户 SaaS 免费 / 学术账号",
+    "Weights & Biases|多租户 SaaS 付费（Pro/Enterprise）",
+    "Weights & Biases|Self-Managed（自管云 / 本地部署）"
+  ],
+  "checks": [
+    {
+      "id": "wandb_sync",
+      "what": "实验数据是否同步到 W&B 云端",
+      "format": "env",
+      "key": "WANDB_MODE",
+      "safe": {
+        "in": [
+          "offline",
+          "disabled",
+          "dryrun"
+        ]
+      },
+      "any_of": [
+        {
+          "key": "WANDB_MODE",
+          "safe": {
+            "in": [
+              "offline",
+              "disabled",
+              "dryrun"
+            ]
+          },
+          "also_in": [
+            {
+              "location": "%WANDB_CONFIG_DIR%/settings",
+              "format": "ini",
+              "key": "mode"
+            },
+            {
+              "location": "~/.config/wandb/settings",
+              "format": "ini",
+              "key": "mode"
+            }
+          ]
+        },
+        {
+          "key": "WANDB_BASE_URL",
+          "safe": {
+            "regex": "^(?!.*(wandb\\.ai|coreweave\\.com))https?://"
+          },
+          "also_in": [
+            {
+              "location": "%WANDB_CONFIG_DIR%/settings",
+              "format": "ini",
+              "key": "base_url"
+            },
+            {
+              "location": "~/.config/wandb/settings",
+              "format": "ini",
+              "key": "base_url"
+            }
+          ]
+        }
+      ],
+      "default": "online，同步到 W&B 云（api.wandb.ai）",
+      "fix": "未发表的实验可设 WANDB_MODE=offline，或把 WANDB_BASE_URL 指向自建服务器",
+      "note": "项目目录下的 ./wandb/settings 和代码里的 wandb.init(mode=...) 未检查；用 --project 扫描代码。",
+      "source": "https://docs.coreweave.com/guides/track/environment-variables",
+      "verification": "已核实",
+      "severity": "content",
+      "fix_optin": true
+    },
+    {
+      "id": "wandb_code",
+      "what": "是否禁止上传代码",
+      "format": "env",
+      "key": "WANDB_DISABLE_CODE",
+      "info_only": true,
+      "note": "设为 true 时，如果在 git 仓库里，仍会记录当前 commit。",
+      "source": "https://docs.coreweave.com/guides/track/environment-variables",
+      "verification": "已核实"
+    }
+  ],
+  "project_checks": [
+    {
+      "id": "wandb_mode_project",
+      "what": "项目里的 wandb/settings 是否设为在线同步",
+      "severity": "content",
+      "format": "ini",
+      "location": "{project}/wandb/settings",
+      "inherit_if_absent": true,
+      "key": "mode",
+      "safe": {
+        "in": [
+          "offline",
+          "disabled",
+          "dryrun"
+        ]
+      },
+      "fix": "未发表的实验改为 mode = offline，或把 base_url 指向自建服务器",
+      "source": "https://docs.coreweave.com/guides/track/environment-variables",
+      "verification": "已核实",
+      "fix_optin": true
+    }
+  ],
+  "en": {
+    "name": "Weights & Biases",
+    "checks": {
+      "wandb_sync": {
+        "what": "Are experiments synced to the W&B cloud?",
+        "default": "online, synced to W&B cloud (api.wandb.ai)",
+        "fix": "For unpublished work set WANDB_MODE=offline, or point WANDB_BASE_URL to a self-hosted server",
+        "note": "Project ./wandb/settings is checked with --project; wandb.init(mode=...) in code shows up in the project scan."
+      },
+      "wandb_code": {
+        "what": "Code upload disabled?",
+        "note": "With true, the current commit is still recorded inside a git repo."
+      },
+      "wandb_mode_project": {
+        "what": "Does the project's wandb/settings sync online?",
+        "fix": "For unpublished work set mode = offline, or point base_url to a self-hosted server"
+      }
+    }
+  }
+}

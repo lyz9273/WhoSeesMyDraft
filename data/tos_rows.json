@@ -1,0 +1,2501 @@
+{
+ "as_of": "2026-12-09",
+ "rows": [
+  {
+   "service": "OpenAI ChatGPT",
+   "tier": "免费/Plus/Pro（消费版）",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认可能用于训练，除非主动关闭",
+   "safe_config": "关闭 Improve the model for everyone；不点分享链接；未发表内容改走 API/Enterprise",
+   "verification": "已核实",
+   "sources": [
+    "https://openai.com/policies/terms-of-use/",
+    "https://openai.com/policies/row-privacy-policy/",
+    "https://help.openai.com/en/articles/11752874-chatgpt-agent"
+   ]
+  },
+  {
+   "service": "OpenAI ChatGPT / OpenAI API",
+   "tier": "Team(Business)/Enterprise/Edu/API",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "默认不训练；API 需在控制台明确 opt-in 才参与改进",
+   "safe_config": "申请 ZDR；选择数据驻留区域；签 DPA",
+   "verification": "已核实",
+   "sources": [
+    "https://openai.com/business-data/",
+    "https://openai.com/index/offering-zero-data-retention-for-frontier-models/"
+   ]
+  },
+  {
+   "service": "Anthropic Claude",
+   "tier": "Free/Pro/Max/Ultra（消费版）",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "由用户选择；开启即用于训练。官方公告未写明默认开或关，第三方核查称 2025 年弹窗预设为开启",
+   "safe_config": "Privacy Settings 关闭改进模型开关并亲眼确认；不提交点赞/点踩反馈",
+   "verification": "已核实",
+   "sources": [
+    "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+    "https://privacy.claude.com/en/articles/7996868",
+    "https://trust.anthropic.com/doc/trust",
+    "https://www.anthropic.com/legal/archive/99a99900-9830-4383-85ab-47896850d1e5"
+   ]
+  },
+  {
+   "service": "Anthropic Claude",
+   "tier": "Team/Enterprise/API/Gov/教育（商业版）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "默认不训练；例外为明确提交反馈或以其他方式明确允许",
+   "safe_config": "申请 ZDR；管理员关闭 Rate chats",
+   "verification": "已核实",
+   "sources": [
+    "https://privacy.claude.com/en/articles/7996868",
+    "https://trust.anthropic.com/doc/trust",
+    "https://www.anthropic.com/legal/commercial-terms"
+   ]
+  },
+  {
+   "service": "Google Gemini",
+   "tier": "Gemini App 个人账号",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "18 岁以上默认用聊天内容（含文字与上传）训练生成式 AI 模型；音频与 Gemini Live 视频/屏幕共享默认不用于训练",
+   "safe_config": "取消勾选“Chat content including text & uploads”（或关闭 Gemini History），不点反馈、不接第三方联网应用；未发表内容改走 Vertex/Workspace",
+   "verification": "已核实",
+   "sources": [
+    "https://support.google.com/gemini/answer/13594961?hl=en-MY",
+    "https://support.google.com/gemini/answer/13278892?hl=en",
+    "https://blog.google/innovation-and-ai/products/gemini-app/updated-controls/"
+   ]
+  },
+  {
+   "service": "Google AI Studio / Gemini API",
+   "tier": "免费额度（Unpaid Services）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "会用提交内容与响应改进与开发 Google 产品和机器学习技术",
+   "safe_config": "免费层内无安全配置；需开通计费改用付费 API，或身处 EEA/瑞士/英国",
+   "verification": "已核实",
+   "sources": [
+    "https://aistudio.google.com/docs/terms"
+   ]
+  },
+  {
+   "service": "Google Gemini API",
+   "tier": "付费服务（Paid Services）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "不用提示或响应改进产品，按 DPA 处理",
+   "safe_config": "无 ZDR 选项；需零保留与驻留时改用 Vertex AI 区域端点",
+   "verification": "已核实",
+   "sources": [
+    "https://aistudio.google.com/docs/terms"
+   ]
+  },
+  {
+   "service": "Google Vertex AI / Gemini in Workspace",
+   "tier": "企业（Vertex AI、Workspace qualifying edition）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "未经事先许可或指示不训练或微调，覆盖平台全部托管模型",
+   "safe_config": "用区域端点；关闭请求-响应日志、Interactions API 设 store=false、避开 Grounding；Workspace 设短保留期",
+   "verification": "已核实",
+   "sources": [
+    "https://cloud.google.com/vertex-ai/generative-ai/docs/vertex-ai-zero-data-retention",
+    "https://support.google.com/a/answer/15706919?hl=en-CA"
+   ]
+  },
+  {
+   "service": "Microsoft Copilot",
+   "tier": "个人版（个人 Microsoft 账号）",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "官方旧版 FAQ 称对话可用于训练、可 opt-out；另有资料称 2026-08-18 起新版 app 不用提示词训练基础模型，未见单一无歧义官方表述",
+   "safe_config": "在隐私设置中关闭训练、手动删除活动历史；未发表内容改用工作账号 Copilot Chat（EDP）",
+   "verification": "已核实",
+   "sources": [
+    "https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot"
+   ]
+  },
+  {
+   "service": "Microsoft 365 Copilot / Azure OpenAI",
+   "tier": "工作/学校 Entra 账号（EDP）/ Azure OpenAI（Foundry Models）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不用于训练基础 LLM；Azure OpenAI 未经许可不训练，不对 OpenAI 或其他客户开放",
+   "safe_config": "仅用工作账号；Azure 申请 Modified Abuse Monitoring；管理员慎开第三方模型",
+   "verification": "已核实",
+   "sources": [
+    "https://learn.microsoft.com/en-gb/copilot/plan/microsoft-365-copilot-privacy",
+    "https://learn.microsoft.com/en-ie/answers/questions/6031402/zero-data-retention-security-and-data-privacy-in-a"
+   ]
+  },
+  {
+   "service": "DeepSeek",
+   "tier": "网页版/App/国际 API（英文政策）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认用于训练和改进模型",
+   "safe_config": "网页版/App 关闭“数据用于优化体验”；国际 API 用户发邮件行使退出权并留存回执；不输入未发表内容",
+   "verification": "已核实",
+   "sources": [
+    "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+    "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
+    "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
+   ]
+  },
+  {
+   "service": "Qwen Chat（国际版）",
+   "tier": "网页版消费版（qwen.ai / chat.qwen.ai）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认可用去标识化用户内容与反馈训练；服务协议表述更宽，称内容可用于开发产品与训练模型",
+   "safe_config": "邮件 opt-out 且不提交评分反馈",
+   "verification": "部分核实",
+   "sources": [
+    "https://github.com/opentermsarchive/genai-eu-versions/blob/HEAD/Qwen%20Chat/Privacy%20Policy.md",
+    "https://github.com/opentermsarchive/genai-eu-versions/blob/HEAD/Qwen%20Chat/Terms%20of%20Service.md"
+   ]
+  },
+  {
+   "service": "阿里云 Model Studio（百炼国际）",
+   "tier": "API",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "默认不训练，除非另行同意（Product Terms §4.48，次级来源转述）",
+   "safe_config": "选非大陆区域、按工作区申请 ZDR、避开第三方厂商模型",
+   "verification": "部分核实",
+   "sources": [
+    "https://www.alibabacloud.com/help/tc/model-studio/data-retention-policy",
+    "https://privacywatch.wyrdwerk.com/p/alibaba-qwen（次级）"
+   ]
+  },
+  {
+   "service": "xAI Grok",
+   "tier": "消费版（grok.com / Grok App）及 X 内 Grok",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认用提示、搜索、提交材料及回复训练；X 内 Grok 还可用公开帖子与互动训练并共享给可训练的合作方",
+   "safe_config": "关闭 Improve the model、使用 Private Chat、X 设置中 opt-out、不点分享与反馈",
+   "verification": "部分核实",
+   "sources": [
+    "https://x.ai/legal/faq",
+    "https://vdf.ai/blog/is-grok-safe-for-confidential-information/（次级）",
+    "https://www.gjalla.io/data-policies/xai/（次级）"
+   ]
+  },
+  {
+   "service": "xAI Grok",
+   "tier": "Business/Enterprise/API",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "不训练；API 未经明确许可不训练（以免费额度换 opt-in 为例外）（次级来源）",
+   "safe_config": "API 启用团队级 ZDR、拒绝免费额度换训练；企业版签 DPA",
+   "verification": "次级来源",
+   "sources": [
+    "https://www.gjalla.io/data-policies/xai/（次级）",
+    "https://vdf.ai/blog/is-grok-safe-for-confidential-information/（次级）"
+   ]
+  },
+  {
+   "service": "Mistral AI",
+   "tier": "Vibe 消费版（Free/Pro/Teams/Student）及 Studio 免费档",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认用输入与输出训练，可随时 opt-out",
+   "safe_config": "在 Vibe 与 Studio 两处分别关闭训练、手动删除对话",
+   "verification": "次级来源",
+   "sources": [
+    "https://legal.mistral.ai/terms/privacy-policy/",
+    "https://www.deai.org/news/does-mistral-train-on-your-data（次级）"
+   ]
+  },
+  {
+   "service": "Mistral AI",
+   "tier": "付费 API / Vibe Enterprise",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "默认不训练；例外为主动 opt-in、未在 opt-in 默认产品中 opt-out、提交反馈、使用 Labs/Public Preview 模型（Labs/Preview 无 opt-out）",
+   "safe_config": "申请 ZDR、只用无状态端点、避开 Labs/Preview 模型、不提交反馈",
+   "verification": "部分核实",
+   "sources": [
+    "https://legal.mistral.ai/terms/privacy-policy/",
+    "https://www.deai.org/news/does-mistral-train-on-your-data（次级）",
+    "https://eucsoft.com/en/vendors/mistral/#assurance（次级）"
+   ]
+  },
+  {
+   "service": "Cohere",
+   "tier": "SaaS 平台付费账号（含试用档）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "低",
+   "training_default": "默认可用提示与生成训练，可关闭；试用/研究档输入输出亦可能用于研发",
+   "safe_config": "在 Data Controls 关闭训练；用付费账号而非试用键",
+   "verification": "已核实",
+   "sources": [
+    "https://cohere.com/enterprise-data-commitments",
+    "https://cohere.com/privacy"
+   ]
+  },
+  {
+   "service": "Cohere",
+   "tier": "企业 ZDR / 私有部署 / 第三方云部署",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不训练；私有/第三方云部署 Cohere 收不到输入输出",
+   "safe_config": "经 support 申请 ZDR，或私有部署",
+   "verification": "已核实",
+   "sources": [
+    "https://cohere.com/enterprise-data-commitments"
+   ]
+  },
+  {
+   "service": "Perplexity",
+   "tier": "个人版 Free/Pro/Max",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认开启 AI Data Retention（用于训练）",
+   "safe_config": "关闭 AI Data Retention、使用 Incognito",
+   "verification": "已核实",
+   "sources": [
+    "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+    "https://proton.me/lumo/ai/perplexity-ai-privacy-policy（次级）"
+   ]
+  },
+  {
+   "service": "Perplexity",
+   "tier": "Enterprise Pro/Max / API",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "Enterprise 数据永不用于训练；API ToS §2.3.3 不训练（次级来源）",
+   "safe_config": "Enterprise 设短保留期；API 签 ZDR 书面协议",
+   "verification": "部分核实",
+   "sources": [
+    "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+    "https://www.perplexity.ai/help-center/en/articles/12310544-what-is-enterprise-max",
+    "https://privacywatch.wyrdwerk.com/p/perplexity-api（次级）"
+   ]
+  },
+  {
+   "service": "Elicit",
+   "tier": "个人版（elicit.com 网页，免费/付费）",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "2023 版隐私政策未提及是否训练，只说用于分析与改进产品",
+   "safe_config": "无可关闭的开关；许可条款无法通过设置改变",
+   "verification": "已核实",
+   "sources": [
+    "https://elicit.com/operations/privacy",
+    "https://elicit.com/operations/terms",
+    "https://www.elicitlabs.ai/docs/privacy-policy"
+   ]
+  },
+  {
+   "service": "Consensus",
+   "tier": "全部版本",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "明确不训练，覆盖自有与第三方模型",
+   "safe_config": "定期清除对话历史；机构版可选查询单独记录或不记录",
+   "verification": "已核实",
+   "sources": [
+    "https://consensus.app/home/privacy-policy/",
+    "https://help.consensus.app/en/articles/10093291-security"
+   ]
+  },
+  {
+   "service": "Scite",
+   "tier": "全部版本",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "明确不训练（服务条款第 1 节、隐私政策第 3 节）",
+   "safe_config": "无设置可改变许可；不上传未发表材料、不公开个人资料与评论",
+   "verification": "已核实",
+   "sources": [
+    "https://scite.ai/terms",
+    "http://scite.ai/policy"
+   ]
+  },
+  {
+   "service": "Semantic Scholar",
+   "tier": "全部免费",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "未找到不训练承诺；隐私政策称用于提供、改进服务与开展研究，Research Feed 基于保存论文学习",
+   "safe_config": "只检索已发表文献，不在 Ask This Paper 等 AI 问答框粘贴未发表内容",
+   "verification": "已核实",
+   "sources": [
+    "https://allenai.org/privacy/2021-06-01",
+    "https://www.semanticscholar.org/faq"
+   ]
+  },
+  {
+   "service": "Connected Papers",
+   "tier": "免费/学术/商业",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "未找到不训练承诺；数据用于提供/改进服务",
+   "safe_config": "不用真实未发表标题检索；不提交反馈",
+   "verification": "已核实",
+   "sources": [
+    "https://www.connectedpapers.com/terms"
+   ]
+  },
+  {
+   "service": "Zotero",
+   "tier": "全部版本（免费/付费存储）",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "未找到明确不训练表述，但产品不依赖云端生成式 AI；Read Aloud 高级语音会把文本发给外部提供方",
+   "safe_config": "不开同步或用自选 WebDAV；不用 Read Aloud 高级语音",
+   "verification": "已核实",
+   "sources": [
+    "https://www.zotero.org/support/privacy"
+   ]
+  },
+  {
+   "service": "Overleaf",
+   "tier": "免费/付费/机构",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "明确不训练（除为向你提供服务且经同意）；第三方 LLM 合同不授权其训练",
+   "safe_config": "不用 AI 功能或由管理员屏蔽；注意托管账号管理员权限",
+   "verification": "已核实",
+   "sources": [
+    "http://pt.overleaf.com/legal",
+    "https://trust.overleaf.com/"
+   ]
+  },
+  {
+   "service": "Notion AI",
+   "tier": "免费/Plus/商业/企业",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "明确不训练，覆盖全部版本与推理提供方；例外为用户提交反馈与经许可的使用",
+   "safe_config": "企业版保持非 ZDR 模型关闭；不提交反馈",
+   "verification": "已核实",
+   "sources": [
+    "https://www.notion.com/help/notion-ai-security-practices"
+   ]
+  },
+  {
+   "service": "Grammarly（Superhuman）",
+   "tier": "个人账号 Free/Premium/单用户 Pro",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "Product Improvement and Training 个人用户默认开启，内容可用于训练模型",
+   "safe_config": "关闭 Product Improvement and Training；在敏感网站停用插件",
+   "verification": "已核实",
+   "sources": [
+    "https://support.grammarly.com/hc/en-us/articles/25555503115277-Product-Improvement-and-Training-Control",
+    "https://typetab.app/blog/is-grammarly-safe（次级）"
+   ]
+  },
+  {
+   "service": "Grammarly（Superhuman）",
+   "tier": "官网自助购买的多用户团队",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认开启训练",
+   "safe_config": "管理员为组织关闭 Product Improvement and Training",
+   "verification": "已核实",
+   "sources": [
+    "https://support.grammarly.com/hc/en-us/articles/25555503115277-Product-Improvement-and-Training-Control"
+   ]
+  },
+  {
+   "service": "Grammarly（Superhuman）",
+   "tier": "销售渠道购买的 Education/Business/Pro/Enterprise",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "默认关闭，不用组织内任何用户内容训练",
+   "safe_config": "经销售团队签约购买",
+   "verification": "已核实",
+   "sources": [
+    "https://support.grammarly.com/hc/en-us/articles/25555503115277-Product-Improvement-and-Training-Control"
+   ]
+  },
+  {
+   "service": "GitHub Copilot",
+   "tier": "个人版 Free/Pro/Pro+/Max",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "自 2026-04-24 起可能用交互数据（输入、输出、代码片段及上下文）训练，除非关闭",
+   "safe_config": "个人设置中关闭训练；敏感仓库改用 Business/Enterprise",
+   "verification": "已核实",
+   "sources": [
+    "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+    "https://aipolicylog.com/tools/github-copilot/（次级）"
+   ]
+  },
+  {
+   "service": "GitHub Copilot",
+   "tier": "Business/Enterprise",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不训练，受 DPA 禁止",
+   "safe_config": "优先在 IDE 内使用；慎用云端 Agent",
+   "verification": "已核实",
+   "sources": [
+    "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+    "https://www.eunix.tech/blog/github-copilot-enterprise-security-risks（次级）"
+   ]
+  },
+  {
+   "service": "Cursor",
+   "tier": "个人默认（Privacy Mode 关闭）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "低",
+   "training_default": "可能使用并存储代码库数据、提示、编辑操作、代码片段训练模型",
+   "safe_config": "开启 Privacy Mode",
+   "verification": "已核实",
+   "sources": [
+    "https://cursor.com/en-US/data-use",
+    "https://www.cursor.com/privacy",
+    "https://cursor.com/security"
+   ]
+  },
+  {
+   "service": "Cursor",
+   "tier": "Privacy Mode 开启 / Team / Enterprise",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不训练，提供方签 ZDR 协议",
+   "safe_config": "管理员强制 Privacy Mode",
+   "verification": "已核实",
+   "sources": [
+    "https://cursor.com/en-US/data-use",
+    "https://cursor.com/security"
+   ]
+  },
+  {
+   "service": "Claude Code（Anthropic）",
+   "tier": "个人版 Free/Pro/Max/Ultra",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "随消费账户训练开关，开启时训练；该开关历史上曾默认开启",
+   "safe_config": "关闭改进模型开关；关闭遥测；不用 /feedback、/bug、/share 与调查分享",
+   "verification": "已核实",
+   "sources": [
+    "https://code.claude.com/docs/en/data-usage",
+    "https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-covered-models"
+   ]
+  },
+  {
+   "service": "Claude Code（Anthropic）",
+   "tier": "商业版（Team/Enterprise/API/第三方平台/Gov）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不训练，除非组织管理员加入 Developer Partner Program 等",
+   "safe_config": "申请 ZDR；关闭遥测；缩短本地会话清理期",
+   "verification": "已核实",
+   "sources": [
+    "https://code.claude.com/docs/en/data-usage",
+    "https://www.anthropic.com/legal/commercial-terms",
+    "https://trust.anthropic.com/doc/trust"
+   ]
+  },
+  {
+   "service": "OpenRouter",
+   "tier": "默认路由（含 :free 免费端点）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "OpenRouter 自身不存储内容、不训练；下游端点分 ZDR / Safety Retention / Retention and Training，后者按提供方政策可能训练",
+   "safe_config": "同时设 provider.zdr: true 与 data_collection: deny；不用 :free 端点；不开 Private Logging 与折扣换数据",
+   "verification": "已核实",
+   "sources": [
+    "https://openrouter.ai/docs/guides/privacy/data-collection",
+    "https://openrouter.ai/docs/faq",
+    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+   ]
+  },
+  {
+   "service": "OpenRouter",
+   "tier": "ZDR 强制（provider.zdr: true，建议叠加 data_collection: deny）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "不训练",
+   "safe_config": "zdr: true + data_collection: deny + 欧盟端点；Business/Enterprise 用 guardrails 组织级强制",
+   "verification": "已核实",
+   "sources": [
+    "https://openrouter.ai/docs/faq",
+    "https://openrouter.ai/blog/insights/zero-data-retention/",
+    "https://openrouter.ai/blog/insights/model-routing/",
+    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+   ]
+  },
+  {
+   "service": "ModelScope（魔搭社区）",
+   "tier": "免费/付费（全部用户）",
+   "category": "科研平台·数据",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "两份文件均无平台用用户输入训练的肯定或否定表述",
+   "safe_config": "只用私有仓库、不公开上传；许可条款无法通过设置改变",
+   "verification": "已核实",
+   "sources": [
+    "https://www.modelscope.cn/protocol/用户协议",
+    "https://www.modelscope.cn/protocol/隐私政策"
+   ]
+  },
+  {
+   "service": "Kaggle",
+   "tier": "全部免费",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "未在官方页面找到明确说明（无训练表述，也无不训练承诺）",
+   "safe_config": "只用私有 Notebook、不公开、不参赛（第 9 条许可依然存在）",
+   "verification": "已核实",
+   "sources": [
+    "https://www.kaggle.com/privacy",
+    "https://www.kaggle.com/terms"
+   ]
+  },
+  {
+   "service": "DigitalOcean",
+   "tier": "IaaS 托管/算力",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "ToS 无训练条款；Usage Data 可用于提供、维护和改进服务",
+   "safe_config": "书面约定存储地域；自行备份",
+   "verification": "已核实",
+   "sources": [
+    "https://www.digitalocean.com/legal/terms-of-service-agreement",
+    "https://privacywatch.wyrdwerk.com/p/digitalocean-genai（次级）"
+   ]
+  },
+  {
+   "service": "端砚（上海人工智能实验室）",
+   "tier": "端砚客户端（desktop 服务协议）",
+   "category": "科研平台·数据",
+   "region": "中国",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "5.3.4 明确承诺：除非用户主动公开分享或另行告知取得授权，不用于模型训练",
+   "safe_config": "只在端砚客户端内使用；不公开分享；用论文核验/第三方模型/TokenPlan 前索取书面说明",
+   "verification": "已核实",
+   "sources": [
+    "https://sso.openxlab.org.cn/protocol/service?scenario=desktop"
+   ]
+  },
+  {
+   "service": "OpenXLab（上海人工智能实验室）",
+   "tier": "通用《旗下产品与服务协议》覆盖的其他产品/服务",
+   "category": "科研平台·数据",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "无不训练承诺；授权目的包括研究开发、模型优化",
+   "safe_config": "不通过通用版入口上传未发表材料、不设为公开",
+   "verification": "已核实",
+   "sources": [
+    "https://sso.openxlab.org.cn/protocol/service"
+   ]
+  },
+  {
+   "service": "豆包",
+   "tier": "个人版",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认可能用输入、指令与回复做分析和模型训练，覆盖文本、上传图片/视频/文件、实时通话语音、屏幕共享",
+   "safe_config": "逐类关闭帮助模型改进效果；不提交反馈与举报",
+   "verification": "已核实",
+   "sources": [
+    "https://www.doubao.com/legal/model_training_faq"
+   ]
+  },
+  {
+   "service": "智谱清言",
+   "tier": "个人版",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "去标识化后可能将输入与生成内容用于模型训练与优化（用户协议 §5.4）",
+   "safe_config": "协议内无退出机制；不输入未发表内容",
+   "verification": "已核实",
+   "sources": [
+    "https://chatglm.cn/legal/agreement"
+   ]
+  },
+  {
+   "service": "千问（阿里，国内）",
+   "tier": "国内个人 App（qianwen.com）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "隐私政策称可随机抽取少部分输入做分析、评测、优化；备案说明 §四.4 明确可将输入及回复用于模型训练（均以去标识化为前提）",
+   "safe_config": "联系官方退出训练；不开改进音视频通话服务；内容放知识库",
+   "verification": "已核实",
+   "sources": [
+    "https://terms.alicdn.com/legal-agreement/terms/privacy_policy_full/20231011201849846/20231011201849846.html",
+    "https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20250219162535398/20250219162535398.html"
+   ]
+  },
+  {
+   "service": "Qwen Code",
+   "tier": "客户端（CLI/扩展）",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "客户端本身不用提示、代码、回复训练；训练与否由所选认证提供方决定",
+   "safe_config": "关闭遥测；选不训练的提供方（如 Vertex AI 或带 ZDR 的 API Key）",
+   "verification": "已核实",
+   "sources": [
+    "https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/"
+   ]
+  },
+  {
+   "service": "扣子 Coze（国内）",
+   "tier": "国内版",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "去标识化前提下可能将收集数据及生成回复用于模型训练（§1.6）",
+   "safe_config": "移动端与网页端分别关闭改进开关；选择数据政策明确的模型",
+   "verification": "已核实",
+   "sources": [
+    "https://docs.coze.cn/guides_privacy"
+   ]
+  },
+  {
+   "service": "硅基流动",
+   "tier": "中国站大模型 API 加速推理",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "明确不用于预训练、微调或其他商业用途",
+   "safe_config": "默认即可",
+   "verification": "已核实",
+   "sources": [
+    "https://api-docs.siliconflow.cn/docs/legals/privacy-policy"
+   ]
+  },
+  {
+   "service": "MiniMax 开放平台",
+   "tier": "国际开放平台 API（platform.minimax.io）",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "未找到不训练承诺；仅承诺不用个人数据做画像/定向训练",
+   "safe_config": "未在官方页面找到可降低风险的配置；需书面约定不训练",
+   "verification": "部分核实",
+   "sources": [
+    "https://platform.minimax.io/protocol/privacy-policy"
+   ]
+  },
+  {
+   "service": "Z.ai",
+   "tier": "模型 API（企业与开发者）",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "除非明确同意，不用用户内容开发或改进服务（§IV.7、API 附加条款 §2(b)）",
+   "safe_config": "不签署训练同意",
+   "verification": "部分核实",
+   "sources": [
+    "https://chat.z.ai/legal-agreement/terms-of-service"
+   ]
+  },
+  {
+   "service": "Z.ai",
+   "tier": "个人端聊天",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "通用条款未见平台方训练承诺（肯定或否定均无）",
+   "safe_config": "未发表内容改走 API",
+   "verification": "部分核实",
+   "sources": [
+    "https://chat.z.ai/legal-agreement/terms-of-service"
+   ]
+  },
+  {
+   "service": "WorkBuddy（腾讯）",
+   "tier": "个人版（国际版 workbuddy.ai）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "默认不训练，加入体验优化计划才用于训练；自带 API Key 也不训练",
+   "safe_config": "确认体验优化计划关闭；自带 ZDR 提供方的 API Key",
+   "verification": "已核实",
+   "sources": [
+    "https://www.workbuddy.ai/document/privacy-policy"
+   ]
+  },
+  {
+   "service": "Google NotebookLM（Gemini Notebook）",
+   "tier": "个人账号",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "笔记内容不直接训练基础模型；唯一明确例外是主动提交反馈",
+   "safe_config": "不提交反馈；或使用 Workspace/教育账号",
+   "verification": "已核实",
+   "sources": [
+    "https://support.google.com/gemininotebook/answer/17004255"
+   ]
+  },
+  {
+   "service": "Google NotebookLM（Gemini Notebook）",
+   "tier": "Workspace / Workspace for Education",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不训练，提供反馈也不用于训练",
+   "safe_config": "默认即可",
+   "verification": "已核实",
+   "sources": [
+    "https://support.google.com/gemininotebook/answer/17004255"
+   ]
+  },
+  {
+   "service": "AWS Bedrock",
+   "tier": "平台（默认 inherit/default 保留模式）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "AWS 服务改进退出文档称不用输入输出训练或改进服务（搜索摘要，非两页正文）",
+   "safe_config": "账号/项目保留模式显式设为 none，用 IAM/SCP 全组织强制，避开要求保留的模型",
+   "verification": "部分核实",
+   "sources": [
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+   ]
+  },
+  {
+   "service": "Google Antigravity",
+   "tier": "企业登录（Gemini Enterprise / Google Cloud）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "代码、提示与代理记录永不用于训练 Google 基础模型",
+   "safe_config": "用企业账号登录",
+   "verification": "部分核实",
+   "sources": [
+    "https://antigravity.google/docs/ide/extensions/"
+   ]
+  },
+  {
+   "service": "Google Antigravity",
+   "tier": "个人登录",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "官方页无训练/保留承诺；论坛官方人员称关闭遥测则不收集用于训练（非官方页原文）",
+   "safe_config": "关闭遥测（据论坛回复）；以 Additional Terms 原文为准",
+   "verification": "部分核实",
+   "sources": [
+    "https://antigravity.google/docs/ide/extensions/"
+   ]
+  },
+  {
+   "service": "Together AI",
+   "tier": "SaaS 推理（默认设置）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "低",
+   "training_default": "默认是否训练未明确；Privacy & Security 设置提供“是否允许数据训练模型”选项，暗示默认可能允许",
+   "safe_config": "Privacy & Security 中存储与训练均选 No（开启 ZDR）",
+   "verification": "部分核实",
+   "sources": [
+    "https://www.together.ai/terms-of-service"
+   ]
+  },
+  {
+   "service": "Fireworks AI",
+   "tier": "推理（open models 默认）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "ZDR 为默认，不存储、永不训练",
+   "safe_config": "企业管理员开启全账号 ZDR 政策",
+   "verification": "部分核实",
+   "sources": [
+    "https://fireworks.ai/product/inference",
+    "https://docs.fireworks.ai/accounts/zero-data-retention",
+    "https://docs.fireworks.ai/guides/security_compliance/data_handling"
+   ]
+  },
+  {
+   "service": "Fireworks AI",
+   "tier": "Responses API（store=True 默认）/ Batch API",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "未见训练表述；但 ZDR 不适用",
+   "safe_config": "store=False；企业开全账号 ZDR；避免 Batch 处理敏感数据",
+   "verification": "部分核实",
+   "sources": [
+    "https://docs.fireworks.ai/accounts/zero-data-retention",
+    "https://docs.fireworks.ai/guides/security_compliance/data_handling"
+   ]
+  },
+  {
+   "service": "GroqCloud",
+   "tier": "推理（默认）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "该官方页未说明是否训练",
+   "safe_config": "Data Controls 中启用 ZDR",
+   "verification": "部分核实",
+   "sources": [
+    "https://console.groq.com/docs/your-data"
+   ]
+  },
+  {
+   "service": "Exa",
+   "tier": "搜索 API 免费/低价计划",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "未在官方页面找到明确说明",
+   "safe_config": "该档位内无 ZDR；不用真实未发表关键词",
+   "verification": "部分核实",
+   "sources": [
+    "https://tpc.exa.ai/ai-powered-web-search-with-customizable-crawling-zero-data-retention（非官方文档页，需以 docs.exa.ai 复核）"
+   ]
+  },
+  {
+   "service": "Exa",
+   "tier": "Growth/Enterprise（按团队开启 ZDR）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "未在官方页面找到明确说明",
+   "safe_config": "开 ZDR，避开 Websets",
+   "verification": "部分核实",
+   "sources": [
+    "https://tpc.exa.ai/ai-powered-web-search-with-customizable-crawling-zero-data-retention（非官方文档页）"
+   ]
+  },
+  {
+   "service": "Tavily",
+   "tier": "AI Functionality（提交给 AI 功能的输入与输出）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "§6.5 允许 Tavily 及第三方 AI 提供方用输入输出训练、改进、开发模型，并把衍生洞察并入训练集",
+   "safe_config": "该档位无可关开关；避免使用 AI 功能",
+   "verification": "部分核实",
+   "sources": [
+    "https://www.tavily.com/terms"
+   ]
+  },
+  {
+   "service": "Paperpal",
+   "tier": "免费/Prime",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "明确不训练，免费与 Prime 均适用",
+   "safe_config": "用完删除上传文件",
+   "verification": "已核实",
+   "sources": [
+    "https://paperpal.com/data-security",
+    "https://support.paperpal.com/support/solutions/articles/3000137231-will-my-uploaded-files-be-used-to-train-paperpal-s-ai-models-"
+   ]
+  },
+  {
+   "service": "DeepL",
+   "tier": "免费版 Translator / Write",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "有限期内用上传内容及结果训练和改进神经网络（隐私政策 §3）",
+   "safe_config": "免费版无安全配置；改用 Pro",
+   "verification": "部分核实",
+   "sources": [
+    "https://www.deepl.com/en/privacy"
+   ]
+  },
+  {
+   "service": "DeepL",
+   "tier": "Pro",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "文本不用于改进服务",
+   "safe_config": "签 DPA",
+   "verification": "部分核实",
+   "sources": [
+    "https://www.deepl.com/en/privacy"
+   ]
+  },
+  {
+   "service": "QuillBot",
+   "tier": "个人版（默认）",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认用输入与使用数据训练并个性化，会抽样用户输入",
+   "safe_config": "登录账户并用扩展 4.37.0+ 关闭存储与训练",
+   "verification": "已核实",
+   "sources": [
+    "https://help.quillbot.com/hc/en-us/articles/360056530894-How-does-Quillbot-use-my-data"
+   ]
+  },
+  {
+   "service": "QuillBot",
+   "tier": "Team Plan",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不用任何 Team Plan 用户的文本输入训练",
+   "safe_config": "关闭存储",
+   "verification": "已核实",
+   "sources": [
+    "https://help.quillbot.com/hc/en-us/articles/360056530894-How-does-Quillbot-use-my-data"
+   ]
+  },
+  {
+   "service": "Turnitin Feedback Studio",
+   "tier": "机构配置",
+   "category": "查重",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "该页未提 AI 训练；风险在入库比对，不等于训练",
+   "safe_config": "选择不入库（若机构设置允许）",
+   "verification": "已核实",
+   "sources": [
+    "https://guides.turnitin.com/hc/en-us/articles/36214251672973-Standard-assignment-settings"
+   ]
+  },
+  {
+   "service": "iThenticate",
+   "tier": "机构/管理员配置",
+   "category": "查重",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "该页未提 AI 训练",
+   "safe_config": "管理员设为全部不入库或允许用户自选",
+   "verification": "已核实",
+   "sources": [
+    "https://guides.ithenticate.com/hc/en-us/articles/28639773194381-Submission-indexing"
+   ]
+  },
+  {
+   "service": "Elicit",
+   "tier": "API（Teams/Scale/Pro/Enterprise 订阅）",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "除非单独 opt-in，不用输入数据训练（§7.2）",
+   "safe_config": "不 opt-in；不提交个人数据",
+   "verification": "已核实",
+   "sources": [
+    "https://elicit.com/operations/api-terms"
+   ]
+  },
+  {
+   "service": "Otter.ai",
+   "tier": "个人版（免费/付费个人）",
+   "category": "语音会议",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "用去标识化录音和转写训练自有 AI；转写可能含个人信息",
+   "safe_config": "无可关开关；可行使删除权",
+   "verification": "已核实",
+   "sources": [
+    "https://otter.ai/privacy-policy"
+   ]
+  },
+  {
+   "service": "Otter.ai",
+   "tier": "Business/Enterprise 协议",
+   "category": "语音会议",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "Otter 作为处理者按客户指示处理；是否排除训练未在官方页面找到明确说明",
+   "safe_config": "签约时书面排除训练与人工标注",
+   "verification": "已核实",
+   "sources": [
+    "https://otter.ai/privacy-policy"
+   ]
+  },
+  {
+   "service": "Deepgram",
+   "tier": "API（STT/TTS/Voice Agent）",
+   "category": "语音会议",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "低",
+   "training_default": "默认参加 Model Improvement Program，保留请求数据改进模型",
+   "safe_config": "账户级强制退出 MIP，或每请求 mip_opt_out=true；用区域端点",
+   "verification": "已核实",
+   "sources": [
+    "https://developers.deepgram.com/trust-security/your-data"
+   ]
+  },
+  {
+   "service": "AssemblyAI",
+   "tier": "API",
+   "category": "语音会议",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "低",
+   "training_default": "合同允许的特定文件经脱敏后用于训练；BAA 客户、欧洲服务器客户、已退出者不训练",
+   "safe_config": "退出训练或用欧洲服务器；设短 TTL",
+   "verification": "已核实",
+   "sources": [
+    "https://support.assemblyai.com/articles/4457054286-are-files-submitted-to-the-api-used-for-model-training",
+    "https://www.assemblyai.com/docs/data-retention-and-model-training"
+   ]
+  },
+  {
+   "service": "TRAE（字节）",
+   "tier": "个人版",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认聊天互动（含代码片段与输出）可用于分析、改进与模型训练；代码库文件本身不用于训练",
+   "safe_config": "登录并开启 Privacy Mode；不用云端 agent",
+   "verification": "部分核实",
+   "sources": [
+    "https://www.trae.ai/privacy-policy?language=EN",
+    "https://docs.trae.ai/solo/privacy-mode"
+   ]
+  },
+  {
+   "service": "Qodo",
+   "tier": "免费层",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "免费层数据可用于改进模型（安全博客与数据隐私政策）；定价页称不训练，存在张力",
+   "safe_config": "退出模型改进；或改用付费",
+   "verification": "已核实",
+   "sources": [
+    "https://www.qodo.ai/pricing/",
+    "https://www.qodo.ai/privacy-policy/"
+   ]
+  },
+  {
+   "service": "Qodo",
+   "tier": "付费/试用/企业",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "永不训练",
+   "safe_config": "企业版本地/气隙部署",
+   "verification": "已核实",
+   "sources": [
+    "https://www.qodo.ai/pricing/",
+    "https://www.qodo.ai/privacy-policy/"
+   ]
+  },
+  {
+   "service": "Fireflies.ai",
+   "tier": "全部（Business/Enterprise 另有 DPA）",
+   "category": "语音会议",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不用会议内容或个人数据训练，AI 供应商合同禁止训练",
+   "safe_config": "Business/Enterprise 签 DPA",
+   "verification": "已核实",
+   "sources": [
+    "https://guide.fireflies.ai/articles/6892479029-fireflies-ai-updates-to-our-privacy-policy-terms-of-service-data-processing-addendum"
+   ]
+  },
+  {
+   "service": "腾讯会议",
+   "tier": "AI 小助手 / 元宝纪要",
+   "category": "语音会议",
+   "region": "中国",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不将会议数据用于模型训练、算法优化，也不与身份关联",
+   "safe_config": "不开语音识别优化；不把纪要存入元宝",
+   "verification": "部分核实",
+   "sources": [
+    "https://cloud.tencent.com/document/product/1095/103745"
+   ]
+  },
+  {
+   "service": "飞书",
+   "tier": "智能会议纪要 / 智能伙伴",
+   "category": "语音会议",
+   "region": "中国",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不将客户数据用于 AI 模型训练（智能伙伴协议 2.9）",
+   "safe_config": "不提交点赞/点踩反馈",
+   "verification": "部分核实",
+   "sources": [
+    "https://www.feishu.cn/content/article/7577317993749269689",
+    "https://feishu.cn/user-terms-of-ai-companion"
+   ]
+  },
+  {
+   "service": "讯飞听见",
+   "tier": "客户端/网站",
+   "category": "语音会议",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "使用匿名化或去标识化后的语音信息训练模型算法",
+   "safe_config": "未找到退出路径",
+   "verification": "部分核实",
+   "sources": [
+    "https://static.iflyrec.com/v1/iflyrectjpt/publicread01/privacyPolicy/tjzs/productPrivacyPolicy.html?lang=zh-CN"
+   ]
+  },
+  {
+   "service": "Cerebras",
+   "tier": "官方推理",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "政策未称用输入训练；不保留训练、推理、聊天相关输入输出",
+   "safe_config": "默认即可",
+   "verification": "已核实",
+   "sources": [
+    "https://www.cerebras.ai/privacy-policy"
+   ]
+  },
+  {
+   "service": "OpenAI Codex",
+   "tier": "ChatGPT 个人版登录（Free/Plus/Pro）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认可用于训练，ChatGPT 的训练偏好同样适用于 Codex（含 Computer Use 截图）",
+   "safe_config": "关闭 ChatGPT 训练开关，确认 Include environments 未开启，不点反馈，敏感代码只用本地模式",
+   "verification": "部分核实",
+   "sources": [
+    "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+    "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+    "https://developers.openai.com/codex/cloud/agent-internet",
+    "https://community.openai.com/t/codex-cloud-include-environments-training-control-missing/1416795"
+   ]
+  },
+  {
+   "service": "OpenAI Codex",
+   "tier": "ChatGPT Business/Enterprise/Edu",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "默认不训练（No training on enterprise data）",
+   "safe_config": "管理员关闭 Cloud 访问或 agent 联网，按 RBAC 授权",
+   "verification": "已核实",
+   "sources": [
+    "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+   ]
+  },
+  {
+   "service": "OpenAI Codex CLI",
+   "tier": "OpenAI API key",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "默认不训练，组织可主动 opt-in 共享（Enterprise/ZDR 客户不能 opt-in）",
+   "safe_config": "不开启数据共享，符合条件时申请 ZDR",
+   "verification": "部分核实",
+   "sources": [
+    "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+   ]
+  },
+  {
+   "service": "Google Gemini CLI / Gemini Code Assist",
+   "tier": "个人免费版、AI Pro/Ultra、Google 账号登录（2026-06-18 已停服）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "停服前可用于改进 Google 产品与机器学习模型（历史）",
+   "safe_config": "已停服；早期用户的已上传数据可能仍在 18 个月保留期内",
+   "verification": "部分核实",
+   "sources": [
+    "https://developers.google.com/gemini-code-assist/resources/privacy-notice-gemini-code-assist-individuals",
+    "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli",
+    "https://geminicli.com/docs/resources/tos-privacy/"
+   ]
+  },
+  {
+   "service": "Google Gemini CLI",
+   "tier": "Gemini API key（AI Studio）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "低",
+   "training_default": "免费 key 可用于改进产品；付费 key 不训练（见原报告 §3）",
+   "safe_config": "只用付费 Gemini API key，关闭 usage statistics",
+   "verification": "部分核实",
+   "sources": [
+    "https://geminicli.com/docs/resources/tos-privacy/",
+    "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli"
+   ]
+  },
+  {
+   "service": "Gemini Code Assist",
+   "tier": "Standard / Enterprise（含 Gemini CLI）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不用提示与响应训练模型",
+   "safe_config": "默认即可；规划迁移到 Gemini Enterprise 或 Antigravity",
+   "verification": "已核实",
+   "sources": [
+    "https://docs.cloud.google.com/gemini/docs/discover/data-governance",
+    "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+   ]
+  },
+  {
+   "service": "Windsurf（Devin Desktop，fka Windsurf，Cognition）",
+   "tier": "免费档",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "默认用于模型训练",
+   "safe_config": "官方没有可降低风险的配置，只能升级付费档后关闭训练",
+   "verification": "已核实",
+   "sources": [
+    "https://cognition.com/legal/platform-terms-of-service",
+    "https://docs.devin.ai/admin/security",
+    "https://cognition.com/legal/privacy-policy"
+   ]
+  },
+  {
+   "service": "Windsurf（Devin Desktop，fka Windsurf，Cognition）",
+   "tier": "付费个人档（Pro 等）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认用于模型训练",
+   "safe_config": "关闭 Allow training，并核对 ZDR 已启用",
+   "verification": "已核实",
+   "sources": [
+    "https://cognition.com/legal/platform-terms-of-service",
+    "https://docs.devin.ai/admin/security"
+   ]
+  },
+  {
+   "service": "Windsurf（Devin Desktop，fka Windsurf，Cognition）",
+   "tier": "Teams",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认用于模型训练",
+   "safe_config": "管理员在团队设置关闭训练",
+   "verification": "已核实",
+   "sources": [
+    "https://cognition.com/legal/platform-terms-of-service",
+    "https://docs.devin.ai/admin/security"
+   ]
+  },
+  {
+   "service": "Windsurf（Devin Desktop，fka Windsurf，Cognition）",
+   "tier": "Enterprise",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "未经客户事先书面同意绝不训练",
+   "safe_config": "签约时写明 ZDR 与保留期",
+   "verification": "部分核实",
+   "sources": [
+    "https://docs.devin.ai/admin/security"
+   ]
+  },
+  {
+   "service": "Hugging Face Hub",
+   "tier": "私有仓库（模型/数据集/私有 Space）",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "条款与隐私政策都没有明确写不用私有内容训练，也没有发现训练的迹象",
+   "safe_config": "Team/Enterprise 签 GDPR DPA，启用资源组和 SSO",
+   "verification": "已核实",
+   "sources": [
+    "https://huggingface.co/terms-of-service",
+    "https://huggingface.co/privacy",
+    "https://huggingface.co/docs/hub/security",
+    "https://huggingface.co/docs/hub/security-protectai"
+   ]
+  },
+  {
+   "service": "Hugging Face Hub",
+   "tier": "公开仓库 / 公开 Space",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "低",
+   "training_default": "公开内容任何人都可以获取",
+   "safe_config": "未发表工作一律设为 private 或 protected，敏感值只放 Secrets",
+   "verification": "已核实",
+   "sources": [
+    "https://huggingface.co/docs/hub/spaces-overview",
+    "https://huggingface.co/docs/hub/repositories-settings",
+    "https://huggingface.co/terms-of-service"
+   ]
+  },
+  {
+   "service": "Hugging Face Inference Providers",
+   "tier": "路由到第三方推理商",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "HF 不为训练存储用户数据",
+   "safe_config": "只选明确不训练、不保留的提供商，或改用 Inference Endpoints",
+   "verification": "已核实",
+   "sources": [
+    "https://huggingface.co/docs/inference-providers/security"
+   ]
+  },
+  {
+   "service": "Hugging Face Inference Endpoints",
+   "tier": "专用部署",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不存储 payload，因此没有训练素材（未单独写不训练）",
+   "safe_config": "使用 Protected 或 Private Endpoint，Enterprise 签 DPA",
+   "verification": "已核实",
+   "sources": [
+    "https://huggingface.co/docs/inference-endpoints/security"
+   ]
+  },
+  {
+   "service": "HuggingChat",
+   "tier": "全部",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "HF 不为训练存储用户数据",
+   "safe_config": "不放敏感内容，用完删除对话",
+   "verification": "已核实",
+   "sources": [
+    "https://raw.githubusercontent.com/huggingface/chat-ui/main/PRIVACY.md"
+   ]
+  },
+  {
+   "service": "Google Colab",
+   "tier": "免费 / Pro / Pro+（笔记本与运行时）",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "FAQ 未说明笔记本内容是否用于训练",
+   "safe_config": "关闭 AI 功能，检查分享权限，开启 Omit code cell output",
+   "verification": "部分核实",
+   "sources": [
+    "https://research.google.com/colaboratory/faq.html"
+   ]
+  },
+  {
+   "service": "Google Colab",
+   "tier": "Gemini in Colab（AI 功能，免费与付费档）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认开启，提示、代码、输出用于改进 Google 产品与机器学习技术",
+   "safe_config": "不用 AI 补全和对话，或在设置里关闭 AI 功能；敏感代码改用 Colab Enterprise 或本地运行时",
+   "verification": "已核实",
+   "sources": [
+    "https://research.google.com/colaboratory/faq.html"
+   ]
+  },
+  {
+   "service": "Google Colab Enterprise",
+   "tier": "Google Cloud / Vertex AI",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "按 GCP Service Specific Terms 第 18 节，未经许可不训练",
+   "safe_config": "使用区域端点，必要时关闭缓存",
+   "verification": "部分核实",
+   "sources": [
+    "https://docs.cloud.google.com/gemini/docs/discover/data-governance"
+   ]
+  },
+  {
+   "service": "Weights & Biases",
+   "tier": "多租户 SaaS 免费 / 学术账号",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "MSA 允许用 Customer Data 改进产品和 AI 功能、开发新产品；第 2(e) 条允许把免费和学术用户数据用于测试与开发",
+   "safe_config": "项目设为 Private/Restricted，关闭代码保存，不用 AI 功能",
+   "verification": "已核实",
+   "sources": [
+    "https://wandb.ai/site/terms/",
+    "https://site.wandb.ai/third-party-ai-terms",
+    "https://docs.coreweave.com/policies/terms-of-service/privacy-policy"
+   ]
+  },
+  {
+   "service": "Weights & Biases",
+   "tier": "多租户 SaaS 付费（Pro/Enterprise）",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "MSA 第 4(a) 条允许用于改进产品和 AI 功能",
+   "safe_config": "关闭 Smart features，开启 Enforce private projects，禁用公开报告，合同中排除第 4(a) 条",
+   "verification": "部分核实",
+   "sources": [
+    "https://wandb.ai/site/terms/",
+    "https://docs.coreweave.com/aria/governance",
+    "https://docs.coreweave.com/platform/hosting/privacy-settings"
+   ]
+  },
+  {
+   "service": "Weights & Biases",
+   "tier": "Dedicated Cloud",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "同一份 MSA；ARIA/Smart features 只在多租户云提供",
+   "safe_config": "合同中排除改进用途",
+   "verification": "部分核实",
+   "sources": [
+    "https://wandb.ai/site/terms/"
+   ]
+  },
+  {
+   "service": "Weights & Biases",
+   "tier": "Self-Managed（自管云 / 本地部署）",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "数据在客户环境内",
+   "safe_config": "关闭 usage tracker",
+   "verification": "部分核实",
+   "sources": [
+    "https://wandb.ai/site/terms/"
+   ]
+  },
+  {
+   "service": "GitHub 平台",
+   "tier": "个人账号私有仓库",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "静态私有内容不训练；经 Copilot 等 AI 功能处理的私有内容与交互数据默认可用于训练（D.4 授权 GitHub 及关联方含 Microsoft）",
+   "safe_config": "退出 AI 训练，不对私有仓库启用 AI 功能，或使用企业账号",
+   "verification": "已核实",
+   "sources": [
+    "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "https://blog.github.com/changelog/2026-03-25-updates-to-our-privacy-statement-and-terms-of-service-how-we-use-your-data/"
+   ]
+  },
+  {
+   "service": "GitHub 平台",
+   "tier": "公开仓库",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "低",
+   "training_default": "GitHub 及关联方可用于 AI 训练",
+   "safe_config": "公开前保持 private",
+   "verification": "已核实",
+   "sources": [
+    "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+   ]
+  },
+  {
+   "service": "GitHub 平台",
+   "tier": "Enterprise / Customer Agreement / 组织账号",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "J.3 豁免适用；ToS 条文未明说 D.4 是否适用于 Customer Agreement 账号，以 Customer Agreement / DPA 为准",
+   "safe_config": "使用签了 Customer Agreement 的组织或企业账号",
+   "verification": "已核实",
+   "sources": [
+    "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "https://blog.github.com/changelog/2026-03-25-updates-to-our-privacy-statement-and-terms-of-service-how-we-use-your-data/",
+    "https://github.com/customer-terms/general-terms"
+   ]
+  },
+  {
+   "service": "OpenReview",
+   "tier": "全部会场（平台统一条款，可见性由会场配置）",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "条款与隐私政策均未提及 AI/训练；使用数据可用于业务分析、研究与开发；匹配分数计算会处理稿件文本",
+   "safe_config": "选择不公开投稿和被拒稿的会场；稿件与补充材料只放必要内容；平台漏洞风险无法通过配置消除",
+   "verification": "已核实（条款、隐私政策、ICLR 事故公告）；Expertise 模型细节部分核实；OpenReview 事故声明原文被拦截",
+   "sources": [
+    "https://openreview.net/legal/terms",
+    "https://openreview.net/legal/privacy",
+    "https://blog.iclr.cc/iclr-2026-response-to-security-incident/",
+    "https://docs.openreview.net/how-to-guides/paper-matching-and-assignment/how-to-compute-affinity-scores",
+    "https://openreview.net/robots.txt"
+   ]
+  },
+  {
+   "service": "arXiv",
+   "tier": "预印本投稿（单一流程）",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "未提及 AI 训练；全文可经 Amazon S3 和 Kaggle 批量获取，事实上可进入训练语料",
+   "safe_config": "确定可以公开前不提交；如提交，选 arXiv 非独占许可或 CC BY-NC-ND 来限制合规再分发",
+   "verification": "已核实",
+   "sources": [
+    "https://info.arxiv.org/help/policies/submission_agreement.html",
+    "https://info.arxiv.org/help/license/index.html",
+    "https://info.arxiv.org/help/withdraw.html",
+    "https://info.arxiv.org/help/policies/privacy_policy.html",
+    "https://info.arxiv.org/help/api/tou.html",
+    "https://info.arxiv.org/help/bulk_data.html",
+    "https://arxiv.org/robots.txt"
+   ]
+  },
+  {
+   "service": "Mendeley",
+   "tier": "Reference Manager（文献库、PDF、注释、同步）",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "条款未提及 AI 训练；同步上传的文献元数据用于为所有用户改进文档识别、生成推荐和匿名汇总阅读统计",
+   "safe_config": "不在库里放未发表手稿；研究数据不公开；关闭同步",
+   "verification": "已核实",
+   "sources": [
+    "https://www.mendeley.com/terms/",
+    "https://www.elsevier.com/legal/elsevier-website-terms-and-conditions",
+    "https://www.elsevier.com/legal/privacy-policy"
+   ]
+  },
+  {
+   "service": "Mendeley",
+   "tier": "AI 功能（Reading Assistant / Ask My Library / Compare Experiments）",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "Mendeley 页面未说明；Elsevier 安全页泛称提示词和文档从不用于大模型开发（未点名产品）",
+   "safe_config": "不对未发表 PDF 使用 AI 功能",
+   "verification": "部分核实",
+   "sources": [
+    "https://www.elsevier.support/mendeley/answer/getting-started-with-mendeley-ai",
+    "https://www.elsevier.support/mendeley/answer/mendeley-ai-reading-assistant-frequently-asked-questions",
+    "https://www.elsevier.com/security"
+   ]
+  },
+  {
+   "service": "ResearchGate",
+   "tier": "免费会员（公开全文与私下存储全文）",
+   "category": "科研平台·数据",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "条款和隐私政策未提及 AI/训练；许可用途包括“改进服务”；隐私政策允许把数据用于产品开发等兼容新用途",
+   "safe_config": "只公开已发表作品；未发表稿件不上传（私下存储也不上传）；需要撤回时删除文件或账号",
+   "verification": "已核实（条款、隐私政策、帮助中心经浏览器读取）；AI 功能未核实",
+   "sources": [
+    "https://www.researchgate.net/terms-of-service",
+    "https://www.researchgate.net/privacy-policy",
+    "https://help.researchgate.net/copyright/copyright-checks-on-researchgate",
+    "https://help.researchgate.net/research-and-publications/how-to-make-content-private-or-remove-it"
+   ]
+  },
+  {
+   "service": "Writefull",
+   "tier": "独立产品（Word 插件、Revise、网页版）",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "条款：未经同意不用输入训练模型；帮助页：自有模型不存储、不训练",
+   "safe_config": "只用自有模型功能（英文语言修改、标题/摘要生成），拒绝第三方功能同意弹窗，或由机构禁用",
+   "verification": "已核实",
+   "sources": [
+    "https://www.writefull.com/terms",
+    "https://www.writefull.com/privacy",
+    "https://help.writefull.com/writefull-for-overleaf--user-guide"
+   ]
+  },
+  {
+   "service": "Writefull",
+   "tier": "Writefull for Overleaf（Overleaf 内集成）",
+   "category": "写作润色翻译",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "Overleaf 文档：数据从不用于训练 AI 模型；Writefull 自有模型不存储、不训练",
+   "safe_config": "在 Overleaf 关闭 AI 功能，或只用 Writefull 自有语言修改",
+   "verification": "已核实（官方文档）；条款适用关系部分核实",
+   "sources": [
+    "https://docs.overleaf.com/integrations-and-add-ons/ai-features",
+    "https://help.writefull.com/writefull-for-overleaf--user-guide",
+    "https://www.writefull.com/terms"
+   ]
+  },
+  {
+   "service": "Google Scholar",
+   "tier": "经典检索 / My Library / 提醒",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "没有 Scholar 专属承诺；通用隐私政策收集搜索词并用于改进服务；用公开信息训练 AI，未明说是否用检索查询训练",
+   "safe_config": "不登录检索或关闭活动记录；不输入未发表的独特术语或方法名",
+   "verification": "已核实（通用政策与帮助页）",
+   "sources": [
+    "https://scholar.google.com/scholar/help.html",
+    "https://policies.google.com/privacy?hl=en"
+   ]
+  },
+  {
+   "service": "Google Scholar",
+   "tier": "Scholar Labs（AI 检索，实验性）",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "未在官方页面找到明确说明（没有产品专属隐私说明）",
+   "safe_config": "不把具体的未发表假设写进问题",
+   "verification": "部分核实",
+   "sources": [
+    "https://blog.google/outreach-initiatives/education/google-scholar-labs/",
+    "https://policies.google.com/privacy?hl=en"
+   ]
+  },
+  {
+   "service": "Google Scholar",
+   "tier": "Scholar PDF Reader（Chrome 扩展，含 AI Outline）",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "未在官方页面找到明确说明",
+   "safe_config": "打开未发表或审稿 PDF 时停用扩展，不点 AI Outline",
+   "verification": "部分核实",
+   "sources": [
+    "https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en"
+   ]
+  },
+  {
+   "service": "Scopus AI（Elsevier）",
+   "tier": "机构订阅",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "产品页：Azure 上的 OpenAI 模型不存储、不训练；Elsevier 自有模型是否训练未明说；条款未写不训练",
+   "safe_config": "启用临时模式，不输入未发表细节",
+   "verification": "已核实（产品页、帮助页、条款），官方文件间有冲突",
+   "sources": [
+    "https://www.elsevier.com/products/scopus/scopus-ai",
+    "https://www.elsevier.support/scopus/answer/what-is-scopus-ai",
+    "https://www.elsevier.com/legal/elsevier-website-terms-and-conditions/elsevier-scopus-terms-and-conditions",
+    "https://www.elsevier.com/security"
+   ]
+  },
+  {
+   "service": "ScienceDirect AI / LeapSpace（Elsevier）",
+   "tier": "机构或个人订阅（2026 年 1 月至 4 月 ScienceDirect AI 并入 LeapSpace）",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "LeapSpace 条款 2.4(a)：不用提示词、查询、回复训练任何大语言模型；上传文件也不用于训练",
+   "safe_config": "使用临时模式，用完手动删除上传文件",
+   "verification": "已核实（条款与帮助页），保留期有官方冲突",
+   "sources": [
+    "https://www.elsevier.com/legal/elsevier-website-terms-and-conditions/elsevier-leapspace-personal-digital-subscription-terms-and-conditions",
+    "https://www.elsevier.com/legal/elsevier-website-terms-and-conditions/elsevier-sciencedirect-ai-personal-digital-subscription-terms-and-conditions",
+    "https://www.elsevier.support/sciencedirect/answer/sciencedirect-ai-and-leapspace-faqs",
+    "https://www.elsevier.support/sciencedirect/answer/getting-started-with-sciencedirect-ai",
+    "https://www.elsevier.support/leapspace/answer/how-long-does-leapspace-keep-my-uploaded-files-",
+    "https://www.elsevier.com/products/leapspace/resources/enrich-leapspace-analysis-with-your-own-research-and-files"
+   ]
+  },
+  {
+   "service": "腾讯元宝",
+   "tier": "个人版（App/网页/PC/小程序）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "是：协议5.4与隐私1.12写明用于质量分析、模型训练和服务优化；退出式措辞，默认推断为开启（2025年3月版曾默认关闭，现行文本已删去该句）",
+   "safe_config": "关闭“体验优化计划”和“语音功能改进计划”；团队版由管理员锁定关闭",
+   "verification": "已核实（默认开关状态属推断，部分核实）",
+   "sources": [
+    "https://rule.tencent.com/rule/202403110001",
+    "https://privacy.qq.com/document/preview/eb9be56572ab4886b6ca124e72abf413"
+   ]
+  },
+  {
+   "service": "百度文心助手（原文心一言/文小言）",
+   "tier": "个人端（网页/App）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "未明写“训练”；5.4授权百度存储并使用输入输出（复制、分发、公开展示、编辑），用于提升体验和推广",
+   "safe_config": "官方未提供可关闭项；只能不上传敏感内容",
+   "verification": "已核实（使用规则全文）；文小言App是否另有单独政策未确认",
+   "sources": [
+    "https://aisearch.cdn.bcebos.com/homepage/privacy/newest-term.html"
+   ]
+  },
+  {
+   "service": "讯飞星火（SparkDesk）",
+   "tier": "个人端网页",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "是：协议4.3允许讯飞及关联公司将去标识化的输入输出用于优化；隐私政策写明文本对话用于提升质量，去标识化语音用于模型训练",
+   "safe_config": "书面联系客服（dpo@iflytek.com）要求撤回优化授权；关闭个性化生成",
+   "verification": "已核实（网页版协议与隐私全文）；App版未单独核对",
+   "sources": [
+    "https://www.xfyun.cn/doc/spark/PrivacyPolicy.html",
+    "https://www.xfyun.cn/doc/spark/ExperienceRules.html"
+   ]
+  },
+  {
+   "service": "秘塔AI搜索",
+   "tier": "个人端（网页/App）",
+   "category": "文献检索",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "是：协议2.7许可用途明确包括改进和提高AI模型",
+   "safe_config": "邮件（support-1@metasota.ai）书面撤回用于模型改进的授权；不使用公开分享和知识岛",
+   "verification": "已核实（协议与隐私全文；协议版本日期未显示）",
+   "sources": [
+    "https://metaso.cn/meta-user-policy",
+    "https://metaso.cn/meta-private-policy"
+   ]
+  },
+  {
+   "service": "夸克AI",
+   "tier": "个人端App（AI搜索/智能服务）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "是：基本功能隐私政策第二条（九）3写明，部分输入去标识化后用于机器学习和算法模型训练",
+   "safe_config": "联系夸克客服书面撤回训练授权",
+   "verification": "已核实（隐私训练条款经浏览器读原文；智能服务协议经WebFetch读官方原文）",
+   "sources": [
+    "https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20230831162328667/20230831162328667.html",
+    "https://terms.alicdn.com/legal-agreement/terms/c_platform_service_agreement/20240531115521894/20240531115521894.html",
+    "https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20240531111308643/20240531111308643.html"
+   ]
+  },
+  {
+   "service": "360纳米AI",
+   "tier": "个人端（App/客户端）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "是（优化）：协议6.6将去标识化的输入输出用于产品优化；只有本地模型写明不用于训练",
+   "safe_config": "只用本地模型，取消用户体验改进计划，不用知识库预览，并发邮件拒绝AI视频公开",
+   "verification": "已核实（存在2024-11与2025-06两版隐私政策，口径不一）",
+   "sources": [
+    "https://www.n.cn/agreement/protocol",
+    "https://browser.360.cn/ai/agreement/nami_privacy.html",
+    "https://browser.360.cn/ai/agreement/nami_agreement.html"
+   ]
+  },
+  {
+   "service": "商汤商量（SenseChat）",
+   "tier": "个人端（网页/App）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "是：协议许可用于优化模型；隐私政策写明对话匿名化后用于算法研究和优化",
+   "safe_config": "官方未提供退出；只能不输入敏感内容",
+   "verification": "已核实（文本较旧，可能非App最新版）",
+   "sources": [
+    "https://chat.sensetime.com/policy?id=1&lang=zh_CN",
+    "https://chat.sensetime.com/policy?id=2&lang=zh_CN"
+   ]
+  },
+  {
+   "service": "百川百小应",
+   "tier": "个人端App/网页（产品疑似已被百小医替代）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "是：2024版隐私政策写明文本对话用于提升百川响应质量；使用数据可作商业化利用",
+   "safe_config": "未提供退出；不要分享对话",
+   "verification": "部分核实（历史版和2025协议全文已读；现行百小应文本已被百小医取代）",
+   "sources": [
+    "https://policy.baichuan-ai.com/mobile/history/privacy",
+    "https://policy.baichuan-ai.com/chat/agreement/2025",
+    "https://policy.baichuan-ai.com/mobile/privacy"
+   ]
+  },
+  {
+   "service": "阶跃AI",
+   "tier": "个人端（网页/App/小程序）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "是：隐私1.2.8与协议8.1.3写明去标识化后用于训练；退出式措辞，默认推断为开启",
+   "safe_config": "关闭用户体验计划，敏感内容只在临时会话中处理，关闭记忆",
+   "verification": "已核实",
+   "sources": [
+    "https://chat.stepfun.com/legal/privacy",
+    "https://chat.stepfun.com/legal/terms"
+   ]
+  },
+  {
+   "service": "StepFun开放平台",
+   "tier": "API（开放平台/AI Studio）",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "未定",
+   "training_default": "未承诺不训练：5.3许可用于提升大模型服务体验；6.5可将数据用于改善、优化服务",
+   "safe_config": "官方页面无ZDR或不训练选项；需另签书面协议（feedback@api.stepfun.com）",
+   "verification": "已核实（2026-09版协议与隐私全文）",
+   "sources": [
+    "https://platform.stepfun.com/docs/zh/agreement/userservice",
+    "https://platform.stepfun.com/docs/zh/agreement/userprivacy"
+   ]
+  },
+  {
+   "service": "Kimi",
+   "tier": "个人版（kimi.com网页/App/Claw/Work/Code，中国大陆）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "是：隐私2.4写明去标识化后将输入输出用于优化模型；协议五.3授予免费使用权",
+   "safe_config": "邮件书面要求停止用于训练，关闭记忆，删除历史会话",
+   "verification": "已核实",
+   "sources": [
+    "https://www.kimi.com/user/agreement/zh/userPrivacy?version=v2",
+    "https://www.kimi.com/user/agreement/zh/modelUse?version=v2",
+    "https://www.kimi.com/user/agreement/userPrivacy"
+   ]
+  },
+  {
+   "service": "智谱 AutoClaw",
+   "tier": "个人版",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "“优化计划”以“撤回授权”写法默认纳入（原文未明写“默认开启”）：去标识化后可将输入、输出、指示读取的本地文件、工作区文件、浏览器屏幕操作信息用于训练和优化模型",
+   "safe_config": "关闭优化计划；不把未发表材料放进授权工作区；不用第三方 Skills",
+   "verification": "已核实",
+   "sources": [
+    "https://autoclaw.zhipuai.cn/privacy/md2html/?md=autoclaw_privacy&favicon=autoglm",
+    "https://autoclaw.zhipuai.cn/privacy/md2html/?md=autoclaw_agreement&favicon=autoglm"
+   ]
+  },
+  {
+   "service": "智谱 AutoClaw",
+   "tier": "团队版",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "隐私政策写明优化计划不适用团队服务；“未经单独同意原则上不用于训练”见团队服务协议（独立抽查未复核该句）",
+   "safe_config": "使用团队版；不自配第三方模型",
+   "verification": "已核实",
+   "sources": [
+    "https://autoclaw.zhipuai.cn/privacy/md2html/?md=autoclaw_privacy&favicon=autoglm",
+    "https://autoclaw.zhipuai.cn/privacy/md2html/?md=autoclaw_agreement&favicon=autoglm"
+   ]
+  },
+  {
+   "service": "阿里悟空",
+   "tier": "国际版（DingTalk Singapore）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "条款许可明文含“视设置”训练、开发模型的用途；默认值未在官方页面找到明确说明",
+   "safe_config": "在设置中关闭改进类选项（若有）；不用第三方模型和插件",
+   "verification": "已核实（条款）；默认值未核实",
+   "sources": [
+    "https://terms.alicdn.com/legal-agreement/terms/common_product_agreement/20260320104445654/20260320104445654.html",
+    "https://terms.alicdn.com/legal-agreement/terms/privacy_policy_full/20260320135239723/20260320135239723.html"
+   ]
+  },
+  {
+   "service": "阿里悟空 / 千问办公",
+   "tier": "国内版（迁移至千问办公）",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "未定",
+   "risk_safe": "未定",
+   "training_default": "千问办公页面只写用于“优化产品体验”，是否训练未在官方页面找到明确说明",
+   "safe_config": "按官方建议不提交未公开源代码和商业机密",
+   "verification": "部分核实",
+   "sources": [
+    "https://help.aliyun.com/zh/qwenwork/qw-privacy-security",
+    "https://wukong.dingtalk.com/"
+   ]
+  },
+  {
+   "service": "钉钉（含 AI 听记、AI 助理入口）",
+   "tier": "主体服务",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "未经单独授权不将数据用于模型训练；AI 听记仅在选择“服务优化”并单独同意时使用",
+   "safe_config": "只用钉钉自营 AI 功能，不用第三方 AI 助理，不提交服务优化反馈",
+   "verification": "已核实",
+   "sources": [
+    "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_dingtalk/suit_bu1_dingtalk202010070946_49604.html"
+   ]
+  },
+  {
+   "service": "Qoder",
+   "tier": "国际版（个人）",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认可将去标识化用户内容（输入和输出）用于研究、开发和改进；CLI 隐私开关默认为共享",
+   "safe_config": "关闭 Share & Improve 或进入 Privacy mode；团队版由管理员强制隐私模式",
+   "verification": "已核实",
+   "sources": [
+    "https://qoder.com/privacy-policy",
+    "https://docs.qoder.com/llms-full.txt",
+    "https://qoder.com/pricing"
+   ]
+  },
+  {
+   "service": "Qoder",
+   "tier": "国际版 Teams / Enterprise",
+   "category": "编程工具",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "管理员可强制隐私模式；默认值未在官方页面找到明确说明",
+   "safe_config": "管理员强制开启隐私模式",
+   "verification": "部分核实",
+   "sources": [
+    "https://qoder.com/pricing",
+    "https://docs.qoder.com/llms-full.txt"
+   ]
+  },
+  {
+   "service": "Qoder CN",
+   "tier": "个人 / 企业",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "隐私政策：去标识化后用户内容（含代码片段、上传文件）可用于改善优化，用隐私模式管理；默认值未在官方页面找到明确说明；FAQ 称补全上下文不存储，仅点赞点踩后的聊天记录用于迭代",
+   "safe_config": "开启隐私模式；企业版强制隐私模式；用 .qoderignore 排除敏感目录",
+   "verification": "已核实（政策和 FAQ）；默认值未核实",
+   "sources": [
+    "https://terms.alicdn.com/legal-agreement/terms/privacy_policy_full/20231023213159724/20231023213159724.html",
+    "https://help.aliyun.com/zh/lingma/qoder-cn/support/faq"
+   ]
+  },
+  {
+   "service": "百度 Comate（文心快码）",
+   "tier": "公有云个人",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "代码：未另获明确授权不做存储、分析、训练；对话记录和反馈不在此承诺内",
+   "safe_config": "只用代码补全，少用问答；企业版或私有化部署（条款未核实）",
+   "verification": "已核实",
+   "sources": [
+    "https://cloud.baidu.com/doc/COMATE/s/2lxiygl2z",
+    "https://cloud.baidu.com/doc/COMATE/s/glxiygwdx"
+   ]
+  },
+  {
+   "service": "Midjourney",
+   "tier": "全部计划（含 Pro/Mega Stealth）",
+   "category": "设计创作",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "官方欧盟训练内容摘要确认用户输入和提示词用于训练；无退出",
+   "safe_config": "Pro/Mega 开 Stealth，只在网页或私信生成，手动把旧作品设私有；不上传未发表图",
+   "verification": "已核实",
+   "sources": [
+    "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
+    "https://docs.midjourney.com/hc/en-us/articles/48067080311309-Public-Summary-of-Training-Content",
+    "https://docs.midjourney.com/hc/en-us/articles/32019750070669-Stealth-Mode",
+    "https://docs.midjourney.com/hc/en-us/articles/32084462534541-Data-Deletion-and-Privacy-FAQ"
+   ]
+  },
+  {
+   "service": "Canva AI",
+   "tier": "个人 Free / Pro",
+   "category": "设计创作",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "由隐私设置决定；官方未写默认值，第三方称默认开启",
+   "safe_config": "关闭 AI 改进开关，不用第三方应用，不公开分享",
+   "verification": "部分核实（默认值为次级来源）",
+   "sources": [
+    "https://www.canva.com/trust/privacy/",
+    "https://www.canva.com/policies/ai-product-terms/",
+    "https://www.canva.com/policies/terms-of-use/",
+    "https://www.canva.com/help/manage-privacy-settings/"
+   ]
+  },
+  {
+   "service": "Canva AI",
+   "tier": "Teams / Business / Enterprise / Education",
+   "category": "设计创作",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "不用于 AI 改进，开关锁定；教育版学生内容不用",
+   "safe_config": "使用组织账号；Enterprise 设置数据驻留",
+   "verification": "已核实（信任中心）",
+   "sources": [
+    "https://www.canva.com/trust/privacy/",
+    "https://www.canva.com/policies/ai-product-terms/",
+    "https://www.canva.com/policies/terms-of-use/",
+    "https://www.canva.com/help/manage-privacy-settings/"
+   ]
+  },
+  {
+   "service": "Figma AI",
+   "tier": "Starter / Professional",
+   "category": "设计创作",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "内容训练默认开启",
+   "safe_config": "管理员关闭 Content training",
+   "verification": "已核实（帮助中心）",
+   "sources": [
+    "https://help.figma.com/hc/en-us/articles/17725942479127-Control-AI-features-and-content-training"
+   ]
+  },
+  {
+   "service": "Figma AI",
+   "tier": "Organization / Enterprise / Education",
+   "category": "设计创作",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "默认关闭且目前不能开启；教育和政府账号不训练",
+   "safe_config": "使用组织或教育账号",
+   "verification": "已核实（帮助中心）",
+   "sources": [
+    "https://help.figma.com/hc/en-us/articles/17725942479127-Control-AI-features-and-content-training"
+   ]
+  },
+  {
+   "service": "Adobe Firefly / Creative Cloud",
+   "tier": "个人账号 + Adobe 自有模型",
+   "category": "设计创作",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "条款明确不用于训练生成式 AI（Stock 投稿除外）；但产品改进用的内容分析默认开启",
+   "safe_config": "关闭内容分析，不参加改进计划、beta 或反馈，不投 Stock",
+   "verification": "已核实",
+   "sources": [
+    "https://www.adobe.com/legal/terms.html",
+    "https://helpx.adobe.com/account/individual/terms-policies-and-regulations/content-analysis-faq.html",
+    "https://www.adobe.com/ai/overview/firefly/gen-ai-approach.html"
+   ]
+  },
+  {
+   "service": "Adobe Firefly / Creative Cloud",
+   "tier": "企业 / 团队 / 学校账号",
+   "category": "设计创作",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "不训练生成式 AI；自动退出内容分析",
+   "safe_config": "使用组织账号",
+   "verification": "已核实（帮助中心）",
+   "sources": [
+    "https://www.adobe.com/legal/terms.html",
+    "https://helpx.adobe.com/account/individual/terms-policies-and-regulations/content-analysis-faq.html",
+    "https://www.adobe.com/ai/overview/firefly/gen-ai-approach.html"
+   ]
+  },
+  {
+   "service": "Adobe Firefly",
+   "tier": "第三方合作模型（Google、OpenAI、FLUX、Kling、Seedance 等）",
+   "category": "设计创作",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "内容不用于训练合作方或 Adobe 模型，靠合作方合同保证",
+   "safe_config": "只选 Adobe 自有 Firefly 模型",
+   "verification": "已核实",
+   "sources": [
+    "https://helpx.adobe.com/creative-cloud/apps/generative-ai/non-adobe-models-in-adobe-products.html"
+   ]
+  },
+  {
+   "service": "Microsoft Copilot Chat（原 M365 Copilot Chat）",
+   "tier": "免费 Basic（Entra 工作/学校账号，含教育 A1/A3/A5）",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不用于训练基础模型（EDP + DPA）",
+   "safe_config": "确认绿盾和 Work 标签；管理员关闭网页检索并阻止个人 MSA 登录",
+   "verification": "已核实（教育年龄条件部分核实）",
+   "sources": [
+    "https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections",
+    "https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection",
+    "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"
+   ]
+  },
+  {
+   "service": "Microsoft 365 Copilot（付费 Premium）",
+   "tier": "付费加购许可",
+   "category": "对话助手",
+   "region": "国际",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "不用于训练基础模型（含经 Graph 访问的数据）",
+   "safe_config": "配合 SharePoint 高级管理和敏感度标签限制可见范围",
+   "verification": "已核实",
+   "sources": [
+    "https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections",
+    "https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection",
+    "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"
+   ]
+  },
+  {
+   "service": "SciSpace",
+   "tier": "Free/付费网页版",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "帮助中心称上传PDF不用于训练；条款称私有内容不训练通用模型，除非另行披露",
+   "safe_config": "内容只放私有Library，不分享、不提交反馈；需走API并签书面不训练约定",
+   "verification": "已核实",
+   "sources": [
+    "https://scispace.com/help/en/articles/10706845-how-scispace-protects-your-uploaded-pdfs",
+    "https://scispace.com/privacy",
+    "https://scispace.com/terms"
+   ]
+  },
+  {
+   "service": "中国知网查重",
+   "tier": "机构版（学术不端检测系统5.3/大学生毕业论文管理系统）",
+   "category": "查重",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "两份政策均未提AI训练；机构加入后论文进入联合比对库",
+   "safe_config": "事先向学校确认是否加入联合比对库并书面拒绝；已入库的走 tscheck.cnki.net/cg/ 撤除",
+   "verification": "已核实",
+   "sources": [
+    "https://check.oversea.cnki.net/vip/Role/VIPprivacyPolicyV2.0.html",
+    "https://co2.cnki.net/User/privacy.html"
+   ]
+  },
+  {
+   "service": "中国知网查重",
+   "tier": "个人查重国际版（cx.cnki.net）",
+   "category": "查重",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "未在官方页面找到明确说明",
+   "safe_config": "查重后确认已删除；避免在定稿前反复送检",
+   "verification": "部分核实",
+   "sources": [
+    "https://chn.oversea.cnki.net/nindex/second/membership/ai.html",
+    "https://cx.cnki.net"
+   ]
+  },
+  {
+   "service": "腾讯混元（腾讯云大模型服务）",
+   "tier": "云API",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "不训练（§4.2，单独授权除外）",
+   "safe_config": "只调腾讯自研混元模型，不用第三方模型，不提交含内容的反馈",
+   "verification": "已核实",
+   "sources": [
+    "https://cloud.tencent.com/document/product/1772/128962",
+    "https://cloud.tencent.com/document/product/1729/104753"
+   ]
+  },
+  {
+   "service": "百度千帆",
+   "tier": "大模型服务及Agent开发平台",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "不训练（§5.1(6)）",
+   "safe_config": "不用第三方服务，不提交反馈；企业另签保密协议（未核实是否提供）",
+   "verification": "已核实",
+   "sources": [
+    "https://cloud.baidu.com/doc/qianfan/s/Cmh4stmpy",
+    "https://cloud.baidu.com/doc/qianfan/s/Xmh4su87r"
+   ]
+  },
+  {
+   "service": "ElevenLabs",
+   "tier": "自助计划",
+   "category": "语音会议",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认训练（企业版默认不训练）",
+   "safe_config": "关闭Data use开关，不分享声音；企业版默认不训练（Zero Retention本次未复核）",
+   "verification": "已核实",
+   "sources": [
+    "https://elevenlabs.io/docs/help-center/legal/is-my-data-used-to-improve-eleven-labs-ai-models",
+    "https://elevenlabs.io/privacy-policy",
+    "https://elevenlabs.io/terms-of-use"
+   ]
+  },
+  {
+   "service": "Research Rabbit",
+   "tier": "免费/RR+",
+   "category": "文献检索",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "隐私政策无训练表述；TLDR页称不训练",
+   "safe_config": "不用AI insights等AI功能，不用未发表标题或摘要检索",
+   "verification": "已核实",
+   "sources": [
+    "https://www.researchrabbit.ai/privacy-policy",
+    "https://app.termly.io/policy-viewer/policy.html?policyUUID=5f27a345-fec6-4b21-a7aa-fd3ee54fa294",
+    "https://learn.researchrabbit.ai/en/articles/12796770-data-responsibility-tldr"
+   ]
+  },
+  {
+   "service": "Zoom AI Companion",
+   "tier": "付费账户",
+   "category": "语音会议",
+   "region": "国际",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "不用类通信内容训练（§10.2），但账户设置授权的情况除外",
+   "safe_config": "管理员确认未开启任何授权AI训练或数据共享的设置，必要时关闭第三方模型",
+   "verification": "已核实",
+   "sources": [
+    "https://www.zoom.com/en/trust/terms/",
+    "https://library.zoom.com/zoom-workplace/artificial-intelligence/artificial-intelligence-bluepaper/security-and-compliance/model-behavior-and-accuracy",
+    "https://news.zoom.com/zoom-launches-ai-companion-3-0/"
+   ]
+  },
+  {
+   "service": "Kimi API（月之暗面）",
+   "tier": "中国开放平台（platform.kimi.com）",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "帮助页称不训练；服务协议 §六.3 授予免费使用权用于“优化”模型服务，隐私政策称对话信息用于优化模型（原文用“优化”，非“训练”）",
+   "safe_config": "签企业协议或书面协议排除训练",
+   "verification": "已核实",
+   "sources": [
+    "https://www.kimi.com/help/kimi-api/api-data-security",
+    "https://platform.kimi.com/docs/agreement/modeluse",
+    "https://platform.kimi.com/docs/agreement/userprivacy.md"
+   ]
+  },
+  {
+   "service": "Kimi API（Moonshot AI PTE）",
+   "tier": "国际开放平台（platform.kimi.ai）",
+   "category": "API·推理",
+   "region": "国际",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "ToS §4 可用内容开发和改进服务；国际版隐私政策写明不适用于开放平台企业客户数据处理，并提供退出训练途径；帮助页称 API 不训练",
+   "safe_config": "签单独书面协议限制训练",
+   "verification": "已核实",
+   "sources": [
+    "https://platform.kimi.ai/docs/agreement/modeluse",
+    "https://moonshot-ai.gitbook.io/moonshot-ai/terms-and-agreement/kimi-openplatform-privacy-policy",
+    "https://www.kimi.ai/help/kimi-api/api-data-security"
+   ]
+  },
+  {
+   "service": "DeepSeek",
+   "tier": "中国大陆开放平台API",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认可训练（经去标识化），另有书面约定除外（§七.2）",
+   "safe_config": "与DeepSeek签书面约定排除训练",
+   "verification": "已核实",
+   "sources": [
+    "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html"
+   ]
+  },
+  {
+   "service": "火山方舟",
+   "tier": "MLP推理",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "低",
+   "risk_safe": "低",
+   "training_default": "明确不训练",
+   "safe_config": "不提交反馈",
+   "verification": "已核实",
+   "sources": [
+    "https://docs.volcengine.com/docs/ark/use-mlp-inference-service?lang=zh",
+    "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-ai-service-rules-and-disclaimer?lang=zh",
+    "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement?lang=zh"
+   ]
+  }
+ ]
+}

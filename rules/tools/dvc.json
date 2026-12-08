@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "dvc",
+  "name": "DVC（数据版本管理）",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "command",
+      "name": "dvc"
+    },
+    {
+      "type": "path",
+      "path": "%LOCALAPPDATA%/iterative/dvc"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "dvc_analytics",
+      "what": "DVC 使用统计（命令名、版本、系统信息、git 远程地址的哈希）",
+      "severity": "usage",
+      "format": "env",
+      "key": "DVC_NO_ANALYTICS",
+      "safe": {
+        "regex": ".+"
+      },
+      "any_of": [
+        {
+          "format": "env",
+          "key": "DVC_NO_ANALYTICS",
+          "safe": {
+            "regex": ".+"
+          }
+        },
+        {
+          "format": "ini",
+          "location": [
+            "%LOCALAPPDATA%/iterative/dvc/config",
+            "C:/ProgramData/iterative/dvc/config"
+          ],
+          "key": "core.analytics",
+          "safe": {
+            "equals": false
+          },
+          "skip_if_missing": false
+        }
+      ],
+      "default": "开启（首次 dvc init 时提示）",
+      "fix": "dvc config --global core.analytics false，或设置环境变量 DVC_NO_ANALYTICS=1",
+      "note": "DVC_NO_ANALYTICS 设为任何非空值都会关闭（包括 0 和 false）。不发送文件内容。另有版本更新检查，由 core.check_update 控制。",
+      "source": "https://github.com/treeverse/dvc/blob/main/dvc/analytics.py",
+      "verification": "已核实"
+    }
+  ],
+  "project_checks": [
+    {
+      "id": "dvc_analytics_project",
+      "what": "项目级 DVC 使用统计设置（.dvc/config）",
+      "severity": "usage",
+      "format": "ini",
+      "location": [
+        "{project}/.dvc/config.local",
+        "{project}/.dvc/config"
+      ],
+      "key": "core.analytics",
+      "safe": {
+        "equals": false
+      },
+      "inherit_if_absent": true,
+      "fix": "dvc config core.analytics false",
+      "source": "https://github.com/treeverse/dvc/blob/main/dvc/config_schema.py",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "DVC (Data Version Control)",
+    "checks": {
+      "dvc_analytics": {
+        "what": "DVC usage analytics (command name, version, OS info, hash of the git remote)",
+        "default": "on (announced on first dvc init)",
+        "fix": "dvc config --global core.analytics false, or set DVC_NO_ANALYTICS=1",
+        "note": "Any non-empty DVC_NO_ANALYTICS value turns it off (even 0 or false). No file contents are sent. The separate update check is controlled by core.check_update."
+      },
+      "dvc_analytics_project": {
+        "what": "Project-level DVC analytics setting (.dvc/config)",
+        "fix": "dvc config core.analytics false"
+      }
+    }
+  }
+}

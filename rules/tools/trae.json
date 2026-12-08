@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "trae",
+  "name": "TRAE",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^Trae( CN)?\\b"
+    }
+  ],
+  "tos": [
+    "TRAE（字节）|个人版"
+  ],
+  "account": [
+    {
+      "what": "开启隐私模式（对话、代码片段、AI 输出不用于分析和训练）",
+      "where": "TRAE → 账号面板 → 隐私模式",
+      "default": "官方未写明",
+      "note": "只在登录时生效，退出登录自动关闭；开启后仍会收集基础遥测。",
+      "source": "https://docs.trae.ai/ide/privacy-mode",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "TRAE",
+    "account": [
+      {
+        "what": "Turn on Privacy Mode (chats, code snippets and AI output not used for analysis or training)",
+        "where": "TRAE → Account panel → Privacy Mode",
+        "default": "Not stated",
+        "note": "Only works while signed in and turns off when you sign out; basic telemetry is still collected."
+      }
+    ]
+  }
+}

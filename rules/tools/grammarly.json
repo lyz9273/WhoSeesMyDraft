@@ -1,0 +1,49 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "grammarly",
+  "name": "Superhuman Go / Grammarly",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "Superhuman|Grammarly"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/Grammarly"
+    },
+    {
+      "type": "browser_ext",
+      "ids": [
+        "fiicfmbdhpbnebmbofpphmalhgofdakc",
+        "kbfnbcaeplbcioakkpcpgfkobkghlhen"
+      ],
+      "name_pattern": "Grammarly|Superhuman"
+    }
+  ],
+  "tos": [
+    "Grammarly（Superhuman）|个人账号 Free/Premium/单用户 Pro",
+    "Grammarly（Superhuman）|官网自助购买的多用户团队",
+    "Grammarly（Superhuman）|销售渠道购买的 Education/Business/Pro/Enterprise"
+  ],
+  "account": [
+    {
+      "what": "关闭“Product Improvement and Training”",
+      "where": "https://account.grammarly.com/security/privacy",
+      "default": "个人用户默认开启；销售渠道购买的企业/教育版默认关闭",
+      "note": "单人 Pro 在 account.grammarly.com/admin/data_settings；官网自助购买的多人账号只有管理员能改。",
+      "source": "https://support.grammarly.com/hc/en-us/articles/25555503115277-Product-Improvement-and-Training-control",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Superhuman Go / Grammarly",
+    "account": [
+      {
+        "what": "Turn off “Product Improvement and Training”",
+        "default": "On for individual users; off for enterprise/education plans bought through sales",
+        "note": "Single-user Pro: account.grammarly.com/admin/data_settings. Multi-seat plans bought on the website can only be changed by an admin."
+      }
+    ]
+  }
+}

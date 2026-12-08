@@ -1,0 +1,51 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "wemeet",
+  "name": "腾讯会议",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^腾讯会议$|VooV"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/WeMeetApp"
+    }
+  ],
+  "tos": [
+    "腾讯会议|AI 小助手 / 元宝纪要"
+  ],
+  "account": [
+    {
+      "what": "取消勾选“允许使用会议数据改善识别体验”",
+      "where": "腾讯会议 → 设置 → 字幕和转写",
+      "default": "关闭（需手动开启）",
+      "source": "https://privacy.qq.com/document/preview/4467add90f9d4baaabd790cb1cb08b26",
+      "verification": "已核实"
+    },
+    {
+      "what": "不需要时关闭元宝纪要 / AI 托管",
+      "where": "主持人工具或设置页",
+      "note": "政策声明不用于训练；问元宝的对话记录存在你的云空间。",
+      "source": "https://privacy.qq.com/document/preview/4467add90f9d4baaabd790cb1cb08b26",
+      "verification": "部分核实",
+      "tip": true
+    }
+  ],
+  "en": {
+    "name": "Tencent Meeting (VooV)",
+    "account": [
+      {
+        "what": "Uncheck “Allow meeting data to improve recognition” (允许使用会议数据改善识别体验)",
+        "where": "Tencent Meeting → Settings → Captions & transcription",
+        "default": "Off (must be turned on manually)"
+      },
+      {
+        "what": "Turn off Yuanbao minutes / AI delegate when not needed",
+        "where": "Host tools or Settings",
+        "note": "The policy says this is not used for training; Ask Yuanbao history is stored in your cloud space."
+      }
+    ]
+  }
+}

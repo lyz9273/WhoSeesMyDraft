@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "scholar-pdf",
+  "name": "Google Scholar PDF Reader",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "browser_ext",
+      "name_pattern": "Scholar PDF Reader",
+      "ids": [
+        "dahenjhkoodjbpjheillcadbppiidmhp"
+      ]
+    }
+  ],
+  "tos": [
+    "Google Scholar|Scholar PDF Reader（Chrome 扩展，含 AI Outline）"
+  ],
+  "en": {
+    "name": "Google Scholar PDF Reader"
+  }
+}

@@ -1,0 +1,529 @@
+[
+  {
+    "tool": "LM Studio",
+    "check_id": "lmstudio_home_dir",
+    "what": "识别：LM Studio 数据目录（模型、.internal 配置、bin）",
+    "location": [
+      "%USERPROFILE%\\.lmstudio-home-pointer",
+      "%USERPROFILE%\\.lmstudio",
+      "%USERPROFILE%\\.cache\\lm-studio"
+    ],
+    "format": "file-exists",
+    "key": "",
+    "safe_value": "",
+    "unsafe_meaning": "仅识别用：存在即说明装过 LM Studio 或 lms CLI",
+    "default": "%USERPROFILE%\\.lmstudio",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/lmstudio-ai/lmstudio-js/blob/main/packages/lms-common-server/src/findLMStudioHome.ts",
+      "https://github.com/lmstudio-ai/lms/blob/main/src/lmstudioPaths.ts",
+      "https://lmstudio.ai/docs/app/advanced/import-model"
+    ],
+    "verification": "已核实",
+    "notes": "源码解析顺序：先读 ~/.lmstudio-home-pointer（文件内容=真实数据目录，可被用户改到别处）；否则若 ~/.cache/lm-studio 存在（旧版位置）就用它；否则 ~/.lmstudio。模型默认在 <home>\\models，内部配置在 <home>\\.internal。程序安装目录（exe 位置）未在官方文档中找到，未核实；注册表 DisplayName 未核实。CLI 命令名 lms（官方 lmstudio-ai/lms 仓库）。"
+  },
+  {
+    "tool": "LM Studio",
+    "check_id": "lmstudio_server_network_interface",
+    "what": "本地 API 服务器绑定地址（是否对局域网开放）",
+    "location": "%USERPROFILE%\\.lmstudio\\.internal\\http-server-config.json（数据目录以 .lmstudio-home-pointer 为准）",
+    "format": "json",
+    "key": "networkInterface",
+    "safe_value": "127.0.0.1",
+    "unsafe_meaning": "0.0.0.0 或其他非 127.0.0.1 地址 = 服务器可被同一网络其他设备访问；若同时未开 Require Authentication，局域网内任何人可调用本地模型（及 mcp.json 中的工具，若已允许）",
+    "default": "127.0.0.1",
+    "account_level": false,
+    "settings_url_or_path": "Developer > Server Settings > Serve on Local Network",
+    "sources": [
+      "https://github.com/lmstudio-ai/lms/blob/main/src/subcommands/server.ts",
+      "https://lmstudio.ai/docs/cli/serve/server-start",
+      "https://lmstudio.ai/docs/developer/core/server/settings"
+    ],
+    "verification": "部分核实",
+    "notes": "已核实：lms 源码用 zod schema {port:number, networkInterface:string} 读取 <home>/.internal/http-server-config.json；lms server start 默认 bind=127.0.0.1，任何非 127.0.0.1 都会暴露到 localhost 之外。未核实：GUI 开关“Serve on Local Network”与该文件 networkInterface 值的一一对应关系（文档未写，GUI 源码不公开），以及 GUI 开关的默认值（文档未写）。该文件记录的是最近一次服务器配置，服务器未运行时不代表正在暴露。"
+  },
+  {
+    "tool": "LM Studio",
+    "check_id": "lmstudio_server_host_env",
+    "what": "lms server start 的绑定地址环境变量",
+    "location": "环境变量",
+    "format": "env",
+    "key": "LMS_SERVER_HOST",
+    "safe_value": "未设置或 127.0.0.1",
+    "unsafe_meaning": "设为 0.0.0.0 等地址时，用 lms server start 启动的服务器对局域网开放",
+    "default": "未设置（等同 127.0.0.1）",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://lmstudio.ai/docs/cli/serve/server-start",
+      "https://github.com/lmstudio-ai/lms/blob/main/src/subcommands/server.ts"
+    ],
+    "verification": "已核实",
+    "notes": "源码：resolvedNetworkInterface = --bind ?? LMS_SERVER_HOST ?? \"127.0.0.1\"。命令行 --bind 优先于环境变量。"
+  },
+  {
+    "tool": "LM Studio",
+    "check_id": "lmstudio_telemetry",
+    "what": "遥测/分析开关",
+    "location": "无（应用内无此开关）",
+    "format": "file-exists",
+    "key": "",
+    "safe_value": "",
+    "unsafe_meaning": "官方称应用无遥测；联网仅限：Discover 搜索/下载模型（huggingface.co）、目录统计、运行时与应用更新检查（会带 app 版本、OS、IP）",
+    "default": "",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://lmstudio.ai/app-privacy",
+      "https://lmstudio.ai/docs/app/offline"
+    ],
+    "verification": "已核实",
+    "notes": "隐私政策原文要点：应用不包含遥测或用户级跟踪；搜索/下载热度以聚合方式统计。官方没有任何遥测键名，也没有“离线模式”开关键名——离线是指不联网也能用，判断离线只能看是否禁止联网（防火墙），本地文件里无可读键。建议脚本对此项输出 INFO，不判 PASS/FAIL。"
+  },
+  {
+    "tool": "Cherry Studio",
+    "check_id": "cherry_v2_data_collection",
+    "what": "匿名数据收集（使用统计 + Sentry 崩溃报告）开关 —— v2.x",
+    "location": "%APPDATA%\\CherryStudio\\Data\\cherrystudio.sqlite（表 preference）",
+    "format": "sqlite",
+    "key": "preference 表中 scope='default' AND key='app.privacy.data_collection.enabled' 的 value（JSON）",
+    "safe_value": "false",
+    "unsafe_meaning": "true 且用户已同意当前版本隐私政策（app.privacy.policy_version 等于最新版本）时，会上传匿名使用统计（如 token 用量、启动、更新事件）和 Sentry 崩溃报告",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "设置 > 数据设置 > 基础数据设置 > 数据收集",
+    "sources": [
+      "https://github.com/CherryHQ/cherry-studio/blob/v2.2.7/src/shared/data/preference/preferenceSchemas.ts",
+      "https://github.com/CherryHQ/cherry-studio/blob/v2.2.7/src/main/utils/privacyConsent.ts",
+      "https://github.com/CherryHQ/cherry-studio/blob/v2.2.7/src/main/services/AnalyticsService.ts",
+      "https://github.com/CherryHQ/cherry-studio/blob/v2.2.7/src/main/data/db/schemas/preference.ts",
+      "https://github.com/CherryHQ/cherry-studio/blob/v2.2.7/src/main/core/paths/pathRegistry.ts"
+    ],
+    "verification": "部分核实",
+    "notes": "已核实（源码 v2.2.7）：键名、默认值 true、实际生效条件 = enabled && policy_version === LATEST_PRIVACY_POLICY_VERSION（未同意新政策时不上传）；数据库文件 = <userData>\\Data\\cherrystudio.sqlite。部分核实：userData 目录名 CherryStudio 是按 Electron 规则从 package.json name 推出的（未见官方文档明写）；用户可在应用内迁移 userData（BootConfig app.user_data_path），便携版在 exe 旁的 data 目录。读取时用 SQLite 只读模式（file:...?mode=ro）。旧键对应关系：v1 redux settings.enableDataCollection。"
+  },
+  {
+    "tool": "Cherry Studio",
+    "check_id": "cherry_v1_data_collection",
+    "what": "匿名数据收集开关 —— v1.x（redux-persist）",
+    "location": "%APPDATA%\\CherryStudio\\Local Storage\\leveldb（Chromium localStorage）",
+    "format": "leveldb",
+    "key": "localStorage 键 persist:cherry-studio → 其中 settings 字段（本身是 JSON 字符串）→ enableDataCollection",
+    "safe_value": "false",
+    "unsafe_meaning": "true = 允许匿名数据收集",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "设置 > 数据设置 > 数据收集",
+    "sources": [
+      "https://github.com/CherryHQ/cherry-studio/blob/v1.9.13/src/renderer/src/store/settings.ts",
+      "https://github.com/CherryHQ/cherry-studio/blob/v1.9.13/src/renderer/src/store/index.ts"
+    ],
+    "verification": "部分核实",
+    "notes": "format 不在标准列表中：值在 Chromium leveldb 里，Python 标准库无法直接解析，可退化为对 .ldb/.log 文件做字节搜索 \"enableDataCollection\\\":false\"（不可靠，旧值可能残留）。键名与默认值由 v1.9.13 源码核实；redux-persist key='cherry-studio' 由源码核实；leveldb 路径按 Electron 默认推出，未核实。v1 另有 Dexie IndexedDB 库名 CherryStudio（存话题/消息）。"
+  },
+  {
+    "tool": "Cherry Studio",
+    "check_id": "cherry_cloud_providers",
+    "what": "读出启用了哪些云端模型提供方（只取 id，不读 key）",
+    "location": "v2：%APPDATA%\\CherryStudio\\Data\\cherrystudio.sqlite 表 user_provider；v1：Local Storage leveldb 的 persist:cherry-studio → llm.providers[]",
+    "format": "sqlite",
+    "key": "v2：user_provider.provider_id / preset_provider_id / is_enabled（不要读 api_keys、auth_config 列）；v1：llm.providers[].id / enabled / isSystem（不要读 apiKey）",
+    "safe_value": "",
+    "unsafe_meaning": "仅信息：is_enabled=1 的云端提供方意味着对话会发往该服务商",
+    "default": "",
+    "account_level": false,
+    "settings_url_or_path": "设置 > 模型服务",
+    "sources": [
+      "https://github.com/CherryHQ/cherry-studio/blob/v2.2.7/src/main/data/db/schemas/userProvider.ts",
+      "https://github.com/CherryHQ/cherry-studio/blob/v1.9.13/src/renderer/src/store/llm.ts",
+      "https://github.com/CherryHQ/cherry-studio/blob/v1.9.13/src/renderer/src/types/provider.ts"
+    ],
+    "verification": "部分核实",
+    "notes": "表名 user_provider、列 providerId/presetProviderId/isEnabled/apiKeys 由 drizzle schema 核实；drizzle 配置 casing='snake_case'，故实际列名推断为 provider_id、preset_provider_id、is_enabled、api_keys（推断，未实测）。SQL 只 SELECT 这几列。"
+  },
+  {
+    "tool": "Cherry Studio",
+    "check_id": "cherry_identify",
+    "what": "识别：Cherry Studio 安装",
+    "location": [
+      "%APPDATA%\\CherryStudio",
+      "%USERPROFILE%\\.cherrystudio"
+    ],
+    "format": "file-exists",
+    "key": "",
+    "safe_value": "",
+    "unsafe_meaning": "仅识别用",
+    "default": "",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/CherryHQ/cherry-studio/blob/v2.2.7/electron-builder.yml",
+      "https://github.com/CherryHQ/cherry-studio/blob/v2.2.7/src/main/core/paths/README.md"
+    ],
+    "verification": "部分核实",
+    "notes": "electron-builder.yml：productName 'Cherry Studio'，appId com.kangfenmao.CherryStudio，nsis uninstallDisplayName '${productName}' → 注册表卸载项 DisplayName = \"Cherry Studio\"（已核实配置），NSIS GUID 41a4ccd8-bcc0-5710-9eee-0e164da68057；可自选安装目录。~/.cherrystudio 为 v2 的 cherry.home（工具链等，README 写明）。%APPDATA%\\CherryStudio 为推断。"
+  },
+  {
+    "tool": "Chatbox",
+    "check_id": "chatbox_reporting_tracking",
+    "what": "错误报告与使用统计（Sentry、GA、Plausible 等）开关",
+    "location": "%APPDATA%\\xyz.chatboxapp.ce\\config.json（electron-store；旧版/官方构建可能为 %APPDATA%\\xyz.chatboxapp.app\\config.json）",
+    "format": "json",
+    "key": "settings.allowReportingAndTracking",
+    "safe_value": "false",
+    "unsafe_meaning": "true = 启用 Sentry 错误上报（sentry.midway.run）及前端分析（GA / Plausible 等初始化脚本按此开关）",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "设置 > 高级 > 允许报告与追踪（文案以应用为准）",
+    "sources": [
+      "https://github.com/chatboxai/chatbox/blob/main/src/main/adapters/sentry.ts",
+      "https://github.com/chatboxai/chatbox/blob/main/src/main/store-node.ts",
+      "https://github.com/chatboxai/chatbox/blob/main/packages/chatbox-core/src/domain/settings/settings-defaults.ts",
+      "https://github.com/chatboxai/chatbox/blob/main/release/app/package.json"
+    ],
+    "verification": "部分核实",
+    "notes": "已核实（社区版开源仓库 main）：主进程用 electron-store 默认文件（config.json），StoreType 顶层键 settings；getSettings() 读 settings.allowReportingAndTracking，默认 true；settings 损坏时视为 false。部分核实：目录名按 Electron 规则取 release/app/package.json 的 productName 'xyz.chatboxapp.ce'；闭源官方构建（chatboxai.app 下载的版本）目录名未核实。同目录有自动备份 config 文件。"
+  },
+  {
+    "tool": "Chatbox",
+    "check_id": "chatbox_cloud_providers",
+    "what": "读出配置了哪些模型提供方（只取键名，不读 key）",
+    "location": "%APPDATA%\\xyz.chatboxapp.ce\\config.json",
+    "format": "json",
+    "key": "settings.providers（对象，键 = 提供方 id）；settings.customProviders[].id",
+    "safe_value": "",
+    "unsafe_meaning": "仅信息：providers 里有 apiKey/oauth 字段非空的提供方 = 对话可能发往该服务商（只判断是否非空，不输出值）",
+    "default": "",
+    "account_level": false,
+    "settings_url_or_path": "设置 > 模型提供方",
+    "sources": [
+      "https://github.com/chatboxai/chatbox/blob/main/packages/chatbox-core/src/domain/settings/settings-schema.ts"
+    ],
+    "verification": "部分核实",
+    "notes": "SettingsSchema：providers: record<string, ProviderSettings>，ProviderSettings 含 apiKey、apiHost、oauth、accessKey/secretKey 等敏感字段——脚本只能列出 Object.keys(settings.providers)。是否所有版本都把 settings 完整写入 config.json（而非仅渲染进程 IndexedDB）未实测。"
+  },
+  {
+    "tool": "Open WebUI",
+    "check_id": "openwebui_scarf_no_analytics",
+    "what": "Scarf 安装/下载统计退出（依赖库层面）",
+    "location": "环境变量（docker：容器环境；pip：启动 open-webui serve 的 shell）",
+    "format": "env",
+    "key": "SCARF_NO_ANALYTICS",
+    "safe_value": "true",
+    "unsafe_meaning": "未设置时，使用 Scarf 的第三方依赖可能上报匿名安装/使用统计",
+    "default": "官方 Docker 镜像内为 true；pip 安装时未设置",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/open-webui/open-webui/blob/main/Dockerfile",
+      "https://github.com/open-webui/open-webui/blob/main/.env.example"
+    ],
+    "verification": "部分核实",
+    "notes": "Open WebUI 自身 Python 代码不读取此变量（官方仓库代码搜索仅命中 Dockerfile 和 .env.example），官方 env-configuration 文档也没有这一条；它是给第三方库的通用退出约定。所以“有效”取决于依赖库，不是 Open WebUI 的开关。Dockerfile 写死 SCARF_NO_ANALYTICS=true、DO_NOT_TRACK=true、ANONYMIZED_TELEMETRY=false。"
+  },
+  {
+    "tool": "Open WebUI",
+    "check_id": "openwebui_do_not_track",
+    "what": "通用 DO_NOT_TRACK 约定（依赖库层面）",
+    "location": "环境变量",
+    "format": "env",
+    "key": "DO_NOT_TRACK",
+    "safe_value": "true",
+    "unsafe_meaning": "未设置时，遵循该约定的依赖库可能发送遥测",
+    "default": "官方 Docker 镜像内为 true；pip 安装时未设置",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/open-webui/open-webui/blob/main/Dockerfile",
+      "https://github.com/open-webui/open-webui/blob/main/.env.example"
+    ],
+    "verification": "部分核实",
+    "notes": "同上：Open WebUI 代码本身不读 DO_NOT_TRACK，官方文档未列出。"
+  },
+  {
+    "tool": "Open WebUI",
+    "check_id": "openwebui_anonymized_telemetry",
+    "what": "ChromaDB 匿名遥测（向量库依赖）",
+    "location": "环境变量",
+    "format": "env",
+    "key": "ANONYMIZED_TELEMETRY",
+    "safe_value": "false",
+    "unsafe_meaning": "对独立使用 chromadb 的场景，true/未设置可能发送 Chroma 匿名遥测",
+    "default": "官方 Docker 镜像内为 false；pip 安装时未设置",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/open-webui/open-webui/blob/main/Dockerfile",
+      "https://github.com/open-webui/open-webui/blob/main/backend/open_webui/retrieval/vector/dbs/chroma.py"
+    ],
+    "verification": "部分核实",
+    "notes": "Open WebUI 在 chroma.py 里创建 Chroma 客户端时已硬编码 'anonymized_telemetry': False，所以对 Open WebUI 内置的 Chroma 而言这个环境变量不是必需的；它是 chromadb 库自己读的变量名。官方 env 文档无此条目。"
+  },
+  {
+    "tool": "Open WebUI",
+    "check_id": "openwebui_version_update_check",
+    "what": "自动版本更新检查（访问 update.openwebui.com）",
+    "location": "环境变量",
+    "format": "env",
+    "key": "ENABLE_VERSION_UPDATE_CHECK",
+    "safe_value": "False",
+    "unsafe_meaning": "True = 定期联网检查新版本",
+    "default": "True",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://docs.openwebui.com/reference/env-configuration",
+      "https://github.com/open-webui/docs/blob/main/docs/reference/env-configuration.mdx"
+    ],
+    "verification": "已核实",
+    "notes": "另有 OFFLINE_MODE（默认 False）：True 时关闭更新检查和自动模型下载的联网；HF_HUB_OFFLINE=1 禁止 Hugging Face 下载；CUSTOM_NAME 会轮询 api.openwebui.com；ENABLE_ADMIN_ANALYTICS 只控制管理后台的 Analytics 页（数据仍在本地库里收集，不外发）。OpenTelemetry 导出需 ENABLE_OTEL=True 加各信号开关，默认关闭。"
+  },
+  {
+    "tool": "Open WebUI",
+    "check_id": "openwebui_offline_mode",
+    "what": "离线模式（关闭更新检查与自动模型下载）",
+    "location": "环境变量",
+    "format": "env",
+    "key": "OFFLINE_MODE",
+    "safe_value": "True",
+    "unsafe_meaning": "False = 会联网检查更新、自动下载嵌入/语音模型",
+    "default": "False",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/open-webui/docs/blob/main/docs/reference/env-configuration.mdx"
+    ],
+    "verification": "已核实",
+    "notes": "官方文档原意：禁用 Open WebUI 用于更新检查和自动模型下载的网络连接。"
+  },
+  {
+    "tool": "Open WebUI",
+    "check_id": "openwebui_data_dir",
+    "what": "识别：Open WebUI 数据目录（webui.db、上传、向量库）",
+    "location": [
+      "%DATA_DIR%",
+      "<python 环境>\\Lib\\site-packages\\open_webui\\data\\webui.db",
+      "Docker 容器内 /app/backend/data（通常挂载卷 open-webui）"
+    ],
+    "format": "file-exists",
+    "key": "DATA_DIR",
+    "safe_value": "",
+    "unsafe_meaning": "仅识别用",
+    "default": "pip/uv/conda：site-packages\\open_webui\\data；Docker：/app/backend/data；源码运行：backend/data",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://github.com/open-webui/docs/blob/main/docs/reference/env-configuration.mdx",
+      "https://github.com/open-webui/open-webui/blob/main/backend/open_webui/env.py"
+    ],
+    "verification": "已核实",
+    "notes": "默认数据库 sqlite:///{DATA_DIR}/webui.db（env.py DATABASE_URL）。pip 安装默认数据在 site-packages 内，删除/重建环境即丢失。命令行名 open-webui（pip 包 open-webui）。Docker 安装在 Windows 主机上无法通过本地文件可靠识别，可查 docker 卷，脚本不联网、不调 docker 则写 INFO。"
+  },
+  {
+    "tool": "TRAE",
+    "check_id": "trae_privacy_mode",
+    "what": "隐私模式（对话内容、代码片段、AI 输出不用于分析/产品改进/模型训练）",
+    "location": "账号级（登录状态下在 IDE 设置中心切换）",
+    "format": "file-exists",
+    "key": "",
+    "safe_value": "开启",
+    "unsafe_meaning": "关闭时对话内容（含代码片段、AI 输出）可能用于数据分析、产品优化和模型训练，并收集额外分析类遥测",
+    "default": "未在官方文档中说明（未核实）",
+    "account_level": true,
+    "settings_url_or_path": "设置（右上角齿轮）> 账号 > 隐私模式",
+    "sources": [
+      "https://docs.trae.ai/ide/privacy-mode",
+      "https://docs.trae.ai/ide/ide-settings-overview",
+      "https://www.trae.ai/blog/product_thought_0819"
+    ],
+    "verification": "已核实",
+    "notes": "官方文档：隐私模式仅在登录 TRAE 账号时生效，退出登录后自动关闭；在“账号”面板切换，属账号级，本地文件中无官方公开键名。开启后仍会收集用于基础功能和性能监控的遥测。代码库索引会临时上传代码算向量（该功能正逐步下线）。"
+  },
+  {
+    "tool": "TRAE",
+    "check_id": "trae_settings_json_telemetry",
+    "what": "TRAE 是否沿用 VS Code 的 telemetry.telemetryLevel 及 settings.json 路径",
+    "location": "未核实（官方文档未给出 Windows settings.json 路径）",
+    "format": "json",
+    "key": "telemetry.telemetryLevel",
+    "safe_value": "off",
+    "unsafe_meaning": "即使设为 off，据官方回应也只覆盖经 VS Code 框架发送的遥测，TRAE 自有组件的遥测不受此开关控制",
+    "default": "未核实",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://docs.trae.ai/ide/ide-settings-overview",
+      "https://www.theregister.com/2025/07/28/bytedance_trae_telemetry/"
+    ],
+    "verification": "未核实",
+    "notes": "官方 IDE 设置总览未提遥测设置或 settings.json 路径。“该开关只管 VS Code 框架遥测”一说来自媒体转述的字节回应，不是官方文档。常见说法 %APPDATA%\\Trae\\User\\settings.json（国内版 Trae CN）未在官方来源找到，脚本若检查应标为未核实、仅供参考。注册表 DisplayName、安装目录同样未核实。"
+  },
+  {
+    "tool": "Qoder",
+    "check_id": "qoder_cli_usage_statistics",
+    "what": "Qoder CLI 使用数据共享（关闭即进入隐私模式）",
+    "location": "%USERPROFILE%\\.qoder\\settings.json（可被 QODER_CONFIG_DIR 改；项目级 <project>\\.qoder\\settings.json、settings.local.json）",
+    "format": "json",
+    "key": "privacy.usageStatisticsEnabled",
+    "safe_value": "false",
+    "unsafe_meaning": "true = 共享使用数据（未进入隐私模式）",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://docs.qoder.com/cli/settings-reference",
+      "https://docs.qoder.com/cli/settings",
+      "https://docs.qoder.com/cli/installation"
+    ],
+    "verification": "已核实",
+    "notes": "官方 CLI 设置参考：privacy.usageStatisticsEnabled 默认 true，“turn off to enter Privacy mode”。项目级/本地级仅在受信任目录生效；优先级 user < project < local < --settings < managed policy。命令名 qodercli（npm 包 @qoder-ai/qodercli，或安装脚本装原生版）。这是 CLI 的键；Qoder 桌面应用是否读同一键未核实。"
+  },
+  {
+    "tool": "Qoder",
+    "check_id": "qoder_cli_ai_code_statistics",
+    "what": "Qoder CLI 记录并上报 AI 生成代码统计",
+    "location": "%USERPROFILE%\\.qoder\\settings.json",
+    "format": "json",
+    "key": "aiCodeStatistics.enabled",
+    "safe_value": "false",
+    "unsafe_meaning": "true = 记录并上报 AI 生成代码的统计",
+    "default": "true",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://docs.qoder.com/cli/settings-reference"
+    ],
+    "verification": "已核实",
+    "notes": "修改后需重启。"
+  },
+  {
+    "tool": "Qoder",
+    "check_id": "qoder_desktop_privacy",
+    "what": "Qoder 桌面应用的隐私设置",
+    "location": "应用内 设置 > General（通用）> privacy",
+    "format": "file-exists",
+    "key": "",
+    "safe_value": "",
+    "unsafe_meaning": "未核实",
+    "default": "未核实",
+    "account_level": false,
+    "settings_url_or_path": "设置（Ctrl+,）> General > privacy",
+    "sources": [
+      "https://docs.qoder.com/qoder/settings",
+      "https://docs.qoder.com/qoder/security-and-authorization",
+      "https://docs.qoder.com/qoder/install-windows"
+    ],
+    "verification": "未核实",
+    "notes": "官方设置页只写 General 里包含 privacy，未给键名、默认值、是否账号级。桌面应用 Windows settings.json 路径未在官方文档中找到；文档只提到自定义 MCP 配置在 ~/.qoder/settings.json。是否沿用 VS Code telemetry.telemetryLevel 未核实（当前 Qoder 桌面文档描述的是 Agent 工作台，未提 VS Code 设置）。Windows 安装器分 X64 (User) 与 X64 (System)，卸载项名称为 Qoder（文档写“在已安装应用中找到 Qoder”，DisplayName 精确写法未核实）。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_managed_settings_file",
+    "what": "识别：机构下发的托管设置文件（Windows）",
+    "location": [
+      "C:\\Program Files\\ClaudeCode\\managed-settings.json",
+      "C:\\Program Files\\ClaudeCode\\managed-settings.d\\*.json"
+    ],
+    "format": "file-exists",
+    "key": "",
+    "safe_value": "",
+    "unsafe_meaning": "仅识别：存在即说明机构下发了策略，其中的键优先级最高，用户文件和 --settings 不能覆盖",
+    "default": "不存在",
+    "account_level": false,
+    "settings_url_or_path": "/status 的 Setting sources 行显示 Enterprise managed settings (file)",
+    "sources": [
+      "https://code.claude.com/docs/en/managed-settings",
+      "https://code.claude.com/docs/en/settings",
+      "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    ],
+    "verification": "已核实",
+    "notes": "官方文档：Windows 系统目录为 C:\\Program Files\\ClaudeCode\\（另有 managed-mcp.json），且“不读取旧路径 C:\\ProgramData\\ClaudeCode\\managed-settings.json”。版本变化（CHANGELOG）：2.0.58 开始优先 Program Files，ProgramData 将被移除；2.1.2 标记 ProgramData 弃用；2.1.75 破坏性变更，移除 ProgramData 回退。macOS /Library/Application Support/ClaudeCode/，Linux/WSL /etc/claude-code/。文件可为符号链接。来源优先级：服务器托管 > MDM/HKLM > 文件（managed-settings.d 与 managed-settings.json 合并）> HKCU。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_managed_settings_registry",
+    "what": "识别：注册表下发的托管设置（Windows）",
+    "location": [
+      "HKLM\\SOFTWARE\\Policies\\ClaudeCode → Settings",
+      "HKCU\\SOFTWARE\\Policies\\ClaudeCode → Settings"
+    ],
+    "format": "registry",
+    "key": "Settings",
+    "safe_value": "",
+    "unsafe_meaning": "仅识别：值为 REG_SZ / REG_EXPAND_SZ 的整段 JSON；HKLM 优先于 managed-settings.json",
+    "default": "不存在",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/managed-settings"
+    ],
+    "verification": "已核实",
+    "notes": "HKCU 是用户可写的回退来源，排名最低，仅当没有任何管理员来源（HKLM/文件/服务器）时才使用；HKLM 值无法解析为 JSON 对象时 Claude Code 拒绝启动。脚本读取时只解析 JSON 中的 env.DISABLE_TELEMETRY 等键，不要回显全部内容。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_managed_env_disable_telemetry",
+    "what": "托管设置的 env 块统一关闭遥测/错误上报/非必要流量",
+    "location": [
+      "C:\\Program Files\\ClaudeCode\\managed-settings.json",
+      "C:\\Program Files\\ClaudeCode\\managed-settings.d\\*.json",
+      "HKLM\\SOFTWARE\\Policies\\ClaudeCode → Settings（JSON）"
+    ],
+    "format": "json",
+    "key": "env.DISABLE_TELEMETRY（同理 env.DISABLE_ERROR_REPORTING、env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC）",
+    "safe_value": "任意非空值，如 \"1\"",
+    "unsafe_meaning": "未设置时，若用户自己也没设置，使用 Anthropic API 的会话会发送运营遥测",
+    "default": "未设置",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/managed-settings",
+      "https://code.claude.com/docs/en/env-vars",
+      "https://code.claude.com/docs/en/settings"
+    ],
+    "verification": "已核实",
+    "notes": "能覆盖：官方“Turn telemetry off for your organization”示例就是 managed settings 的 {\"env\":{\"DISABLE_TELEMETRY\":\"1\"}}，值为 1 时不弹审批对话框。优先级：托管 env 覆盖用户/项目 settings 的同名 env；settings 文件的 env 在多数会话中会替换 shell 继承的同名变量（少数会话例外，见 env 设置文档）。注意这三个变量设为 \"0\" 或 \"false\" 仍视为关闭，只有不设置才开启。env 在多个管理员来源间按变量合并（v2.1.223+）。DISABLE_TELEMETRY 也会关闭 feature-flag 拉取。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_config_dir",
+    "what": "CLAUDE_CONFIG_DIR 是否改变用户 settings.json 位置",
+    "location": "环境变量（也可在用户或托管 settings 的 env 中设，项目/本地 settings 中无效）",
+    "format": "env",
+    "key": "CLAUDE_CONFIG_DIR",
+    "safe_value": "",
+    "unsafe_meaning": "仅信息：设置后用户级 settings.json、会话记录、插件都在该目录下，检查脚本应改读 %CLAUDE_CONFIG_DIR%\\settings.json 而不是 %USERPROFILE%\\.claude\\settings.json",
+    "default": "%USERPROFILE%\\.claude",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/env-vars",
+      "https://code.claude.com/docs/en/settings"
+    ],
+    "verification": "已核实",
+    "notes": "会改变：官方文档“All settings, session history, and plugins are stored under this path”。不影响托管设置路径（仍是 C:\\Program Files\\ClaudeCode\\）和项目 .claude\\settings.json。在 settings 文件中设置时须写绝对路径。凭据存储位置另见认证文档；~/.claude.json 是否随之移动本次未核实。"
+  },
+  {
+    "tool": "Claude Code",
+    "check_id": "claude_identify",
+    "what": "识别：Claude Code 安装",
+    "location": [
+      "%USERPROFILE%\\.claude",
+      "%USERPROFILE%\\.claude.json",
+      "%CLAUDE_CONFIG_DIR%"
+    ],
+    "format": "file-exists",
+    "key": "",
+    "safe_value": "",
+    "unsafe_meaning": "仅识别用",
+    "default": "",
+    "account_level": false,
+    "settings_url_or_path": "",
+    "sources": [
+      "https://code.claude.com/docs/en/settings"
+    ],
+    "verification": "已核实",
+    "notes": "命令行名 claude。安装本身不创建 settings.json，但 ~/.claude.json 由 Claude Code 自己写入（账号、MCP、项目信任状态）。注册表卸载项未核实（常见为 npm 全局或原生安装器，不一定有卸载项）。"
+  }
+]

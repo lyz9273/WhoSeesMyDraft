@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "deepl",
+  "name": "DeepL",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^DeepL"
+    },
+    {
+      "type": "browser_ext",
+      "name_pattern": "DeepL",
+      "ids": [
+        "cofdbpoegempjloogbagkncekinflcnj"
+      ]
+    }
+  ],
+  "tos": [
+    "DeepL|免费版 Translator / Write",
+    "DeepL|Pro"
+  ],
+  "en": {
+    "name": "DeepL"
+  }
+}

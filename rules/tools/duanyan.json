@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "duanyan",
+  "name": "书生·端砚",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "端砚"
+    }
+  ],
+  "tos": [
+    "端砚（上海人工智能实验室）|端砚客户端（desktop 服务协议）",
+    "OpenXLab（上海人工智能实验室）|通用《旗下产品与服务协议》覆盖的其他产品/服务"
+  ],
+  "en": {
+    "name": "Intern Duanyan (书生·端砚)"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "streamlit",
+  "name": "Streamlit",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "command",
+      "name": "streamlit"
+    },
+    {
+      "type": "path",
+      "path": "~/.streamlit"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "streamlit_usage_stats",
+      "what": "Streamlit 使用统计（由查看者浏览器发送，含页面网址和标题、用到的 st 命令）",
+      "severity": "usage",
+      "format": "env",
+      "key": "STREAMLIT_BROWSER_GATHER_USAGE_STATS",
+      "safe": {
+        "equals": false
+      },
+      "any_of": [
+        {
+          "format": "env",
+          "key": "STREAMLIT_BROWSER_GATHER_USAGE_STATS",
+          "safe": {
+            "equals": false
+          }
+        },
+        {
+          "format": "toml",
+          "location": "~/.streamlit/config.toml",
+          "key": "browser.gatherUsageStats",
+          "safe": {
+            "exact": false
+          },
+          "skip_if_missing": false
+        }
+      ],
+      "default": "开启",
+      "fix": "~/.streamlit/config.toml 里写 [browser] gatherUsageStats = false（布尔值，不要加引号），或设置环境变量 STREAMLIT_BROWSER_GATHER_USAGE_STATS=false",
+      "note": "统计从打开应用的浏览器发出，内网部署的应用也会把页面网址发出去。首次运行时如果填了邮箱，邮箱会单独上报，不受这个开关控制。",
+      "source": "https://github.com/streamlit/streamlit/blob/develop/lib/streamlit/config.py",
+      "verification": "已核实"
+    }
+  ],
+  "project_checks": [
+    {
+      "id": "streamlit_usage_stats_project",
+      "what": "项目级 Streamlit 使用统计设置（.streamlit/config.toml）",
+      "severity": "usage",
+      "format": "toml",
+      "location": "{project}/.streamlit/config.toml",
+      "key": "browser.gatherUsageStats",
+      "safe": {
+        "exact": false
+      },
+      "inherit_if_absent": true,
+      "fix": "[browser] gatherUsageStats = false",
+      "source": "https://github.com/streamlit/streamlit/blob/develop/lib/streamlit/config.py",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Streamlit",
+    "checks": {
+      "streamlit_usage_stats": {
+        "what": "Streamlit usage stats (sent from the viewer's browser; includes page URL and title, st commands used)",
+        "default": "on",
+        "fix": "In ~/.streamlit/config.toml set [browser] gatherUsageStats = false (a boolean, no quotes), or set STREAMLIT_BROWSER_GATHER_USAGE_STATS=false",
+        "note": "Stats are sent from the browser that opens the app, so even intranet apps send their page URL. An email entered at first run is reported separately, regardless of this switch."
+      },
+      "streamlit_usage_stats_project": {
+        "what": "Project-level Streamlit usage stats (.streamlit/config.toml)",
+        "fix": "[browser] gatherUsageStats = false"
+      }
+    }
+  }
+}

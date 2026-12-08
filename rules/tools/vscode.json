@@ -1,0 +1,82 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "vscode",
+  "name": "VS Code（编辑器本身）",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^Microsoft Visual Studio Code"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/Code/User"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "vscode_telemetry",
+      "what": "VS Code 遥测（使用数据、错误、崩溃报告）",
+      "format": "json",
+      "location": "%APPDATA%/Code/User/settings.json",
+      "skip_if_missing": false,
+      "key": "telemetry.telemetryLevel",
+      "safe": {
+        "equals": "off"
+      },
+      "any_of": [
+        {
+          "key": "telemetry.telemetryLevel",
+          "safe": {
+            "equals": "off"
+          }
+        },
+        {
+          "key": "telemetry.enableTelemetry",
+          "safe": {
+            "equals": false
+          }
+        }
+      ],
+      "default": "all（全部发送）",
+      "fix": "settings.json 加 \"telemetry.telemetryLevel\": \"off\"（或 设置 → 搜索 telemetry）",
+      "note": "官方文档说明：扩展可以自行收集数据，不受这项设置约束。",
+      "source": "https://code.visualstudio.com/docs/configure/telemetry",
+      "verification": "已核实",
+      "severity": "usage"
+    },
+    {
+      "id": "vscode_crash_reporter",
+      "what": "崩溃报告（argv.json）",
+      "format": "json",
+      "location": "~/.vscode/argv.json",
+      "skip_if_missing": false,
+      "key": "enable-crash-reporter",
+      "safe": {
+        "equals": false
+      },
+      "default": "开启",
+      "fix": "命令面板 → Preferences: Configure Runtime Arguments，设 \"enable-crash-reporter\": false",
+      "source": "https://github.com/microsoft/vscode/blob/main/src/vs/workbench/electron-browser/desktop.contribution.ts",
+      "verification": "部分核实",
+      "severity": "usage"
+    }
+  ],
+  "en": {
+    "name": "VS Code (the editor itself)",
+    "checks": {
+      "vscode_telemetry": {
+        "what": "VS Code telemetry (usage data, errors, crash reports)",
+        "default": "all (everything sent)",
+        "fix": "Add \"telemetry.telemetryLevel\": \"off\" to settings.json (or search “telemetry” in Settings)",
+        "note": "Official docs: extensions may collect their own data regardless of this setting."
+      },
+      "vscode_crash_reporter": {
+        "what": "Crash reporter (argv.json)",
+        "default": "On",
+        "fix": "Command Palette → Preferences: Configure Runtime Arguments, set \"enable-crash-reporter\": false"
+      }
+    }
+  }
+}

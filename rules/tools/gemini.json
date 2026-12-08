@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "gemini",
+  "name": "Google Gemini 应用",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^Gemini$"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/gemini"
+    }
+  ],
+  "tos": [
+    "Google Gemini|Gemini App 个人账号",
+    "Google Vertex AI / Gemini in Workspace|企业（Vertex AI、Workspace qualifying edition）"
+  ],
+  "account": [
+    {
+      "what": "保留历史但退出训练：取消勾选“Chat content including text & uploads”",
+      "where": "gemini.google.com → Settings → Gemini History",
+      "default": "18 岁以上默认勾选（2026-11 起分批上线）",
+      "note": "需要 Gemini History 为开启才能看到这个复选框；取消后对话仍可能被人工审核。",
+      "source": "https://support.google.com/gemini/answer/13278892?hl=en",
+      "verification": "已核实"
+    },
+    {
+      "what": "或者直接关闭 Gemini History（旧名 Gemini Apps Activity）",
+      "where": "https://myactivity.google.com/product/gemini",
+      "default": "18 岁以上默认开启",
+      "source": "https://support.google.com/gemini/answer/13278892?hl=en",
+      "verification": "已核实",
+      "tip": true
+    },
+    {
+      "what": "确认“Audio and Gemini Live videos & screenshares”未勾选",
+      "where": "gemini.google.com → Settings → Gemini History",
+      "default": "默认不勾选",
+      "source": "https://support.google.com/gemini/answer/13278892?hl=en",
+      "verification": "已核实",
+      "tip": true
+    }
+  ],
+  "en": {
+    "name": "Google Gemini app",
+    "account": [
+      {
+        "what": "Keep history but opt out of training: uncheck “Chat content including text & uploads”",
+        "where": "gemini.google.com → Settings → Gemini History",
+        "default": "Checked for users over 18 (rolling out from 2026-11)",
+        "note": "The checkbox only appears with Gemini History on; conversations may still be human-reviewed."
+      },
+      {
+        "what": "Or turn off Gemini History entirely (formerly Gemini Apps Activity)",
+        "default": "On for users over 18"
+      },
+      {
+        "what": "Make sure “Audio and Gemini Live videos & screenshares” is unchecked",
+        "where": "gemini.google.com → Settings → Gemini History",
+        "default": "Unchecked by default"
+      }
+    ]
+  }
+}

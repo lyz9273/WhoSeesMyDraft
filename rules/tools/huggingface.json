@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "huggingface",
+  "name": "Hugging Face",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "~/.cache/huggingface"
+    },
+    {
+      "type": "command",
+      "name": "huggingface-cli"
+    },
+    {
+      "type": "command",
+      "name": "hf"
+    }
+  ],
+  "tos": [
+    "Hugging Face Hub|私有仓库（模型/数据集/私有 Space）",
+    "Hugging Face Hub|公开仓库 / 公开 Space",
+    "Hugging Face Inference Providers|路由到第三方推理商"
+  ],
+  "checks": [
+    {
+      "id": "hf_telemetry",
+      "what": "HF 生态库（transformers、datasets 等）的使用遥测",
+      "format": "env",
+      "key": "HF_HUB_DISABLE_TELEMETRY",
+      "safe": {
+        "regex": "^(1|on|yes|true)$"
+      },
+      "any_of": [
+        {
+          "key": "HF_HUB_DISABLE_TELEMETRY",
+          "safe": {
+            "regex": "^(1|on|yes|true)$"
+          }
+        },
+        {
+          "key": "DO_NOT_TRACK",
+          "safe": {
+            "regex": "^(1|on|yes|true)$"
+          }
+        },
+        {
+          "key": "HF_HUB_OFFLINE",
+          "safe": {
+            "regex": "^(1|on|yes|true)$"
+          }
+        }
+      ],
+      "default": "开启",
+      "fix": "设用户环境变量 HF_HUB_DISABLE_TELEMETRY=1",
+      "note": "遥测只含库名、版本等使用信息，不含模型或数据内容；风险低。",
+      "source": "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
+      "verification": "已核实",
+      "severity": "usage"
+    },
+    {
+      "id": "hf_token",
+      "what": "本机保存了 HF 访问令牌",
+      "format": "file-exists",
+      "location": [
+        "%HF_HOME%/token",
+        "~/.cache/huggingface/token"
+      ],
+      "info_only": true,
+      "note": "只判断文件是否存在。有令牌意味着脚本可以直接推送到 Hub，私有仓库请确认 private=True。",
+      "source": "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Hugging Face",
+    "checks": {
+      "hf_telemetry": {
+        "what": "Usage telemetry in HF libraries (transformers, datasets, etc.)",
+        "default": "On",
+        "fix": "Set the user env var HF_HUB_DISABLE_TELEMETRY=1",
+        "note": "Only library names and versions are sent, not model or data content; low risk."
+      },
+      "hf_token": {
+        "what": "An HF access token is stored on this machine",
+        "note": "Only checks that the file exists. With a token, scripts can push to the Hub directly; make sure private repos use private=True."
+      }
+    }
+  }
+}

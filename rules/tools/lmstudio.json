@@ -1,0 +1,80 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "lmstudio",
+  "name": "LM Studio",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "~/.lmstudio"
+    },
+    {
+      "type": "path",
+      "path": "~/.cache/lm-studio"
+    },
+    {
+      "type": "command",
+      "name": "lms"
+    },
+    {
+      "type": "registry",
+      "pattern": "^LM Studio"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "lmstudio_bind_file",
+      "what": "本地 API 服务器绑定地址（不是 127.0.0.1 就会对局域网开放）",
+      "severity": "network",
+      "format": "json",
+      "location": [
+        "~/.lmstudio/.internal/http-server-config.json",
+        "~/.cache/lm-studio/.internal/http-server-config.json"
+      ],
+      "key": "networkInterface",
+      "safe": {
+        "regex": "^(127\\.0\\.0\\.1|localhost|::1)$"
+      },
+      "default": "127.0.0.1",
+      "default_safe": true,
+      "fix": "在 LM Studio 的 Developer 页关掉 “Serve on Local Network”，或用 lms server start --bind 127.0.0.1",
+      "note": "数据目录若被 ~/.lmstudio-home-pointer 改到别处，这里读不到。GUI 开关与该文件的对应关系为部分核实。LM Studio 官方称应用本身没有遥测。",
+      "source": "https://github.com/lmstudio-ai/lms/blob/main/src/subcommands/server.ts",
+      "verification": "部分核实",
+      "fix_value": "127.0.0.1"
+    },
+    {
+      "id": "lmstudio_bind_env",
+      "what": "环境变量 LMS_SERVER_HOST 指定的绑定地址",
+      "severity": "network",
+      "format": "env",
+      "key": "LMS_SERVER_HOST",
+      "safe": {
+        "regex": "^(127\\.0\\.0\\.1|localhost|::1)$"
+      },
+      "default": "未设置（等同 127.0.0.1）",
+      "default_safe": true,
+      "fix": "删掉 LMS_SERVER_HOST，或设为 127.0.0.1",
+      "source": "https://lmstudio.ai/docs/cli/serve/server-start",
+      "verification": "已核实",
+      "fix_value": "127.0.0.1"
+    }
+  ],
+  "en": {
+    "name": "LM Studio",
+    "checks": {
+      "lmstudio_bind_file": {
+        "what": "Local API server bind address (anything other than 127.0.0.1 exposes it to your network)",
+        "default": "127.0.0.1",
+        "fix": "Turn off “Serve on Local Network” in LM Studio's Developer tab, or use lms server start --bind 127.0.0.1",
+        "note": "Not found if ~/.lmstudio-home-pointer moved the data folder. The GUI-to-file mapping is partly verified. LM Studio states the app has no telemetry."
+      },
+      "lmstudio_bind_env": {
+        "what": "Bind address set by the LMS_SERVER_HOST env var",
+        "default": "not set (same as 127.0.0.1)",
+        "fix": "Remove LMS_SERVER_HOST or set it to 127.0.0.1"
+      }
+    }
+  }
+}

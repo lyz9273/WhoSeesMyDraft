@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "claude-desktop",
+  "name": "Claude 桌面版 / claude.ai",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "appx",
+      "pattern": "^Claude$"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/Claude"
+    },
+    {
+      "type": "browser_ext",
+      "name_pattern": "^Claude$"
+    }
+  ],
+  "tos": [
+    "Anthropic Claude|Free/Pro/Max/Ultra（消费版）",
+    "Anthropic Claude|Team/Enterprise/API/Gov/教育（商业版）"
+  ],
+  "account": [
+    {
+      "what": "关闭“Help improve Claude / Model improvement”（官方页面有三种叫法）",
+      "where": "https://claude.ai/settings/data-privacy-controls",
+      "default": "官方页面未写明默认值",
+      "note": "桌面/网页：名字菜单 → Settings → Privacy。无痕聊天即使开着这项也不用于训练。",
+      "source": "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
+      "verification": "部分核实"
+    },
+    {
+      "what": "点赞/点踩会提交该段对话，敏感内容不要点",
+      "where": "回复下方的反馈按钮",
+      "source": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+      "verification": "已核实",
+      "tip": true
+    }
+  ],
+  "en": {
+    "name": "Claude desktop / claude.ai",
+    "account": [
+      {
+        "what": "Turn off “Help improve Claude / Model improvement” (official pages use three different names)",
+        "default": "Default not stated on official pages",
+        "note": "Desktop/web: name menu → Settings → Privacy. Incognito chats are never used for training, even with this on."
+      },
+      {
+        "what": "Thumbs up/down submits that conversation; do not rate sensitive chats",
+        "where": "Feedback buttons under each reply"
+      }
+    ]
+  }
+}

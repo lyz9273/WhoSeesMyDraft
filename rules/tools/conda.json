@@ -1,0 +1,113 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "conda",
+  "name": "conda / Anaconda",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "command",
+      "name": "conda"
+    },
+    {
+      "type": "path",
+      "path": "~/.conda"
+    },
+    {
+      "type": "path",
+      "path": "~/.condarc"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "conda_anaconda_telemetry",
+      "what": "conda-anaconda-telemetry 插件（上报当前环境的全部已装包、搜索词、安装参数）",
+      "severity": "usage",
+      "format": "yaml",
+      "location": [
+        "%CONDARC%",
+        "~/.condarc",
+        "~/.conda/.condarc",
+        "~/.config/conda/.condarc",
+        "C:/ProgramData/conda/.condarc"
+      ],
+      "key": "plugins.anaconda_telemetry",
+      "env": [
+        "CONDA_PLUGINS_ANACONDA_TELEMETRY"
+      ],
+      "safe": {
+        "equals": false
+      },
+      "skip_if_missing": false,
+      "requires": [
+        "~/miniconda3/conda-meta/conda-anaconda-telemetry-*.json",
+        "~/anaconda3/conda-meta/conda-anaconda-telemetry-*.json",
+        "~/miniforge3/conda-meta/conda-anaconda-telemetry-*.json",
+        "%LOCALAPPDATA%/miniconda3/conda-meta/conda-anaconda-telemetry-*.json",
+        "%LOCALAPPDATA%/anaconda3/conda-meta/conda-anaconda-telemetry-*.json",
+        "C:/ProgramData/miniconda3/conda-meta/conda-anaconda-telemetry-*.json",
+        "C:/ProgramData/anaconda3/conda-meta/conda-anaconda-telemetry-*.json",
+        "%CONDA_ROOT%/conda-meta/conda-anaconda-telemetry-*.json"
+      ],
+      "default": "开启（Miniconda 26.9.4 起和 Anaconda Distribution 默认安装）",
+      "fix": "conda config --set plugins.anaconda_telemetry false，或 conda remove -n base conda-anaconda-telemetry",
+      "note": "只在连接 Anaconda 官方仓库和 conda-forge 等频道时附带。只检查了常见的安装目录。",
+      "source": "https://github.com/anaconda/conda-anaconda-telemetry/blob/main/conda_anaconda_telemetry/hooks.py",
+      "verification": "已核实"
+    },
+    {
+      "id": "conda_anon_usage",
+      "what": "anaconda-anon-usage 插件（在请求头里附带随机客户端/环境标识，登录后附带账号 ID）",
+      "severity": "usage",
+      "format": "yaml",
+      "location": [
+        "%CONDARC%",
+        "~/.condarc",
+        "~/.conda/.condarc",
+        "~/.config/conda/.condarc",
+        "C:/ProgramData/conda/.condarc"
+      ],
+      "key": "anaconda_anon_usage",
+      "env": [
+        "CONDA_ANACONDA_ANON_USAGE"
+      ],
+      "safe": {
+        "equals": false
+      },
+      "skip_if_missing": false,
+      "requires": [
+        "~/miniconda3/conda-meta/anaconda-anon-usage-*.json",
+        "~/anaconda3/conda-meta/anaconda-anon-usage-*.json",
+        "~/miniforge3/conda-meta/anaconda-anon-usage-*.json",
+        "%LOCALAPPDATA%/miniconda3/conda-meta/anaconda-anon-usage-*.json",
+        "%LOCALAPPDATA%/anaconda3/conda-meta/anaconda-anon-usage-*.json",
+        "C:/ProgramData/miniconda3/conda-meta/anaconda-anon-usage-*.json",
+        "C:/ProgramData/anaconda3/conda-meta/anaconda-anon-usage-*.json",
+        "%CONDA_ROOT%/conda-meta/anaconda-anon-usage-*.json",
+        "~/.conda/aau_token"
+      ],
+      "default": "开启（Anaconda Distribution 默认安装）",
+      "fix": "conda config --set anaconda_anon_usage off",
+      "note": "关闭后仍会发送插件版本号。管理员可在系统级 .condarc 用 #!final 强制开启，此时用户设置无效。",
+      "source": "https://github.com/anaconda/anaconda-anon-usage/blob/main/anaconda_anon_usage/patch.py",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "conda / Anaconda",
+    "checks": {
+      "conda_anaconda_telemetry": {
+        "what": "conda-anaconda-telemetry plugin (reports every installed package in the active env, search terms, install arguments)",
+        "default": "on (installed by default since Miniconda 26.9.4 and in Anaconda Distribution)",
+        "fix": "conda config --set plugins.anaconda_telemetry false, or conda remove -n base conda-anaconda-telemetry",
+        "note": "Attached only to requests to Anaconda's repositories and channels such as conda-forge. Only common install folders are checked."
+      },
+      "conda_anon_usage": {
+        "what": "anaconda-anon-usage plugin (adds random client/environment IDs to request headers, plus your account ID when signed in)",
+        "default": "on (installed by default in Anaconda Distribution)",
+        "fix": "conda config --set anaconda_anon_usage off",
+        "note": "The plugin version is still sent when off. An admin can force it on with #!final in the system .condarc, overriding user settings."
+      }
+    }
+  }
+}

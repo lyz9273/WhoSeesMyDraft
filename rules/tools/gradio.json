@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "gradio",
+  "name": "Gradio",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "command",
+      "name": "gradio"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "gradio_analytics",
+      "what": "Gradio 使用统计（版本、用到的组件名、启动方式；不含输入输出）",
+      "severity": "usage",
+      "format": "env",
+      "key": "GRADIO_ANALYTICS_ENABLED",
+      "safe": {
+        "regex": "(?-i:^(?!True$))"
+      },
+      "fix_value": "False",
+      "default": "开启",
+      "fix": "设置环境变量 GRADIO_ANALYTICS_ENABLED=False，或在代码里 gr.Blocks(analytics_enabled=False)",
+      "note": "只有未设置或恰好等于 True（区分大小写）时开启。HF_HUB_DISABLE_TELEMETRY 和 DO_NOT_TRACK 对 Gradio 无效。同一开关还控制版本检查；share=True 的隧道请求不受它控制。代码里写的 analytics_enabled 优先于环境变量，脚本看不到。",
+      "source": "https://github.com/gradio-app/gradio/blob/main/gradio/analytics.py",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Gradio",
+    "checks": {
+      "gradio_analytics": {
+        "what": "Gradio usage analytics (version, component names, launch mode; no inputs or outputs)",
+        "default": "on",
+        "fix": "Set GRADIO_ANALYTICS_ENABLED=False, or gr.Blocks(analytics_enabled=False) in code",
+        "note": "On only when unset or exactly True (case-sensitive). HF_HUB_DISABLE_TELEMETRY and DO_NOT_TRACK do not affect Gradio. The same switch gates the version check; share=True tunnel requests are not covered. analytics_enabled in code overrides the variable and is invisible to this script."
+      }
+    }
+  }
+}

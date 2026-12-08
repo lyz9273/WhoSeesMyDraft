@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "quark",
+  "name": "夸克",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^夸克$"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/Quark"
+    }
+  ],
+  "tos": [
+    "夸克AI|个人端App（AI搜索/智能服务）"
+  ],
+  "account": [
+    {
+      "what": "夸克没有训练开关；需要退出只能联系客服",
+      "where": "我的 → 设置 → 隐私设置（另可关个性化推荐、阻止第三方 Cookie）",
+      "default": "默认使用",
+      "note": "依据是第三方转载的 2024-12 版隐私政策，没拿到官方原文。",
+      "source": "https://www.elawcn.com/agreement/2026/0407/1792.html",
+      "verification": "部分核实",
+      "tip": true
+    }
+  ],
+  "en": {
+    "name": "Quark",
+    "account": [
+      {
+        "what": "Quark has no training switch; opting out requires contacting support",
+        "where": "Me (我的) → Settings → Privacy (can also turn off personalised recommendations and block third-party cookies)",
+        "default": "Used by default",
+        "note": "Based on a third-party copy of the 2024-12 privacy policy; the official text was not obtained."
+      }
+    ]
+  }
+}

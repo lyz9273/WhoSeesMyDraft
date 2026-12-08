@@ -1,0 +1,105 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "qwen-code",
+  "name": "Qwen Code",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "~/.qwen"
+    },
+    {
+      "type": "command",
+      "name": "qwen"
+    }
+  ],
+  "tos": [
+    "Qwen Code|客户端（CLI/扩展）"
+  ],
+  "checks": [
+    {
+      "id": "qwen_usage_stats",
+      "what": "Qwen Code 使用统计",
+      "format": "json",
+      "location": [
+        "C:/ProgramData/qwen-code/settings.json",
+        "~/.qwen/settings.json"
+      ],
+      "skip_if_missing": false,
+      "env": [
+        "QWEN_USAGE_STATISTICS_ENABLED"
+      ],
+      "key": "privacy.usageStatisticsEnabled",
+      "safe": {
+        "equals": false
+      },
+      "default": "true",
+      "fix": "~/.qwen/settings.json 加 \"privacy\": {\"usageStatisticsEnabled\": false}",
+      "note": "官方提醒：受信任工作区里的 .qwen/settings.json 可以把它改回 true，本脚本未检查项目级文件。",
+      "source": "https://github.com/QwenLM/qwen-code/blob/main/docs/users/configuration/settings.md",
+      "verification": "已核实",
+      "severity": "usage"
+    },
+    {
+      "id": "qwen_telemetry",
+      "what": "OpenTelemetry 遥测",
+      "format": "json",
+      "location": "~/.qwen/settings.json",
+      "env": [
+        "QWEN_TELEMETRY_ENABLED"
+      ],
+      "key": "telemetry.enabled",
+      "info_only": true,
+      "source": "https://github.com/QwenLM/qwen-code/blob/main/docs/users/configuration/settings.md",
+      "verification": "已核实"
+    },
+    {
+      "id": "qwen_auth",
+      "what": "认证方式",
+      "format": "json",
+      "location": "~/.qwen/settings.json",
+      "key": "security.auth.selectedType",
+      "info_only": true,
+      "source": "https://github.com/QwenLM/qwen-code/blob/main/docs/users/configuration/settings.md",
+      "verification": "已核实"
+    }
+  ],
+  "project_checks": [
+    {
+      "id": "qwen_usage_stats_project",
+      "what": "项目里的 .qwen/settings.json 是否打开了使用统计（受信任工作区可覆盖用户设置）",
+      "severity": "usage",
+      "format": "json",
+      "location": "{project}/.qwen/settings.json",
+      "inherit_if_absent": true,
+      "key": "privacy.usageStatisticsEnabled",
+      "safe": {
+        "equals": false
+      },
+      "fix": "删掉这一项，或改为 false",
+      "source": "https://github.com/QwenLM/qwen-code/blob/main/docs/users/configuration/settings.md",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Qwen Code",
+    "checks": {
+      "qwen_usage_stats": {
+        "what": "Qwen Code usage statistics",
+        "default": "true",
+        "fix": "In ~/.qwen/settings.json add \"privacy\": {\"usageStatisticsEnabled\": false}",
+        "note": "Qwen warns that a trusted workspace's .qwen/settings.json can switch it back on; use --project to check project files."
+      },
+      "qwen_telemetry": {
+        "what": "OpenTelemetry"
+      },
+      "qwen_auth": {
+        "what": "Auth method"
+      },
+      "qwen_usage_stats_project": {
+        "what": "Does the project's .qwen/settings.json turn usage statistics on? (trusted workspaces override user settings)",
+        "fix": "Remove the key or set it to false"
+      }
+    }
+  }
+}

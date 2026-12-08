@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "kimi",
+  "name": "Kimi",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^Kimi"
+    },
+    {
+      "type": "browser_ext",
+      "name_pattern": "Kimi",
+      "ids": [
+        "fldmhceldgbpfpkbgopacenieobmligc"
+      ]
+    }
+  ],
+  "tos": [
+    "Kimi|个人版（kimi.com网页/App/Claw/Work/Code，中国大陆）"
+  ],
+  "account": [
+    {
+      "what": "退出训练：发邮件到 support@moonshot.cn 登记（没有开关）",
+      "where": "https://www.kimi.com/zh-cn/help/others/data-usage",
+      "default": "默认可用于训练",
+      "note": "账号级统一退出，身份验证后 1-5 个工作日完成；登记后历史和新数据都不再用于训练。",
+      "source": "https://www.kimi.com/zh-cn/help/others/data-usage",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Kimi",
+    "account": [
+      {
+        "what": "Opt out of training by emailing support@moonshot.cn (there is no switch)",
+        "default": "May be used for training by default",
+        "note": "Account-wide opt-out, done within 1–5 working days after identity verification; afterwards neither past nor new data is used for training."
+      }
+    ]
+  }
+}

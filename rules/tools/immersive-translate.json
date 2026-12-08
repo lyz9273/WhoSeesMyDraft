@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "immersive-translate",
+  "name": "沉浸式翻译（浏览器扩展）",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "browser_ext",
+      "ids": [
+        "bpoadfkcbjbfhfodiogcnhhhpibjhbnh"
+      ]
+    }
+  ],
+  "tos": [],
+  "en": {
+    "name": "Immersive Translate (browser extension)"
+  }
+}

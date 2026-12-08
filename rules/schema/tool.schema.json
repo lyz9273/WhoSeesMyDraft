@@ -1,0 +1,519 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tool.schema.json",
+  "title": "AI privacy check: one tool",
+  "description": "rules/tools/<id>.json。脚本加载时用内置的精简校验器按本文件校验（支持 type / required / properties / additionalProperties / items / enum / const / minItems / minLength / minProperties / pattern / anyOf / $ref）。",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "detect",
+    "tos",
+    "last_verified"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "last_verified": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "这个文件里的检查项最后一次对照官方来源核实的日期；超过 common.json 的 stale_after_days 会在报告里提醒"
+    },
+    "detect": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/detect"
+      }
+    },
+    "tos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "project_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "account": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/account"
+      }
+    },
+    "en": {
+      "$ref": "#/$defs/en"
+    }
+  },
+  "$defs": {
+    "strlist": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "detect": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "appx",
+            "path",
+            "browser_ext",
+            "command",
+            "editor_ext",
+            "registry",
+            "env"
+          ]
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "name_pattern": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "safe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "equals": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "in": {
+          "type": "array",
+          "minItems": 1
+        },
+        "not_in": {
+          "type": "array",
+          "minItems": 1
+        },
+        "truthy": {
+          "type": "boolean"
+        },
+        "regex": {
+          "type": "string"
+        },
+        "exact": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "description": "值和 JSON 类型都必须一致"
+        }
+      },
+      "minProperties": 1
+    },
+    "format": {
+      "enum": [
+        "json",
+        "jsonc",
+        "toml",
+        "prefs.js",
+        "ini",
+        "env",
+        "file-exists",
+        "sqlite",
+        "yaml"
+      ]
+    },
+    "also_in": {
+      "type": "object",
+      "required": [
+        "location",
+        "format",
+        "key"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "key": {
+          "type": "string"
+        },
+        "alt_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "id",
+        "what",
+        "format",
+        "source",
+        "verification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "what": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "content",
+            "network",
+            "usage",
+            "on_demand"
+          ]
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "location": {
+          "$ref": "#/$defs/strlist"
+        },
+        "key": {
+          "type": "string"
+        },
+        "alt_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "also_in": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/also_in"
+          }
+        },
+        "query": {
+          "type": "string"
+        },
+        "params": {
+          "type": "array"
+        },
+        "safe": {
+          "$ref": "#/$defs/safe"
+        },
+        "default": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "default_safe": {
+          "type": "boolean"
+        },
+        "skip_if_missing": {
+          "type": "boolean"
+        },
+        "info_only": {
+          "type": "boolean"
+        },
+        "presence_only": {
+          "type": "boolean"
+        },
+        "inherit_if_absent": {
+          "type": "boolean"
+        },
+        "fix": {
+          "type": "string"
+        },
+        "fix_value": {
+          "type": "string",
+          "description": "生成关闭方案时写入的值；省略时从 safe 推断"
+        },
+        "fix_optin": {
+          "type": "boolean",
+          "description": "会改变正常功能（如停止云同步）：生成的命令默认注释掉"
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "已核实",
+            "部分核实",
+            "次级来源",
+            "未核实"
+          ]
+        },
+        "any_of": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/alt"
+          }
+        },
+        "requires": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "这些路径（可含通配符）都不存在时跳过本项，记为不适用"
+        }
+      }
+    },
+    "alt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "what": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "content",
+            "network",
+            "usage",
+            "on_demand"
+          ]
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "location": {
+          "$ref": "#/$defs/strlist"
+        },
+        "key": {
+          "type": "string"
+        },
+        "alt_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "also_in": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/also_in"
+          }
+        },
+        "query": {
+          "type": "string"
+        },
+        "params": {
+          "type": "array"
+        },
+        "safe": {
+          "$ref": "#/$defs/safe"
+        },
+        "default": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "default_safe": {
+          "type": "boolean"
+        },
+        "skip_if_missing": {
+          "type": "boolean"
+        },
+        "info_only": {
+          "type": "boolean"
+        },
+        "presence_only": {
+          "type": "boolean"
+        },
+        "inherit_if_absent": {
+          "type": "boolean"
+        },
+        "fix": {
+          "type": "string"
+        },
+        "fix_value": {
+          "type": "string",
+          "description": "生成关闭方案时写入的值；省略时从 safe 推断"
+        },
+        "fix_optin": {
+          "type": "boolean",
+          "description": "会改变正常功能（如停止云同步）：生成的命令默认注释掉"
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "已核实",
+            "部分核实",
+            "次级来源",
+            "未核实"
+          ]
+        },
+        "requires": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "这些路径（可含通配符）都不存在时跳过本项，记为不适用"
+        }
+      }
+    },
+    "account": {
+      "type": "object",
+      "required": [
+        "what",
+        "where",
+        "source",
+        "verification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "what": {
+          "type": "string"
+        },
+        "where": {
+          "type": "string"
+        },
+        "default": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "tip": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "已核实",
+            "部分核实",
+            "次级来源",
+            "未核实"
+          ]
+        }
+      }
+    },
+    "en_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "what": {
+          "type": "string"
+        },
+        "default": {
+          "type": "string"
+        },
+        "fix": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "where": {
+          "type": "string"
+        }
+      }
+    },
+    "en": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/en_text"
+          }
+        },
+        "account": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/en_text"
+          }
+        }
+      }
+    }
+  }
+}

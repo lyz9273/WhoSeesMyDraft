@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "zoom",
+  "name": "Zoom",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^Zoom"
+    }
+  ],
+  "tos": [
+    "Zoom AI Companion|付费账户"
+  ],
+  "account": [
+    {
+      "what": "（管理员）检查 AI Companion 与会议转写的保留设置",
+      "where": "Zoom Web 门户 → 账户管理 → 账户设置",
+      "note": "官方声明默认不用通讯内容训练模型；具体开关名称未核实。",
+      "source": "https://library.zoom.com/ai/ai-whitepaper/data-governance-and-privacy.md",
+      "verification": "部分核实",
+      "tip": true
+    }
+  ],
+  "en": {
+    "name": "Zoom",
+    "account": [
+      {
+        "what": "(Admins) Review AI Companion and meeting transcript retention settings",
+        "where": "Zoom web portal → Account Management → Account Settings",
+        "note": "Zoom says communications content is not used for training by default; exact switch names were not verified."
+      }
+    ]
+  }
+}

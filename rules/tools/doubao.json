@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "doubao",
+  "name": "豆包",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "豆包|Doubao"
+    },
+    {
+      "type": "browser_ext",
+      "name_pattern": "豆包|Doubao",
+      "ids": [
+        "dbjibobgilijgolhjdcbdebjhejelffo"
+      ]
+    }
+  ],
+  "tos": [
+    "豆包|个人版"
+  ],
+  "account": [
+    {
+      "what": "关闭“帮助模型改进效果”",
+      "where": "设置 → 隐私与权限 → 帮助模型改进效果",
+      "default": "政策未写明（措辞暗示默认使用）",
+      "source": "https://www.doubao.com/legal/privacy",
+      "verification": "部分核实"
+    }
+  ],
+  "en": {
+    "name": "Doubao",
+    "account": [
+      {
+        "what": "Turn off “Help improve the model” (帮助模型改进效果)",
+        "where": "Settings → Privacy & permissions (隐私与权限) → 帮助模型改进效果",
+        "default": "Not stated in the policy (wording implies on)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "mendeley",
+  "name": "Mendeley（Web Importer）",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "Mendeley"
+    },
+    {
+      "type": "browser_ext",
+      "name_pattern": "Mendeley"
+    }
+  ],
+  "tos": [
+    "Mendeley|Reference Manager（文献库、PDF、注释、同步）",
+    "Mendeley|AI 功能（Reading Assistant / Ask My Library / Compare Experiments）"
+  ],
+  "en": {
+    "name": "Mendeley (Web Importer)"
+  }
+}

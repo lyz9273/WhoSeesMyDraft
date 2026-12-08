@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "chatgpt",
+  "name": "ChatGPT（网页 / 扩展）",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "appx",
+      "pattern": "OpenAI\\.ChatGPT"
+    },
+    {
+      "type": "browser_ext",
+      "name_pattern": "^ChatGPT",
+      "ids": [
+        "ejcfepkfckglbgocfkanmcdngdijcgld"
+      ]
+    },
+    {
+      "type": "editor_ext",
+      "pattern": "^openai\\.chatgpt$"
+    }
+  ],
+  "tos": [
+    "OpenAI ChatGPT|免费/Plus/Pro（消费版）",
+    "OpenAI ChatGPT / OpenAI API|Team(Business)/Enterprise/Edu/API"
+  ],
+  "account": [
+    {
+      "what": "关闭“Improve the model for everyone”",
+      "where": "头像 → Settings → Data controls",
+      "default": "个人版 Free/Plus/Pro 默认开启；Business/Enterprise/Edu 不适用",
+      "source": "https://help.openai.com/en/articles/7730893-data-controls-faq",
+      "verification": "已核实"
+    },
+    {
+      "what": "敏感对话用 Temporary Chat（不进历史、不训练，最多保留 30 天）",
+      "where": "聊天界面顶部的 Temporary Chat 入口",
+      "source": "https://help.openai.com/en/articles/7730893-data-controls-faq",
+      "verification": "已核实",
+      "tip": true
+    },
+    {
+      "what": "检查并删除不需要的公开分享链接",
+      "where": "Settings → Data controls → Shared links → Manage",
+      "source": "https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq",
+      "verification": "已核实",
+      "tip": true
+    }
+  ],
+  "en": {
+    "name": "ChatGPT (web / extension)",
+    "account": [
+      {
+        "what": "Turn off “Improve the model for everyone”",
+        "where": "Profile → Settings → Data controls",
+        "default": "On for personal Free/Plus/Pro; not applicable to Business/Enterprise/Edu"
+      },
+      {
+        "what": "Use Temporary Chat for sensitive conversations (not in history, not trained on, kept up to 30 days)",
+        "where": "Temporary Chat toggle at the top of the chat"
+      },
+      {
+        "what": "Review and delete public shared links you no longer need",
+        "where": "Settings → Data controls → Shared links → Manage"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "yuanbao",
+  "name": "腾讯元宝",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^元宝$"
+    },
+    {
+      "type": "path",
+      "path": "%LOCALAPPDATA%/com.tencent.yuanbao"
+    }
+  ],
+  "tos": [
+    "腾讯元宝|个人版（App/网页/PC/小程序）"
+  ],
+  "account": [
+    {
+      "what": "确认“体验优化计划”为关闭",
+      "where": "元宝 App/网页 → 设置 → 体验优化计划",
+      "default": "关闭（2025-03 官方回应；现行政策正文未写默认值）",
+      "source": "https://privacy.qq.com/document/preview/eb9be56572ab4886b6ca124e72abf413",
+      "verification": "已核实"
+    },
+    {
+      "what": "确认“语音功能改进计划”为关闭",
+      "where": "个人版入口未核实（团队版由管理员统一设置）",
+      "source": "https://privacy.qq.com/document/preview/eb9be56572ab4886b6ca124e72abf413",
+      "verification": "部分核实",
+      "tip": true
+    }
+  ],
+  "en": {
+    "name": "Tencent Yuanbao",
+    "account": [
+      {
+        "what": "Make sure the “Experience Improvement Program” (体验优化计划) is off",
+        "where": "Yuanbao app/web → Settings (设置) → 体验优化计划",
+        "default": "Off (official statement in 2025-03; the current policy text does not state a default)"
+      },
+      {
+        "what": "Make sure the “Voice Feature Improvement Program” (语音功能改进计划) is off",
+        "where": "Personal entry point not verified (admins set it for team editions)"
+      }
+    ]
+  }
+}

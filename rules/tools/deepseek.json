@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "deepseek",
+  "name": "DeepSeek 桌面端",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "DeepSeek"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/@deepseek-ai"
+    }
+  ],
+  "tos": [
+    "DeepSeek|网页版/App/国际 API（英文政策）",
+    "DeepSeek|中国大陆开放平台API"
+  ],
+  "account": [
+    {
+      "what": "关闭“数据用于优化体验”（英文界面：Improve the model for everyone）",
+      "where": "头像 → 设置 → 数据管理",
+      "default": "开启",
+      "note": "也可以发邮件到 privacy@deepseek.com。API 没有对应开关。",
+      "source": "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "DeepSeek desktop",
+    "account": [
+      {
+        "what": "Turn off “Use data to improve experience” (数据用于优化体验)",
+        "where": "Avatar → Settings → Data management (数据管理)",
+        "default": "On",
+        "note": "You can also email privacy@deepseek.com. The API has no equivalent switch."
+      }
+    ]
+  }
+}

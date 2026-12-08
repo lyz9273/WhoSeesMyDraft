@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "windsurf",
+  "name": "Windsurf / Devin Desktop",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "%APPDATA%/Windsurf"
+    },
+    {
+      "type": "registry",
+      "pattern": "Windsurf|Devin"
+    }
+  ],
+  "tos": [
+    "Windsurf（Devin Desktop，fka Windsurf，Cognition）|免费档",
+    "Windsurf（Devin Desktop，fka Windsurf，Cognition）|付费个人档（Pro 等）",
+    "Windsurf（Devin Desktop，fka Windsurf，Cognition）|Teams"
+  ],
+  "account": [
+    {
+      "what": "确认已开启零数据保留 / 关闭训练",
+      "where": "App 内设置（Windsurf 文档已跳转到 Devin，现行入口未核实）",
+      "default": "Teams/Enterprise 默认开启；个人档需自行开启（第三方摘要）",
+      "source": "https://docs.devin.ai/admin/security",
+      "verification": "未核实"
+    }
+  ],
+  "en": {
+    "name": "Windsurf / Devin Desktop",
+    "account": [
+      {
+        "what": "Confirm zero data retention is on / training is off",
+        "where": "In-app settings (Windsurf docs now redirect to Devin; current path not verified)",
+        "default": "On for Teams/Enterprise; individuals must turn it on (third-party summary)"
+      }
+    ]
+  }
+}

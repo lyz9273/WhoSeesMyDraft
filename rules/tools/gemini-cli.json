@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "gemini-cli",
+  "name": "Gemini CLI",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "path",
+      "path": "~/.gemini"
+    },
+    {
+      "type": "command",
+      "name": "gemini"
+    }
+  ],
+  "tos": [
+    "Google Gemini CLI / Gemini Code Assist|个人免费版、AI Pro/Ultra、Google 账号登录（2026-06-18 已停服）",
+    "Google Gemini CLI|Gemini API key（AI Studio）",
+    "Gemini Code Assist|Standard / Enterprise（含 Gemini CLI）"
+  ],
+  "checks": [
+    {
+      "id": "gemini_usage_stats",
+      "what": "Gemini CLI 使用统计",
+      "format": "json",
+      "location": [
+        "C:/ProgramData/gemini-cli/settings.json",
+        "~/.gemini/settings.json"
+      ],
+      "skip_if_missing": false,
+      "key": "privacy.usageStatisticsEnabled",
+      "alt_keys": [
+        "usageStatisticsEnabled"
+      ],
+      "safe": {
+        "equals": false
+      },
+      "default": "true",
+      "fix": "~/.gemini/settings.json 加 \"privacy\": {\"usageStatisticsEnabled\": false}",
+      "note": "v0.3.0 之前的写法是顶层 usageStatisticsEnabled，两种都检查。系统级 C:\\ProgramData\\gemini-cli\\settings.json 优先。项目目录里的 .gemini/settings.json 未检查。",
+      "source": "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md",
+      "verification": "已核实",
+      "severity": "usage"
+    },
+    {
+      "id": "gemini_telemetry",
+      "what": "OpenTelemetry 遥测（需主动开启）",
+      "format": "json",
+      "location": "~/.gemini/settings.json",
+      "env": [
+        "GEMINI_TELEMETRY_ENABLED"
+      ],
+      "key": "telemetry.enabled",
+      "info_only": true,
+      "default": "未开启",
+      "source": "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md",
+      "verification": "已核实"
+    },
+    {
+      "id": "gemini_auth",
+      "what": "认证方式（gemini-api-key / vertex-ai 走开发者或云条款）",
+      "format": "json",
+      "location": "~/.gemini/settings.json",
+      "key": "security.auth.selectedType",
+      "alt_keys": [
+        "selectedAuthType"
+      ],
+      "info_only": true,
+      "note": "Google 官方页称个人 Google 账号登录（oauth-personal）自 2026-06-18 起已停服；如果还是这个值，多半是失效配置。",
+      "source": "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md",
+      "verification": "已核实"
+    }
+  ],
+  "project_checks": [
+    {
+      "id": "gemini_usage_stats_project",
+      "what": "项目里的 .gemini/settings.json 是否打开了使用统计",
+      "severity": "usage",
+      "format": "json",
+      "location": "{project}/.gemini/settings.json",
+      "inherit_if_absent": true,
+      "key": "privacy.usageStatisticsEnabled",
+      "alt_keys": [
+        "usageStatisticsEnabled"
+      ],
+      "safe": {
+        "equals": false
+      },
+      "fix": "删掉这一项，或改为 false",
+      "source": "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Gemini CLI",
+    "checks": {
+      "gemini_usage_stats": {
+        "what": "Gemini CLI usage statistics",
+        "default": "true",
+        "fix": "In ~/.gemini/settings.json add \"privacy\": {\"usageStatisticsEnabled\": false}",
+        "note": "Before v0.3.0 the key was top-level usageStatisticsEnabled; both are checked. The system file C:\\ProgramData\\gemini-cli\\settings.json wins. Project files are checked with --project."
+      },
+      "gemini_telemetry": {
+        "what": "OpenTelemetry (opt-in)",
+        "default": "Off"
+      },
+      "gemini_auth": {
+        "what": "Auth method (gemini-api-key / vertex-ai fall under developer or cloud terms)",
+        "note": "Google says personal Google-account login (oauth-personal) was shut down on 2026-06-18; if this still shows it, the config is likely stale."
+      },
+      "gemini_usage_stats_project": {
+        "what": "Does the project's .gemini/settings.json turn usage statistics on?",
+        "fix": "Remove the key or set it to false"
+      }
+    }
+  }
+}

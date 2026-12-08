@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "antigravity",
+  "name": "Google Antigravity",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^Antigravity"
+    },
+    {
+      "type": "path",
+      "path": "%APPDATA%/Antigravity"
+    }
+  ],
+  "tos": [
+    "Google Antigravity|个人登录",
+    "Google Antigravity|企业登录（Gemini Enterprise / Google Cloud）"
+  ],
+  "checks": [
+    {
+      "id": "antigravity_cli_survey",
+      "what": "Antigravity CLI 任务完成后的反馈调查",
+      "format": "json",
+      "location": "~/.gemini/antigravity-cli/settings.json",
+      "key": "showFeedbackSurvey",
+      "info_only": true,
+      "default": "true",
+      "source": "https://antigravity.google/docs/settings.md",
+      "verification": "已核实",
+      "severity": "on_demand"
+    }
+  ],
+  "account": [
+    {
+      "what": "关闭“Enable Telemetry”（交互数据用于改进 Antigravity 及其模型）",
+      "where": "Antigravity → Settings → Account → Enable Telemetry（CLI：/config）",
+      "default": "个人账号默认值未写明；商业账号始终关闭",
+      "note": "这项保存在账号里，不在本地 settings.json，脚本读不到。",
+      "source": "https://antigravity.google/docs/settings.md",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Google Antigravity",
+    "checks": {
+      "antigravity_cli_survey": {
+        "what": "Antigravity CLI feedback survey after tasks",
+        "default": "true"
+      }
+    },
+    "account": [
+      {
+        "what": "Turn off “Enable Telemetry” (interaction data used to improve Antigravity and its models)",
+        "where": "Antigravity → Settings → Account → Enable Telemetry (CLI: /config)",
+        "default": "Not stated for personal accounts; always off for business accounts",
+        "note": "Stored with your account, not in local settings.json, so the script cannot read it."
+      }
+    ]
+  }
+}

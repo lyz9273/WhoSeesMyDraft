@@ -1,0 +1,410 @@
+{
+ "OpenAI ChatGPT|免费/Plus/Pro（消费版）": {
+  "service": "OpenAI ChatGPT",
+  "tier": "Free/Plus/Pro (consumer)",
+  "training_default": "May be used for training by default unless you turn it off",
+  "safe_config": "Turn off \"Improve the model for everyone\"; don't use share links; move unpublished work to API/Enterprise"
+ },
+ "OpenAI ChatGPT / OpenAI API|Team(Business)/Enterprise/Edu/API": {
+  "service": "OpenAI ChatGPT / OpenAI API",
+  "tier": "Team (Business)/Enterprise/Edu/API",
+  "training_default": "No training by default; API data is used for improvement only after explicit opt-in in the dashboard",
+  "safe_config": "Apply for ZDR; choose a data residency region; sign a DPA"
+ },
+ "Anthropic Claude|Free/Pro/Max/Ultra（消费版）": {
+  "service": "Anthropic Claude",
+  "tier": "Free/Pro/Max/Ultra (consumer)",
+  "training_default": "User's choice; used for training when on. Official announcement doesn't state whether default is on or off; third-party checks say the 2025 pop-up was pre-set to on",
+  "safe_config": "Turn off the model-improvement toggle in Privacy Settings and verify it yourself; don't submit thumbs-up/down feedback"
+ },
+ "Anthropic Claude|Team/Enterprise/API/Gov/教育（商业版）": {
+  "service": "Anthropic Claude",
+  "tier": "Team/Enterprise/API/Gov/Education (commercial)",
+  "training_default": "No training by default; exceptions: explicitly submitted feedback or other explicit permission",
+  "safe_config": "Apply for ZDR; admin turns off Rate chats"
+ },
+ "Google Gemini|Gemini App 个人账号": {
+  "service": "Google Gemini",
+  "tier": "Gemini App personal account",
+  "training_default": "For users 18+, chat content (incl. text and uploads) is used by default to train generative AI models; audio and Gemini Live video/screen sharing are not used for training by default",
+  "safe_config": "Uncheck \"Chat content including text & uploads\" (or turn off Gemini History); don't send feedback or connect third-party online apps; move unpublished work to Vertex/Workspace"
+ },
+ "Google AI Studio / Gemini API|免费额度（Unpaid Services）": {
+  "service": "Google AI Studio / Gemini API",
+  "tier": "Free tier (Unpaid Services)",
+  "training_default": "Submitted content and responses are used to improve and develop Google products and machine learning technologies",
+  "safe_config": "No safe setting within the free tier; enable billing and use the paid API, or be located in the EEA/Switzerland/UK"
+ },
+ "Google Gemini API|付费服务（Paid Services）": {
+  "service": "Google Gemini API",
+  "tier": "Paid Services",
+  "training_default": "Prompts and responses not used to improve products; processed under the DPA",
+  "safe_config": "No ZDR option; for zero retention and residency, use Vertex AI regional endpoints"
+ },
+ "Google Vertex AI / Gemini in Workspace|企业（Vertex AI、Workspace qualifying edition）": {
+  "service": "Google Vertex AI / Gemini in Workspace",
+  "tier": "Enterprise (Vertex AI, Workspace qualifying editions)",
+  "training_default": "No training or fine-tuning without prior permission or instruction; covers all managed models on the platform",
+  "safe_config": "Use regional endpoints; turn off request-response logging, set store=false in Interactions API, avoid Grounding; set short retention in Workspace"
+ },
+ "Microsoft Copilot|个人版（个人 Microsoft 账号）": {
+  "service": "Microsoft Copilot",
+  "tier": "Personal (personal Microsoft account)",
+  "training_default": "Older official FAQ says conversations may be used for training, with opt-out; other sources say the new app does not use prompts to train foundation models from 2026-08-18; no single unambiguous official statement found",
+  "safe_config": "Turn off training in privacy settings and manually delete activity history; move unpublished work to Copilot Chat with a work account (EDP)"
+ },
+ "Microsoft 365 Copilot / Azure OpenAI|工作/学校 Entra 账号（EDP）/ Azure OpenAI（Foundry Models）": {
+  "service": "Microsoft 365 Copilot / Azure OpenAI",
+  "tier": "Work/school Entra account (EDP) / Azure OpenAI (Foundry Models)",
+  "training_default": "Not used to train foundation LLMs; Azure OpenAI does not train without permission and is not available to OpenAI or other customers",
+  "safe_config": "Use only work accounts; apply for Modified Abuse Monitoring on Azure; admins should be cautious enabling third-party models"
+ },
+ "DeepSeek|网页版/App/国际 API（英文政策）": {
+  "service": "DeepSeek",
+  "tier": "Web/App/international API (English policy)",
+  "training_default": "Used to train and improve models by default",
+  "safe_config": "On web/App, turn off \"数据用于优化体验\" (Use data to improve experience); international API users opt out by email and keep the receipt; don't input unpublished content"
+ },
+ "Elicit|个人版（elicit.com 网页，免费/付费）": {
+  "service": "Elicit",
+  "tier": "Personal (elicit.com web, free/paid)",
+  "training_default": "2023 privacy policy doesn't say whether data is used for training; only says it's used to analyze and improve the product",
+  "safe_config": "No toggle to turn off; license terms cannot be changed through settings"
+ },
+ "Zotero|全部版本（免费/付费存储）": {
+  "service": "Zotero",
+  "tier": "All versions (free/paid storage)",
+  "training_default": "No explicit no-training statement found, but the product doesn't rely on cloud generative AI; Read Aloud premium voices send text to an external provider",
+  "safe_config": "Don't enable sync, or use your own WebDAV; don't use Read Aloud premium voices"
+ },
+ "Notion AI|免费/Plus/商业/企业": {
+  "service": "Notion AI",
+  "tier": "Free/Plus/Business/Enterprise",
+  "training_default": "Explicitly no training, across all plans and inference providers; exceptions: user-submitted feedback and permitted use",
+  "safe_config": "On Enterprise keep non-ZDR models off; don't submit feedback"
+ },
+ "Grammarly（Superhuman）|个人账号 Free/Premium/单用户 Pro": {
+  "service": "Grammarly (Superhuman)",
+  "tier": "Personal account Free/Premium/single-user Pro",
+  "training_default": "Product Improvement and Training is on by default for individual users; content may be used to train models",
+  "safe_config": "Turn off Product Improvement and Training; disable the extension on sensitive sites"
+ },
+ "Grammarly（Superhuman）|官网自助购买的多用户团队": {
+  "service": "Grammarly (Superhuman)",
+  "tier": "Multi-user teams bought self-serve on the website",
+  "training_default": "Training on by default",
+  "safe_config": "Admin turns off Product Improvement and Training for the organization"
+ },
+ "Grammarly（Superhuman）|销售渠道购买的 Education/Business/Pro/Enterprise": {
+  "service": "Grammarly (Superhuman)",
+  "tier": "Education/Business/Pro/Enterprise bought through sales",
+  "training_default": "Off by default; no content from any user in the organization is used for training",
+  "safe_config": "Purchase via a contract with the sales team"
+ },
+ "GitHub Copilot|个人版 Free/Pro/Pro+/Max": {
+  "service": "GitHub Copilot",
+  "tier": "Personal Free/Pro/Pro+/Max",
+  "training_default": "From 2026-04-24, interaction data (inputs, outputs, code snippets and context) may be used for training unless turned off",
+  "safe_config": "Turn off training in personal settings; use Business/Enterprise for sensitive repos"
+ },
+ "GitHub Copilot|Business/Enterprise": {
+  "service": "GitHub Copilot",
+  "tier": "Business/Enterprise",
+  "training_default": "No training; prohibited by the DPA",
+  "safe_config": "Prefer using it inside the IDE; be cautious with cloud Agent"
+ },
+ "Cursor|个人默认（Privacy Mode 关闭）": {
+  "service": "Cursor",
+  "tier": "Personal default (Privacy Mode off)",
+  "training_default": "May use and store codebase data, prompts, editor actions and code snippets to train models",
+  "safe_config": "Turn on Privacy Mode"
+ },
+ "Cursor|Privacy Mode 开启 / Team / Enterprise": {
+  "service": "Cursor",
+  "tier": "Privacy Mode on / Team / Enterprise",
+  "training_default": "No training; providers have signed ZDR agreements",
+  "safe_config": "Admin enforces Privacy Mode"
+ },
+ "Claude Code（Anthropic）|个人版 Free/Pro/Max/Ultra": {
+  "service": "Claude Code (Anthropic)",
+  "tier": "Personal Free/Pro/Max/Ultra",
+  "training_default": "Follows the consumer account training toggle; trains when on; the toggle was historically on by default",
+  "safe_config": "Turn off the model-improvement toggle; turn off telemetry; don't use /feedback, /bug, /share or survey sharing"
+ },
+ "Claude Code（Anthropic）|商业版（Team/Enterprise/API/第三方平台/Gov）": {
+  "service": "Claude Code (Anthropic)",
+  "tier": "Commercial (Team/Enterprise/API/third-party platforms/Gov)",
+  "training_default": "No training unless an org admin joins the Developer Partner Program or similar",
+  "safe_config": "Apply for ZDR; turn off telemetry; shorten local session cleanup period"
+ },
+ "端砚（上海人工智能实验室）|端砚客户端（desktop 服务协议）": {
+  "service": "Duanyan (Shanghai AI Laboratory)",
+  "tier": "Duanyan client (desktop service agreement)",
+  "training_default": "Clause 5.3.4 explicitly commits: not used for model training unless the user publicly shares or authorization is obtained with separate notice",
+  "safe_config": "Use only within the Duanyan client; don't share publicly; get a written statement before using paper verification/third-party models/TokenPlan"
+ },
+ "OpenXLab（上海人工智能实验室）|通用《旗下产品与服务协议》覆盖的其他产品/服务": {
+  "service": "OpenXLab (Shanghai AI Laboratory)",
+  "tier": "Other products/services under the general Product and Service Agreement",
+  "training_default": "No no-training commitment; authorized purposes include R&D and model optimization",
+  "safe_config": "Don't upload unpublished material via general-agreement entry points; don't set it public"
+ },
+ "豆包|个人版": {
+  "service": "Doubao",
+  "tier": "Personal",
+  "training_default": "By default may use inputs, instructions and replies for analysis and model training; covers text, uploaded images/videos/files, real-time call audio and screen sharing",
+  "safe_config": "Turn off \"help improve the model\" for each category; don't submit feedback or reports"
+ },
+ "Qwen Code|客户端（CLI/扩展）": {
+  "service": "Qwen Code",
+  "tier": "Client (CLI/extension)",
+  "training_default": "The client itself doesn't train on prompts, code or replies; training depends on the chosen auth provider",
+  "safe_config": "Turn off telemetry; choose a no-training provider (e.g. Vertex AI or an API key with ZDR)"
+ },
+ "Google Antigravity|企业登录（Gemini Enterprise / Google Cloud）": {
+  "service": "Google Antigravity",
+  "tier": "Enterprise sign-in (Gemini Enterprise / Google Cloud)",
+  "training_default": "Code, prompts and agent logs are never used to train Google foundation models",
+  "safe_config": "Sign in with an enterprise account"
+ },
+ "Google Antigravity|个人登录": {
+  "service": "Google Antigravity",
+  "tier": "Personal sign-in",
+  "training_default": "No training/retention commitment on official pages; official forum staff say turning off telemetry stops collection for training (not official page text)",
+  "safe_config": "Turn off telemetry (per forum reply); the Additional Terms text governs"
+ },
+ "DeepL|免费版 Translator / Write": {
+  "service": "DeepL",
+  "tier": "Free Translator / Write",
+  "training_default": "Uploaded content and results used for a limited period to train and improve neural networks (Privacy Policy §3)",
+  "safe_config": "No safe setting on free plan; switch to Pro"
+ },
+ "DeepL|Pro": {
+  "service": "DeepL",
+  "tier": "Pro",
+  "training_default": "Texts not used to improve the service",
+  "safe_config": "Sign a DPA"
+ },
+ "QuillBot|个人版（默认）": {
+  "service": "QuillBot",
+  "tier": "Personal (default)",
+  "training_default": "By default uses inputs and usage data for training and personalization; samples user inputs",
+  "safe_config": "Sign in and use extension 4.37.0+ to turn off storage and training"
+ },
+ "QuillBot|Team Plan": {
+  "service": "QuillBot",
+  "tier": "Team Plan",
+  "training_default": "No Team Plan user's text input is used for training",
+  "safe_config": "Turn off storage"
+ },
+ "TRAE（字节）|个人版": {
+  "service": "TRAE (ByteDance)",
+  "tier": "Personal",
+  "training_default": "By default chat interactions (incl. code snippets and outputs) may be used for analysis, improvement and model training; codebase files themselves are not used for training",
+  "safe_config": "Sign in and turn on Privacy Mode; don't use cloud agent"
+ },
+ "腾讯会议|AI 小助手 / 元宝纪要": {
+  "service": "Tencent Meeting",
+  "tier": "AI Assistant / Yuanbao Minutes",
+  "training_default": "Meeting data not used for model training or algorithm optimization, nor linked to identity",
+  "safe_config": "Don't enable speech recognition optimization; don't save minutes to Yuanbao"
+ },
+ "飞书|智能会议纪要 / 智能伙伴": {
+  "service": "Feishu (Lark)",
+  "tier": "Smart Meeting Notes / Smart Partner",
+  "training_default": "Customer data not used for AI model training (Smart Partner Agreement 2.9)",
+  "safe_config": "Don't submit thumbs-up/down feedback"
+ },
+ "OpenAI Codex|ChatGPT 个人版登录（Free/Plus/Pro）": {
+  "service": "OpenAI Codex",
+  "tier": "ChatGPT personal sign-in (Free/Plus/Pro)",
+  "training_default": "May be used for training by default; ChatGPT's training preference also applies to Codex (incl. Computer Use screenshots)",
+  "safe_config": "Turn off the ChatGPT training toggle; confirm Include environments is off; don't send feedback; use local mode only for sensitive code"
+ },
+ "OpenAI Codex|ChatGPT Business/Enterprise/Edu": {
+  "service": "OpenAI Codex",
+  "tier": "ChatGPT Business/Enterprise/Edu",
+  "training_default": "No training by default (No training on enterprise data)",
+  "safe_config": "Admin turns off Cloud access or agent internet access; grant via RBAC"
+ },
+ "OpenAI Codex CLI|OpenAI API key": {
+  "service": "OpenAI Codex CLI",
+  "tier": "OpenAI API key",
+  "training_default": "No training by default; orgs can actively opt in to sharing (Enterprise/ZDR customers cannot opt in)",
+  "safe_config": "Don't enable data sharing; apply for ZDR if eligible"
+ },
+ "Google Gemini CLI / Gemini Code Assist|个人免费版、AI Pro/Ultra、Google 账号登录（2026-06-18 已停服）": {
+  "service": "Google Gemini CLI / Gemini Code Assist",
+  "tier": "Personal free, AI Pro/Ultra, Google account sign-in (shut down 2026-06-18)",
+  "training_default": "Before shutdown, could be used to improve Google products and machine learning models (historical)",
+  "safe_config": "Shut down; early users' uploaded data may still be within the 18-month retention period"
+ },
+ "Google Gemini CLI|Gemini API key（AI Studio）": {
+  "service": "Google Gemini CLI",
+  "tier": "Gemini API key (AI Studio)",
+  "training_default": "Free keys may be used to improve products; paid keys no training (see original report §3)",
+  "safe_config": "Use only a paid Gemini API key; turn off usage statistics"
+ },
+ "Gemini Code Assist|Standard / Enterprise（含 Gemini CLI）": {
+  "service": "Gemini Code Assist",
+  "tier": "Standard / Enterprise (incl. Gemini CLI)",
+  "training_default": "Prompts and responses not used to train models",
+  "safe_config": "Defaults are fine; plan migration to Gemini Enterprise or Antigravity"
+ },
+ "Windsurf（Devin Desktop，fka Windsurf，Cognition）|免费档": {
+  "service": "Windsurf (Devin Desktop, fka Windsurf, Cognition)",
+  "tier": "Free tier",
+  "training_default": "Used for model training by default",
+  "safe_config": "No official setting reduces the risk; only upgrading to a paid tier and turning off training"
+ },
+ "Windsurf（Devin Desktop，fka Windsurf，Cognition）|付费个人档（Pro 等）": {
+  "service": "Windsurf (Devin Desktop, fka Windsurf, Cognition)",
+  "tier": "Paid individual tier (Pro, etc.)",
+  "training_default": "Used for model training by default",
+  "safe_config": "Turn off Allow training and verify ZDR is enabled"
+ },
+ "Windsurf（Devin Desktop，fka Windsurf，Cognition）|Teams": {
+  "service": "Windsurf (Devin Desktop, fka Windsurf, Cognition)",
+  "tier": "Teams",
+  "training_default": "Used for model training by default",
+  "safe_config": "Admin turns off training in team settings"
+ },
+ "Hugging Face Hub|私有仓库（模型/数据集/私有 Space）": {
+  "service": "Hugging Face Hub",
+  "tier": "Private repos (models/datasets/private Spaces)",
+  "training_default": "Neither the terms nor the privacy policy explicitly say private content won't be used for training; no signs of training found either",
+  "safe_config": "Sign GDPR DPA on Team/Enterprise; enable resource groups and SSO"
+ },
+ "Hugging Face Hub|公开仓库 / 公开 Space": {
+  "service": "Hugging Face Hub",
+  "tier": "Public repos / public Spaces",
+  "training_default": "Public content is accessible to anyone",
+  "safe_config": "Always set unpublished work to private or protected; keep sensitive values only in Secrets"
+ },
+ "Hugging Face Inference Providers|路由到第三方推理商": {
+  "service": "Hugging Face Inference Providers",
+  "tier": "Routed to third-party inference providers",
+  "training_default": "HF does not store user data for training",
+  "safe_config": "Choose only providers that explicitly don't train or retain, or use Inference Endpoints"
+ },
+ "Weights & Biases|多租户 SaaS 免费 / 学术账号": {
+  "service": "Weights & Biases",
+  "tier": "Multi-tenant SaaS free / academic accounts",
+  "training_default": "MSA allows using Customer Data to improve products and AI features and develop new products; §2(e) allows using free and academic user data for testing and development",
+  "safe_config": "Set projects to Private/Restricted; turn off code saving; don't use AI features"
+ },
+ "Weights & Biases|多租户 SaaS 付费（Pro/Enterprise）": {
+  "service": "Weights & Biases",
+  "tier": "Multi-tenant SaaS paid (Pro/Enterprise)",
+  "training_default": "MSA §4(a) allows use to improve products and AI features",
+  "safe_config": "Turn off Smart features; enable Enforce private projects; disable public reports; exclude §4(a) in the contract"
+ },
+ "Weights & Biases|Self-Managed（自管云 / 本地部署）": {
+  "service": "Weights & Biases",
+  "tier": "Self-Managed (customer-managed cloud / on-prem)",
+  "training_default": "Data stays in the customer's environment",
+  "safe_config": "Turn off usage tracker"
+ },
+ "GitHub 平台|个人账号私有仓库": {
+  "service": "GitHub platform",
+  "tier": "Personal account private repos",
+  "training_default": "Private content at rest is not used for training; private content processed by Copilot and other AI features, and interaction data, may be used for training by default (D.4 licenses GitHub and affiliates incl. Microsoft)",
+  "safe_config": "Opt out of AI training, don't enable AI features on private repos, or use an enterprise account"
+ },
+ "GitHub 平台|公开仓库": {
+  "service": "GitHub platform",
+  "tier": "Public repos",
+  "training_default": "GitHub and affiliates may use for AI training",
+  "safe_config": "Keep private until publication"
+ },
+ "GitHub 平台|Enterprise / Customer Agreement / 组织账号": {
+  "service": "GitHub platform",
+  "tier": "Enterprise / Customer Agreement / organization accounts",
+  "training_default": "J.3 exemption applies; ToS text doesn't state whether D.4 applies to Customer Agreement accounts; the Customer Agreement / DPA governs",
+  "safe_config": "Use an organization or enterprise account under a signed Customer Agreement"
+ },
+ "Mendeley|Reference Manager（文献库、PDF、注释、同步）": {
+  "service": "Mendeley",
+  "tier": "Reference Manager (library, PDFs, annotations, sync)",
+  "training_default": "Terms don't mention AI training; synced reference metadata is used to improve document recognition for all users, generate recommendations and aggregate anonymized reading statistics",
+  "safe_config": "Don't keep unpublished manuscripts in the library; don't make research data public; turn off sync"
+ },
+ "Mendeley|AI 功能（Reading Assistant / Ask My Library / Compare Experiments）": {
+  "service": "Mendeley",
+  "tier": "AI features (Reading Assistant / Ask My Library / Compare Experiments)",
+  "training_default": "Not stated on Mendeley pages; an Elsevier security page says generally that prompts and documents are never used for LLM development (no product named)",
+  "safe_config": "Don't use AI features on unpublished PDFs"
+ },
+ "Google Scholar|Scholar PDF Reader（Chrome 扩展，含 AI Outline）": {
+  "service": "Google Scholar",
+  "tier": "Scholar PDF Reader (Chrome extension, incl. AI Outline)",
+  "training_default": "No explicit statement found on official pages",
+  "safe_config": "Disable the extension when opening unpublished or under-review PDFs; don't click AI Outline"
+ },
+ "腾讯元宝|个人版（App/网页/PC/小程序）": {
+  "service": "Tencent Yuanbao",
+  "tier": "Personal (App/web/PC/mini program)",
+  "training_default": "Yes: Agreement 5.4 and Privacy 1.12 state use for quality analysis, model training and service optimization; opt-out wording, so default inferred as on (the March 2025 version said off by default; current text removed that sentence)",
+  "safe_config": "Turn off \"体验优化计划\" (Experience Optimization Program) and \"语音功能改进计划\" (Voice Feature Improvement Program); on team plans, admin locks them off"
+ },
+ "夸克AI|个人端App（AI搜索/智能服务）": {
+  "service": "Quark AI",
+  "tier": "Personal app (AI search/smart services)",
+  "training_default": "Yes: Basic Functions Privacy Policy Art. 2 (9) 3 states some inputs are de-identified and used for machine learning and algorithm model training",
+  "safe_config": "Contact Quark customer service to withdraw training consent in writing"
+ },
+ "Kimi|个人版（kimi.com网页/App/Claw/Work/Code，中国大陆）": {
+  "service": "Kimi",
+  "tier": "Personal (kimi.com web/App/Claw/Work/Code, mainland China)",
+  "training_default": "Yes: Privacy 2.4 states inputs and outputs are used to optimize models after de-identification; Agreement 5.3 grants a royalty-free license",
+  "safe_config": "Request by email in writing to stop training use; turn off memory; delete chat history"
+ },
+ "Qoder|国际版（个人）": {
+  "service": "Qoder",
+  "tier": "International (personal)",
+  "training_default": "By default may use de-identified user content (inputs and outputs) for research, development and improvement; CLI privacy toggle defaults to sharing",
+  "safe_config": "Turn off Share & Improve or enter Privacy mode; on team plans, admin enforces privacy mode"
+ },
+ "Qoder|国际版 Teams / Enterprise": {
+  "service": "Qoder",
+  "tier": "International Teams / Enterprise",
+  "training_default": "Admin can enforce privacy mode; default value not clearly stated on official pages",
+  "safe_config": "Admin enforces privacy mode"
+ },
+ "Qoder CN|个人 / 企业": {
+  "service": "Qoder CN",
+  "tier": "Personal / Enterprise",
+  "training_default": "Privacy policy: de-identified user content (incl. code snippets and uploaded files) may be used for improvement, managed via privacy mode; default not clearly stated on official pages; FAQ says completion context is not stored, and only chats with thumbs-up/down are used for iteration",
+  "safe_config": "Turn on privacy mode; enforce privacy mode on Enterprise; exclude sensitive directories with .qoderignore"
+ },
+ "Microsoft Copilot Chat（原 M365 Copilot Chat）|免费 Basic（Entra 工作/学校账号，含教育 A1/A3/A5）": {
+  "service": "Microsoft Copilot Chat (formerly M365 Copilot Chat)",
+  "tier": "Free Basic (Entra work/school account, incl. Education A1/A3/A5)",
+  "training_default": "Not used to train foundation models (EDP + DPA)",
+  "safe_config": "Confirm the green shield and Work tag; admin turns off web grounding and blocks personal MSA sign-in"
+ },
+ "Zoom AI Companion|付费账户": {
+  "service": "Zoom AI Companion",
+  "tier": "Paid accounts",
+  "training_default": "Communications-like content not used for training (§10.2), except where authorized in account settings",
+  "safe_config": "Admin confirms no settings authorizing AI training or data sharing are on; turn off third-party models if needed"
+ },
+ "Kimi API（月之暗面）|中国开放平台（platform.kimi.com）": {
+  "service": "Kimi API (Moonshot AI)",
+  "tier": "China open platform (platform.kimi.com)",
+  "training_default": "Help page says no training; Service Agreement §6.3 grants a royalty-free license to \"optimize\" model services; privacy policy says conversation data is used to optimize models (original says \"optimize\", not \"train\")",
+  "safe_config": "Sign an enterprise agreement or written agreement excluding training"
+ },
+ "Kimi API（Moonshot AI PTE）|国际开放平台（platform.kimi.ai）": {
+  "service": "Kimi API (Moonshot AI PTE)",
+  "tier": "International open platform (platform.kimi.ai)",
+  "training_default": "ToS §4 allows using content to develop and improve services; international privacy policy states it doesn't apply to open-platform enterprise customer data processing and offers a training opt-out; help page says API doesn't train",
+  "safe_config": "Sign a separate written agreement limiting training"
+ },
+ "DeepSeek|中国大陆开放平台API": {
+  "service": "DeepSeek",
+  "tier": "Mainland China open platform API",
+  "training_default": "May train by default (after de-identification), unless otherwise agreed in writing (§7.2)",
+  "safe_config": "Sign a written agreement with DeepSeek excluding training"
+ }
+}

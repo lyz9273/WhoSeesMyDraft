@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "notion",
+  "name": "Notion",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^Notion"
+    }
+  ],
+  "tos": [
+    "Notion AI|免费/Plus/商业/企业"
+  ],
+  "en": {
+    "name": "Notion"
+  }
+}

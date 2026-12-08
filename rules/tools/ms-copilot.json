@@ -1,0 +1,51 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "ms-copilot",
+  "name": "Microsoft Copilot（Windows 应用）",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^Copilot$"
+    },
+    {
+      "type": "appx",
+      "pattern": "Microsoft\\.Copilot"
+    }
+  ],
+  "tos": [
+    "Microsoft Copilot|个人版（个人 Microsoft 账号）",
+    "Microsoft Copilot Chat（原 M365 Copilot Chat）|免费 Basic（Entra 工作/学校账号，含教育 A1/A3/A5）"
+  ],
+  "account": [
+    {
+      "what": "关闭“Training on conversation activity”（文本）",
+      "where": "copilot.com → 头像 → 个人名称 → Privacy（Windows：头像 → Settings → Privacy）",
+      "default": "个人 Microsoft 账号默认开启",
+      "note": "这是旧版 App 的路径；2026-08-18 推出的新版 App 入口未核实。",
+      "source": "https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls",
+      "verification": "部分核实"
+    },
+    {
+      "what": "关闭“Training on voice conversations”（语音）",
+      "where": "同一 Privacy 页面",
+      "source": "https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls",
+      "verification": "部分核实"
+    }
+  ],
+  "en": {
+    "name": "Microsoft Copilot (Windows app)",
+    "account": [
+      {
+        "what": "Turn off “Training on conversation activity” (text)",
+        "where": "copilot.com → avatar → your name → Privacy (Windows: avatar → Settings → Privacy)",
+        "default": "On for personal Microsoft accounts",
+        "note": "Path for the older app; the entry point in the new app (from 2026-08-18) was not verified."
+      },
+      {
+        "what": "Turn off “Training on voice conversations” (voice)",
+        "where": "Same Privacy page"
+      }
+    ]
+  }
+}

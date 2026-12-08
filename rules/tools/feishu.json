@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "feishu",
+  "name": "飞书",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "registry",
+      "pattern": "^飞书$|^Lark$|Feishu"
+    },
+    {
+      "type": "path",
+      "path": "%LOCALAPPDATA%/Feishu"
+    }
+  ],
+  "tos": [
+    "飞书|智能会议纪要 / 智能伙伴"
+  ],
+  "account": [
+    {
+      "what": "个人没有训练开关；政策原话建议不要提交 AI 输出的点赞/点踩反馈",
+      "where": "AI 回复上的反馈按钮",
+      "source": "https://www.feishu.cn/privacy",
+      "verification": "已核实",
+      "tip": true
+    },
+    {
+      "what": "（管理员）配置敏感信息进大模型的拦截策略",
+      "where": "管理后台 → 安全与合规 → 数据保护 → 策略管理",
+      "note": "这是敏感信息拦截，不是“禁止训练”开关。",
+      "source": "https://www.feishu.cn/content/kdfkscpt",
+      "verification": "部分核实",
+      "tip": true
+    }
+  ],
+  "en": {
+    "name": "Feishu (Lark China)",
+    "account": [
+      {
+        "what": "No personal training switch; the policy itself advises not submitting thumbs up/down on AI output",
+        "where": "Feedback buttons on AI replies"
+      },
+      {
+        "what": "(Admins) Configure policies blocking sensitive data from reaching LLMs",
+        "where": "Admin console → Security & Compliance → Data Protection → Policy management",
+        "note": "This blocks sensitive data; it is not a “no training” switch."
+      }
+    ]
+  }
+}

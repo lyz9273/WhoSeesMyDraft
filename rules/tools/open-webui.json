@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/tool.schema.json",
+  "id": "open-webui",
+  "name": "Open WebUI",
+  "last_verified": "2026-12-09",
+  "detect": [
+    {
+      "type": "command",
+      "name": "open-webui"
+    }
+  ],
+  "tos": [],
+  "checks": [
+    {
+      "id": "openwebui_offline",
+      "what": "离线模式（关闭更新检查和自动模型下载）",
+      "format": "env",
+      "key": "OFFLINE_MODE",
+      "info_only": true,
+      "default": "False",
+      "note": "Open WebUI 自身代码不读 SCARF_NO_ANALYTICS、DO_NOT_TRACK、ANONYMIZED_TELEMETRY，这几个只对依赖库有效。真正要查的是你在 Open WebUI 里接了哪些外部模型端点，脚本读不到。",
+      "source": "https://docs.openwebui.com/reference/env-configuration",
+      "verification": "已核实"
+    }
+  ],
+  "en": {
+    "name": "Open WebUI",
+    "checks": {
+      "openwebui_offline": {
+        "what": "Offline mode (no update checks or automatic model downloads)",
+        "default": "False",
+        "note": "Open WebUI's own code does not read SCARF_NO_ANALYTICS, DO_NOT_TRACK or ANONYMIZED_TELEMETRY; they only affect dependencies. What really matters is which external model endpoints you connected, which the script cannot see."
+      }
+    }
+  }
+}

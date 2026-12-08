@@ -1,0 +1,291 @@
+{
+  "$schema": "schema/common.schema.json",
+  "version": "2026-12-09",
+  "stale_after_days": 180,
+  "_说明": "识别规则以外的公共部分。每个工具一个文件，放在 tools/<id>.json：识别方式（detect）、条款对应（tos）、本地检查（checks / project_checks）、账号开关（account）和英文文案（en）。只收录官方文档或源码核实过的键，核实依据见 verified_*.json。",
+  "ai_like_pattern": "(?-i:\\bAI\\b|LLM)|GPT|Claude|Gemini|Copilot|Kimi|豆包|Doubao|元宝|通义|千问|Qwen|DeepSeek|智谱|GLM|讯飞|文心|Ollama|LM Studio|Cherry|Chatbox|Cursor|Windsurf|Trae|Codex|Perplexity|Grammarly|Superhuman|端砚|Harness",
+  "endpoints": [
+    {
+      "id": "openai",
+      "name": "OpenAI API",
+      "pattern": "api\\.openai\\.com|from openai import|import openai\\b",
+      "note": "API 默认不训练；确认用的是 API key 而不是消费版账号。",
+      "tos": [
+        "OpenAI ChatGPT / OpenAI API|Team(Business)/Enterprise/Edu/API"
+      ],
+      "en": {
+        "note": "API is not trained on by default; make sure you use an API key, not a consumer account."
+      }
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic API",
+      "pattern": "api\\.anthropic\\.com|from anthropic import|import anthropic\\b",
+      "note": "商业条款默认不训练。",
+      "tos": [
+        "Anthropic Claude|Team/Enterprise/API/Gov/教育（商业版）"
+      ],
+      "en": {
+        "note": "Commercial terms: no training by default."
+      }
+    },
+    {
+      "id": "gemini-api",
+      "name": "Gemini API（AI Studio）",
+      "pattern": "generativelanguage\\.googleapis\\.com|google\\.generativeai|from google import genai",
+      "note": "免费额度会用于改进产品，并可能人工审阅；未发表内容须用已开结算的付费项目或 Vertex AI。",
+      "tos": [
+        "Google AI Studio / Gemini API|免费额度（Unpaid Services）",
+        "Google Gemini API|付费服务（Paid Services）"
+      ],
+      "en": {
+        "name": "Gemini API (AI Studio)",
+        "note": "The free tier is used to improve products and may be human-reviewed; use a billed project or Vertex AI for unpublished work."
+      }
+    },
+    {
+      "id": "vertex",
+      "name": "Vertex AI",
+      "pattern": "aiplatform\\.googleapis\\.com|vertexai|vertex_ai",
+      "note": "默认不训练；零保留需逐项关闭缓存与日志。",
+      "tos": [
+        "Google Vertex AI / Gemini in Workspace|企业（Vertex AI、Workspace qualifying edition）"
+      ],
+      "en": {
+        "note": "No training by default; zero retention requires turning off caching and logging item by item."
+      }
+    },
+    {
+      "id": "azure-openai",
+      "name": "Azure OpenAI",
+      "pattern": "\\.openai\\.azure\\.com|AzureOpenAI",
+      "note": "默认不训练；滥用监测可申请关闭。",
+      "tos": [
+        "Microsoft 365 Copilot / Azure OpenAI|工作/学校 Entra 账号（EDP）/ Azure OpenAI（Foundry Models）"
+      ],
+      "en": {
+        "note": "No training by default; abuse monitoring can be waived on request."
+      }
+    },
+    {
+      "id": "deepseek-api",
+      "name": "DeepSeek API",
+      "pattern": "api\\.deepseek\\.com",
+      "note": "条款默认可用于训练；App 里的“数据用于优化体验”开关不覆盖 API，API 没有退出开关。不要发送未发表内容。",
+      "tos": [
+        "DeepSeek|网页版/App/国际 API（英文政策）",
+        "DeepSeek|中国大陆开放平台API"
+      ],
+      "en": {
+        "note": "Terms allow training by default; the app's “Use data to improve experience” switch does not cover the API, which has no opt-out. Do not send unpublished work."
+      }
+    },
+    {
+      "id": "kimi-api",
+      "name": "Kimi / Moonshot API",
+      "pattern": "api\\.moonshot\\.(cn|ai)|platform\\.kimi\\.(com|ai)|api\\.kimi\\.",
+      "note": "协议允许用内容优化或改进服务，与帮助页说法冲突；须书面锁定不训练。",
+      "tos": [
+        "Kimi API（月之暗面）|中国开放平台（platform.kimi.com）",
+        "Kimi API（Moonshot AI PTE）|国际开放平台（platform.kimi.ai）"
+      ],
+      "en": {
+        "note": "Agreements allow using content to optimise or improve the service, conflicting with the help page; get no-training in writing."
+      }
+    },
+    {
+      "id": "stepfun",
+      "name": "StepFun API",
+      "pattern": "api\\.stepfun\\.com",
+      "note": "没有不训练承诺，也没有零保留选项。",
+      "tos": [],
+      "en": {
+        "note": "No no-training commitment and no zero-retention option."
+      }
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱 / Z.ai API",
+      "pattern": "open\\.bigmodel\\.cn|api\\.z\\.ai",
+      "note": "Z.ai API 条款明确不训练（除非明确同意）。",
+      "tos": [],
+      "en": {
+        "name": "Zhipu / Z.ai API",
+        "note": "Z.ai API terms say no training unless you explicitly agree."
+      }
+    },
+    {
+      "id": "dashscope",
+      "name": "阿里云百炼 / DashScope",
+      "pattern": "dashscope(-intl)?\\.aliyuncs\\.com",
+      "note": "Model Studio API 默认不训练；第三方厂商模型不在 ZDR 覆盖内。",
+      "tos": [],
+      "en": {
+        "name": "Alibaba Cloud Model Studio / DashScope",
+        "note": "Model Studio API: no training by default; third-party vendor models are outside ZDR coverage."
+      }
+    },
+    {
+      "id": "volcengine",
+      "name": "火山方舟",
+      "pattern": "ark\\.[a-z\\-]+\\.volces\\.com|volcengine",
+      "note": "MLP 推理明确不训练。",
+      "tos": [],
+      "en": {
+        "name": "Volcano Engine Ark",
+        "note": "MLP inference explicitly excludes training."
+      }
+    },
+    {
+      "id": "siliconflow",
+      "name": "硅基流动",
+      "pattern": "api\\.siliconflow\\.(cn|com)",
+      "note": "条款写明不训练、推理后立即销毁。",
+      "tos": [],
+      "en": {
+        "name": "SiliconFlow",
+        "note": "Terms say no training and data destroyed right after inference."
+      }
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "pattern": "openrouter\\.ai",
+      "note": "聚合路由，安全性取决于下游提供方；处理未发表内容时请求里应强制 ZDR 并拒绝数据收集。",
+      "require_nearby": [
+        {
+          "pattern": "zdr",
+          "missing_msg": "同一文件里没看到 zdr 设置（建议 provider.zdr: true）"
+        },
+        {
+          "pattern": "data_collection",
+          "missing_msg": "同一文件里没看到 data_collection 设置（建议 \"deny\"）"
+        }
+      ],
+      "tos": [],
+      "en": {
+        "note": "Router: safety depends on the downstream provider. For unpublished work, force ZDR and deny data collection in each request.",
+        "missing": [
+          "no zdr setting in the same file (suggest provider.zdr: true)",
+          "no data_collection setting in the same file (suggest \"deny\")"
+        ]
+      }
+    },
+    {
+      "id": "together",
+      "name": "Together AI",
+      "pattern": "api\\.together\\.(xyz|ai)",
+      "note": "ZDR 须主动开启，默认行为未承诺。",
+      "tos": [],
+      "en": {
+        "note": "ZDR must be turned on; default behaviour is not committed."
+      }
+    },
+    {
+      "id": "groq",
+      "name": "GroqCloud",
+      "pattern": "api\\.groq\\.com",
+      "note": "默认最多 30 天日志，可开 ZDR。",
+      "tos": [],
+      "en": {
+        "note": "Up to 30 days of logs by default; ZDR available."
+      }
+    },
+    {
+      "id": "fireworks",
+      "name": "Fireworks AI",
+      "pattern": "api\\.fireworks\\.ai",
+      "note": "推理默认零保留；Responses / Batch 默认会存储。",
+      "tos": [],
+      "en": {
+        "note": "Inference is zero-retention by default; Responses / Batch store data by default."
+      }
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "pattern": "api\\.tavily\\.com|tavily",
+      "note": "AI 功能的内容可给第三方并用于训练；不要提交未发表内容。",
+      "tos": [],
+      "en": {
+        "note": "Content in AI features may go to third parties and be used for training; do not submit unpublished work."
+      }
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "pattern": "api\\.exa\\.ai",
+      "note": "免费计划不是 ZDR；检索词会暴露研究方向。",
+      "tos": [],
+      "en": {
+        "note": "Free plan is not ZDR; queries reveal your research direction."
+      }
+    },
+    {
+      "id": "hf-inference",
+      "name": "Hugging Face Inference",
+      "pattern": "router\\.huggingface\\.co|api-inference\\.huggingface\\.co|InferenceClient",
+      "note": "Inference Providers 会路由到第三方推理商。",
+      "tos": [
+        "Hugging Face Inference Providers|路由到第三方推理商"
+      ],
+      "en": {
+        "note": "Inference Providers route to third-party inference vendors."
+      }
+    },
+    {
+      "id": "hf-push",
+      "name": "Hugging Face 上传",
+      "pattern": "push_to_hub|upload_folder|create_repo",
+      "note": "上传到 Hub 的内容若为公开仓库，等同发表。",
+      "require_nearby": [
+        {
+          "pattern": "private\\s*=\\s*True",
+          "missing_msg": "同一文件里没看到 private=True"
+        }
+      ],
+      "tos": [
+        "Hugging Face Hub|公开仓库 / 公开 Space"
+      ],
+      "en": {
+        "name": "Hugging Face upload",
+        "note": "Pushing to a public repo on the Hub is the same as publishing.",
+        "missing": [
+          "no private=True in the same file"
+        ]
+      }
+    },
+    {
+      "id": "wandb",
+      "name": "Weights & Biases",
+      "pattern": "wandb\\.init|import wandb",
+      "note": "云端多租户 SaaS 的合同允许把免费/学术账号数据用于测试与开发；保密项目用自建服务器或离线模式。",
+      "require_nearby": [
+        {
+          "pattern": "mode\\s*=\\s*[\"'](offline|disabled|dryrun)|WANDB_MODE|WANDB_BASE_URL|wandb\\.login\\([^)]*host\\s*=",
+          "missing_msg": "没看到离线模式或自建服务器地址，默认上传到 W&B 云端"
+        }
+      ],
+      "tos": [
+        "Weights & Biases|多租户 SaaS 免费 / 学术账号"
+      ],
+      "en": {
+        "note": "The multi-tenant SaaS contract lets free/academic account data be used for testing and development; use self-hosted or offline mode for confidential work.",
+        "missing": [
+          "no offline mode or self-hosted server address; uploads to the W&B cloud by default"
+        ]
+      }
+    },
+    {
+      "id": "ollama-local",
+      "name": "Ollama（本地）",
+      "pattern": "localhost:11434|127\\.0\\.0\\.1:11434|import ollama",
+      "note": "本地推理；确认没有启用云模型或远程端点。",
+      "tos": [],
+      "en": {
+        "name": "Ollama (local)",
+        "note": "Local inference; make sure no cloud models or remote endpoints are enabled."
+      }
+    }
+  ]
+}
