@@ -965,21 +965,23 @@
    "opt_out": "账户设置关闭模型训练开关、设 data_collection: deny；开 provider.zdr: true",
    "retention": "默认只存元数据；开 Private Logging 至少 3 个月；开 Use of Inputs/Outputs（换 1% 折扣）则保留；Safety Retention 端点可保留",
    "human_review": "全部请求筛查 CSAM，被标记内容可保留供人工审核",
-   "sharing": "每个请求转发给下游提供方；少量提示匿名采样用于公开排名分类",
-   "data_location": "eu.openrouter.ai 可欧盟内处理；账户账单数据可能在美国",
+   "sharing": "每个请求转发给下游提供方；少量提示匿名采样用于公开排名分类；隐私政策（2026-12-02）写明不向广告平台发送提示词/回复内容、API 密钥和支付卡信息，广告点击标识与转化记录最长保留 24 个月",
+   "data_location": "经 EU API（eu.openrouter.ai）发请求即视为选择在欧洲许可法域内处理（欧盟/EEA，另含英国、瑞士，以两国保有欧盟充分性认定为前提），不需要 Order Form 或企业合同（DPA 2026-12-02 版附录 A/B，2027-01-10 生效）；DPA 附录 B §3 要求不得经 US API 发送位于欧盟/EEA/英国/瑞士的数据主体的个人数据；账户账单数据可能在美国",
    "content_license": "用户保留 Input 权利；开提示日志后 §6.2 授予永久不可撤销许可（次级来源）",
-   "other_exposure_paths": "2026-11-22 公告：研究人员发现部分推理供应商违反数据政策，下架 3 家、撤销 125 个端点 ZDR 资格；ZDR 是端点级、可被撤销",
+   "other_exposure_paths": "2026-11-22 公告：研究人员发现部分推理供应商违反数据政策，下架 3 家、撤销 125 个端点 ZDR 资格；ZDR 是端点级、可被撤销；DPA（2027-01-10 生效）§2(f)：无 BAA 的 HIPAA 受保护健康信息、用于识别个人的基因/生物特征数据、完整支付卡号、账户口令等凭据不得发给 OpenRouter；其他敏感数据只能在 ZDR-only 路由下发送，且不开提示/聊天日志、关闭 Temporary Output Storage、不启用联网搜索/插件/工具",
    "risk_default": "高",
    "risk_safe_config": "中",
    "safe_config": "同时设 provider.zdr: true 与 data_collection: deny；不用 :free 端点；不开 Private Logging 与折扣换数据",
-   "rationale": "内容必然交给下游第三方，默认可命中 Safety Retention 端点，免费端点更可能训练，开日志还触发永久许可，按高处理；强制 ZDR 后见下一行。",
+   "rationale": "内容必然交给下游第三方，默认可命中 Safety Retention 端点，免费端点更可能训练，开日志还触发永久许可，按高处理；强制 ZDR 后见下一行。【2026-12-10 补充：按 2026-12-02 版隐私政策与 DPA 更新存储地、敏感数据限制，评级不变】",
    "verification": "已核实",
    "verification_note": "",
-   "effective_date": "服务条款 2026-08-31 版（次级来源）；事故公告 2026-11-22",
+   "effective_date": "服务条款 2026-08-31 版（次级来源）；事故公告 2026-11-22；隐私政策 2026-12-02；DPA 2026-12-02 版（2027-01-10 生效）",
    "sources": [
     "https://openrouter.ai/docs/guides/privacy/data-collection",
     "https://openrouter.ai/docs/faq",
-    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "https://openrouter.ai/privacy",
+    "https://openrouter.ai/data-processing-agreement"
    ]
   },
   {
@@ -989,24 +991,25 @@
    "region": "国际",
    "training_default": "不训练",
    "opt_out": "通过账户设置、guardrails 或单次请求参数强制",
-   "retention": "供应商处理后不持久化；不覆盖应用自身日志、插件/工具、元数据与缓存",
+   "retention": "供应商处理后不持久化；不覆盖应用自身日志、插件/工具、元数据与缓存；DPA（2027-01-10 生效）§1(x)、§2(d)(i) 明写：API 请求中送入联网搜索、插件或工具的部分不适用 ZDR；输出临时存储（Temporary Output Storage，最长 48 小时）可关闭",
    "human_review": "CSAM 筛查仍覆盖 ZDR 流量",
    "sharing": "内容仍到达下游供应商并被处理",
-   "data_location": "可用 eu.openrouter.ai 限欧洲端点",
+   "data_location": "经 EU API（eu.openrouter.ai）发请求即视为选择在欧洲许可法域内处理（欧盟/EEA，另含英国、瑞士，以两国保有欧盟充分性认定为前提），不需要 Order Form 或企业合同（DPA 2026-12-02 版附录 A/B，2027-01-10 生效）；DPA 附录 B §3 要求不得经 US API 发送位于欧盟/EEA/英国/瑞士的数据主体的个人数据",
    "content_license": "用户保留 Input 权利",
    "other_exposure_paths": "2026-11 事故显示下游供应商政策执行不可全信，ZDR 资格可被撤下",
    "risk_default": "中",
    "risk_safe_config": "中",
-   "safe_config": "zdr: true + data_collection: deny + 欧盟端点；Business/Enterprise 用 guardrails 组织级强制",
-   "rationale": "已强制 ZDR，但内容仍交给不受 OpenRouter 直接控制、且已发生违规事件的下游第三方，属中。",
+   "safe_config": "zdr: true + data_collection: deny + 欧盟端点（EU API）；处理未发表内容时不启用联网搜索、插件或工具（ZDR 不覆盖送入这些功能的内容），并关闭 Temporary Output Storage；Business/Enterprise 用 guardrails 组织级强制",
+   "rationale": "已强制 ZDR，但内容仍交给不受 OpenRouter 直接控制、且已发生违规事件的下游第三方，属中。【2026-12-10 补充：DPA 明写 ZDR 不覆盖联网搜索/插件/工具，安全配置已补，评级不变】",
    "verification": "已核实",
    "verification_note": "",
-   "effective_date": "2026-11-22 事故公告",
+   "effective_date": "2026-11-22 事故公告；DPA 2026-12-02 版（2027-01-10 生效）",
    "sources": [
     "https://openrouter.ai/docs/faq",
     "https://openrouter.ai/blog/insights/zero-data-retention/",
     "https://openrouter.ai/blog/insights/model-routing/",
-    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "https://openrouter.ai/data-processing-agreement"
    ]
   },
   {
