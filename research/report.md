@@ -155,7 +155,7 @@
 | Hugging Face Inference Providers | 路由到第三方推理商 | 国际 | HF 不为训练存储用户数据 | **中** | 低 | 只选明确不训练、不保留的提供商，或改用 Inference Endpoints | 已核实 |
 | MiniMax 开放平台 | 国际开放平台 API（platform.minimax.io） | 中国 | 未找到不训练承诺；仅承诺不用个人数据做画像/定向训练 | **中** | 中 | 未在官方页面找到可降低风险的配置；需书面约定不训练 | 部分核实 |
 | Mistral AI | 付费 API / Vibe Enterprise | 国际 | 默认不训练；例外为主动 opt-in、未在 opt-in 默认产品中 opt-out、提交反馈、使… | **中** | 低 | 申请 ZDR、只用无状态端点、避开 Labs/Preview 模型、不提交反馈 | 部分核实 |
-| OpenRouter | ZDR 强制（provider.zdr: true，建议叠加 data_col… | 国际 | 不训练 | **中** | 中 | zdr: true + data_collection: deny + 欧盟端点；Business/Enterpris… | 已核实 |
+| OpenRouter | ZDR 强制（provider.zdr: true，建议叠加 data_col… | 国际 | 不训练 | **中** | 中 | zdr: true + data_collection: deny + 欧盟端点（EU API）；处理未发表内容时不启… | 已核实 |
 | xAI Grok | Business/Enterprise/API | 国际 | 不训练；API 未经明确许可不训练（以免费额度换 opt-in 为例外）（次级来源） | **中** | 低 | API 启用团队级 ZDR、拒绝免费额度换训练；企业版签 DPA | 次级来源 |
 | 硅基流动 | 中国站大模型 API 加速推理 | 中国 | 明确不用于预训练、微调或其他商业用途 | **低** | 低 | 默认即可 | 已核实 |
 | 火山方舟 | MLP推理 | 中国 | 明确不训练 | **低** | 低 | 不提交反馈 | 已核实 |
@@ -421,6 +421,7 @@
 11. 腾讯会议 2.21“语音识别优化”条款内部有张力：一处说用会议数据优化识别，同一条又说不用于算法优化。
 12. （2026-12-09 补正）DeepSeek 网页版/App：本版原写“无开关，只能发邮件”。中文隐私政策（2026-02-10）§六.2.1 实有产品内开关：设置 > 数据管理 > 关闭“数据用于优化体验”，关闭后输入输出不再用于训练。评级不变（默认高，安全配置中）。
 13. （2026-12-09 补充）Google Gemini 个人版：2026-11-16 起分批上线“保留历史、只退训练”的复选框“Chat content including text & uploads”，18 岁以上默认勾选。评级不变。
+14. （2026-12-10 补充）OpenRouter：隐私政策 2026-12-02 更新，新版 DPA 2027-01-10 生效。(1) 经 EU API 或 US API 发请求即视为自选处理区域，不需要 Order Form；EU API 的许可法域含英国、瑞士（以充分性认定存续为前提）；不得经 US API 发送欧盟/EEA/英国/瑞士数据主体的个人数据。(2) ZDR 不覆盖送入联网搜索、插件或工具的内容，安全配置已补“处理未发表内容时不启用这些功能”。(3) 新增禁止数据类型（无 BAA 的 PHI、识别用基因/生物特征数据、完整卡号、账户凭据），其他敏感数据仅限 ZDR-only 路由并关闭日志、临时输出存储和上述功能。(4) 隐私政策写明提示词/回复、API 密钥、支付卡信息不发给广告平台。评级不变（默认路由高、ZDR 强制中）。
 
 ### 7.3 关键说法独立抽查
 
@@ -1318,33 +1319,33 @@
 
 #### OpenRouter — 默认路由（含 :free 免费端点）
 
-- **默认风险 / 安全配置风险：** 高 / 中　**核实：** 已核实　**地区：** 国际　**条款日期：** 服务条款 2026-08-31 版（次级来源）；事故公告 2026-11-22
+- **默认风险 / 安全配置风险：** 高 / 中　**核实：** 已核实　**地区：** 国际　**条款日期：** 服务条款 2026-08-31 版（次级来源）；事故公告 2026-11-22；隐私政策 2026-12-02；DPA 2026-12-02 版（2027-01-10 生效）
 - **是否用于训练：** OpenRouter 自身不存储内容、不训练；下游端点分 ZDR / Safety Retention / Retention and Training，后者按提供方政策可能训练
 - **退出方式：** 账户设置关闭模型训练开关、设 data_collection: deny；开 provider.zdr: true
 - **保留期：** 默认只存元数据；开 Private Logging 至少 3 个月；开 Use of Inputs/Outputs（换 1% 折扣）则保留；Safety Retention 端点可保留
 - **人工审核：** 全部请求筛查 CSAM，被标记内容可保留供人工审核
-- **第三方 / 下游：** 每个请求转发给下游提供方；少量提示匿名采样用于公开排名分类
-- **存储地：** eu.openrouter.ai 可欧盟内处理；账户账单数据可能在美国
+- **第三方 / 下游：** 每个请求转发给下游提供方；少量提示匿名采样用于公开排名分类；隐私政策（2026-12-02）写明不向广告平台发送提示词/回复内容、API 密钥和支付卡信息，广告点击标识与转化记录最长保留 24 个月
+- **存储地：** 经 EU API（eu.openrouter.ai）发请求即视为选择在欧洲许可法域内处理（欧盟/EEA，另含英国、瑞士，以两国保有欧盟充分性认定为前提），不需要 Order Form 或企业合同（DPA 2026-12-02 版附录 A/B，2027-01-10 生效）；DPA 附录 B §3 要求不得经 US API 发送位于欧盟/EEA/英国/瑞士的数据主体的个人数据；账户账单数据可能在美国
 - **内容许可：** 用户保留 Input 权利；开提示日志后 §6.2 授予永久不可撤销许可（次级来源）
-- **其他泄露路径：** 2026-11-22 公告：研究人员发现部分推理供应商违反数据政策，下架 3 家、撤销 125 个端点 ZDR 资格；ZDR 是端点级、可被撤销
+- **其他泄露路径：** 2026-11-22 公告：研究人员发现部分推理供应商违反数据政策，下架 3 家、撤销 125 个端点 ZDR 资格；ZDR 是端点级、可被撤销；DPA（2027-01-10 生效）§2(f)：无 BAA 的 HIPAA 受保护健康信息、用于识别个人的基因/生物特征数据、完整支付卡号、账户口令等凭据不得发给 OpenRouter；其他敏感数据只能在 ZDR-only 路由下发送，且不开提示/聊天日志、关闭 Temporary Output Storage、不启用联网搜索/插件/工具
 - **安全配置：** 同时设 provider.zdr: true 与 data_collection: deny；不用 :free 端点；不开 Private Logging 与折扣换数据
-- **理由：** 内容必然交给下游第三方，默认可命中 Safety Retention 端点，免费端点更可能训练，开日志还触发永久许可，按高处理；强制 ZDR 后见下一行。
-- **来源：** https://openrouter.ai/docs/guides/privacy/data-collection ； https://openrouter.ai/docs/faq ； https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/
+- **理由：** 内容必然交给下游第三方，默认可命中 Safety Retention 端点，免费端点更可能训练，开日志还触发永久许可，按高处理；强制 ZDR 后见下一行。【2026-12-10 补充：按 2026-12-02 版隐私政策与 DPA 更新存储地、敏感数据限制，评级不变】
+- **来源：** https://openrouter.ai/docs/guides/privacy/data-collection ； https://openrouter.ai/docs/faq ； https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/ ； https://openrouter.ai/privacy ； https://openrouter.ai/data-processing-agreement
 
 #### OpenRouter — ZDR 强制（provider.zdr: true，建议叠加 data_collection: deny）
 
-- **默认风险 / 安全配置风险：** 中 / 中　**核实：** 已核实　**地区：** 国际　**条款日期：** 2026-11-22 事故公告
+- **默认风险 / 安全配置风险：** 中 / 中　**核实：** 已核实　**地区：** 国际　**条款日期：** 2026-11-22 事故公告；DPA 2026-12-02 版（2027-01-10 生效）
 - **是否用于训练：** 不训练
 - **退出方式：** 通过账户设置、guardrails 或单次请求参数强制
-- **保留期：** 供应商处理后不持久化；不覆盖应用自身日志、插件/工具、元数据与缓存
+- **保留期：** 供应商处理后不持久化；不覆盖应用自身日志、插件/工具、元数据与缓存；DPA（2027-01-10 生效）§1(x)、§2(d)(i) 明写：API 请求中送入联网搜索、插件或工具的部分不适用 ZDR；输出临时存储（Temporary Output Storage，最长 48 小时）可关闭
 - **人工审核：** CSAM 筛查仍覆盖 ZDR 流量
 - **第三方 / 下游：** 内容仍到达下游供应商并被处理
-- **存储地：** 可用 eu.openrouter.ai 限欧洲端点
+- **存储地：** 经 EU API（eu.openrouter.ai）发请求即视为选择在欧洲许可法域内处理（欧盟/EEA，另含英国、瑞士，以两国保有欧盟充分性认定为前提），不需要 Order Form 或企业合同（DPA 2026-12-02 版附录 A/B，2027-01-10 生效）；DPA 附录 B §3 要求不得经 US API 发送位于欧盟/EEA/英国/瑞士的数据主体的个人数据
 - **内容许可：** 用户保留 Input 权利
 - **其他泄露路径：** 2026-11 事故显示下游供应商政策执行不可全信，ZDR 资格可被撤下
-- **安全配置：** zdr: true + data_collection: deny + 欧盟端点；Business/Enterprise 用 guardrails 组织级强制
-- **理由：** 已强制 ZDR，但内容仍交给不受 OpenRouter 直接控制、且已发生违规事件的下游第三方，属中。
-- **来源：** https://openrouter.ai/docs/faq ； https://openrouter.ai/blog/insights/zero-data-retention/ ； https://openrouter.ai/blog/insights/model-routing/ ； https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/
+- **安全配置：** zdr: true + data_collection: deny + 欧盟端点（EU API）；处理未发表内容时不启用联网搜索、插件或工具（ZDR 不覆盖送入这些功能的内容），并关闭 Temporary Output Storage；Business/Enterprise 用 guardrails 组织级强制
+- **理由：** 已强制 ZDR，但内容仍交给不受 OpenRouter 直接控制、且已发生违规事件的下游第三方，属中。【2026-12-10 补充：DPA 明写 ZDR 不覆盖联网搜索/插件/工具，安全配置已补，评级不变】
+- **来源：** https://openrouter.ai/docs/faq ； https://openrouter.ai/blog/insights/zero-data-retention/ ； https://openrouter.ai/blog/insights/model-routing/ ； https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/ ； https://openrouter.ai/data-processing-agreement
 
 #### Perplexity — Enterprise Pro/Max / API
 

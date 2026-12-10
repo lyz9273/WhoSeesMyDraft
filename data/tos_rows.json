@@ -587,7 +587,9 @@
    "sources": [
     "https://openrouter.ai/docs/guides/privacy/data-collection",
     "https://openrouter.ai/docs/faq",
-    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "https://openrouter.ai/privacy",
+    "https://openrouter.ai/data-processing-agreement"
    ]
   },
   {
@@ -598,13 +600,14 @@
    "risk_default": "中",
    "risk_safe": "中",
    "training_default": "不训练",
-   "safe_config": "zdr: true + data_collection: deny + 欧盟端点；Business/Enterprise 用 guardrails 组织级强制",
+   "safe_config": "zdr: true + data_collection: deny + 欧盟端点（EU API）；处理未发表内容时不启用联网搜索、插件或工具（ZDR 不覆盖送入这些功能的内容），并关闭 Temporary Output Storage；Business/Enterprise 用 guardrails 组织级强制",
    "verification": "已核实",
    "sources": [
     "https://openrouter.ai/docs/faq",
     "https://openrouter.ai/blog/insights/zero-data-retention/",
     "https://openrouter.ai/blog/insights/model-routing/",
-    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+    "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "https://openrouter.ai/data-processing-agreement"
    ]
   },
   {
