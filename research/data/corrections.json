@@ -14,10 +14,12 @@
    "category": "科研平台·数据"
   },
   "Anthropic Claude|Free/Pro/Max（消费版）": {
-   "tier": "Free/Pro/Max/Ultra（消费版）"
+   "tier": "Free/Pro/Max/Ultra（消费版）",
+   "training_default": "默认用于训练：消费者条款第 4 节写明可用 Materials 训练模型，“unless you opt out of training through your account settings”（独立抽查已核实）；官方公告未写明弹窗默认值，第三方核查称 2025 年弹窗预设为开启"
   },
   "Claude Code（Anthropic）|个人版 Free/Pro/Max": {
-   "tier": "个人版 Free/Pro/Max/Ultra"
+   "tier": "个人版 Free/Pro/Max/Ultra",
+   "training_default": "默认用于训练：跟随消费账户的训练开关，消费者条款为“unless you opt out”的写法（独立抽查已核实）；该开关历史上曾默认开启"
   },
   "GitHub 平台|个人账号私有仓库": {
    "training_default": "静态私有内容不训练；经 Copilot 等 AI 功能处理的私有内容与交互数据默认可用于训练（D.4 授权 GitHub 及关联方含 Microsoft）",
