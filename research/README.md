@@ -2,7 +2,7 @@
 
 [中文](#中文) · [English summary](#english-summary)
 
-这是 WhoSeesMyDraft 的配套调研：逐条阅读了约 124 个 AI 产品（按版本和层级拆成 170 行）的服务条款、隐私政策和官方文档，以及 21 个会议、期刊和基金的审稿 AI 政策，判断把未发表的手稿、数据和代码交给它们会有多大风险。WhoSeesMyDraft 报告里的"条款风险"就来自这里。
+这是 WhoSeesMyDraft 的配套调研：逐条阅读了约 129 个 AI 产品（按版本和层级拆成 179 行）的服务条款、隐私政策和官方文档，以及 21 个会议、期刊和基金的审稿 AI 政策，判断把未发表的手稿、数据和代码交给它们会有多大风险。WhoSeesMyDraft 报告里的"条款风险"就来自这里。
 
 **核实日期：2026-12-09。** 条款变动很快，使用前请以官方原文为准。本调研不构成法律意见。
 
@@ -15,7 +15,7 @@
 | 文件 | 说明 |
 |---|---|
 | [`report.md`](report.md) | 完整报告：摘要、方法与评级标准、八类泄露路径、分类结论、审稿政策、使用建议、逐条附录 |
-| [`data/terms.csv`](data/terms.csv) / [`.json`](data/terms.json) | 170 行工具条款数据 |
+| [`data/terms.csv`](data/terms.csv) / [`.json`](data/terms.json) | 179 行工具条款数据 |
 | [`data/venue_policies.csv`](data/venue_policies.csv) / [`.json`](data/venue_policies.json) | 21 行会议、出版方、基金的审稿 AI 政策 |
 | [`data/corrections.json`](data/corrections.json) | 人工修正记录：哪些行被改过评级或措辞、为什么 |
 
@@ -72,7 +72,7 @@ The full report is in Chinese; this section summarises it, and the data files us
 
 ### What it is
 
-A clause-by-clause reading of the terms of service, privacy policies and official documentation of about 124 AI products (170 rows, split by plan or tier), plus the reviewer AI policies of 21 conferences, publishers and funders. The question: how risky is it to give these services unpublished manuscripts, data or code? WhoSeesMyDraft's "terms risk" ratings come from this study. **Verified as of 2026-12-09; not legal advice. The official terms prevail.**
+A clause-by-clause reading of the terms of service, privacy policies and official documentation of about 129 AI products (179 rows, split by plan or tier), plus the reviewer AI policies of 21 conferences, publishers and funders. The question: how risky is it to give these services unpublished manuscripts, data or code? WhoSeesMyDraft's "terms risk" ratings come from this study. **Verified as of 2026-12-09; not legal advice. The official terms prevail.**
 
 ### Five key findings
 
@@ -90,7 +90,7 @@ A clause-by-clause reading of the terms of service, privacy policies and officia
 
 ### Data
 
-`data/terms.csv` (170 rows) and `data/venue_policies.csv` (21 rows), also as JSON. Column meanings are in the table in the Chinese section above; cell values are in Chinese. Risk values are 高 / 中 / 低 / 未定 (high / medium / low / undetermined); verification values are 已核实 / 部分核实 / 次级来源 / 未核实 (verified / partly verified / secondary source / unverified). `data/corrections.json` records manual corrections and the reasons for them.
+`data/terms.csv` (179 rows) and `data/venue_policies.csv` (21 rows), also as JSON. Column meanings are in the table in the Chinese section above; cell values are in Chinese. Risk values are 高 / 中 / 低 / 未定 (high / medium / low / undetermined); verification values are 已核实 / 部分核实 / 次级来源 / 未核实 (verified / partly verified / secondary source / unverified). `data/corrections.json` records manual corrections and the reasons for them.
 
 ### Feedback, licence, citation
 

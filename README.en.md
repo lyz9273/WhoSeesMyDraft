@@ -28,7 +28,7 @@ Researchers use more and more AI tools, and many of them quietly send data out b
 
 WhoSeesMyDraft reads these settings locally and tells you which ones are still on and how to turn them off.
 
-> 📄 **Plus a terms-of-service study**: a clause-by-clause reading of the terms of about 124 AI products and the reviewer AI policies of 21 conferences, journals and funders, answering "which tools, on which plan, are safe for unpublished work". [Read the summary →](research/README.md#english-summary)
+> 📄 **Plus a terms-of-service study**: a clause-by-clause reading of the terms of about 129 AI products and the reviewer AI policies of 21 conferences, journals and funders, answering "which tools, on which plan, are safe for unpublished work". [Read the summary →](research/README.md#english-summary)
 
 <p align="center"><img src="docs/images/report-en.png" width="720" alt="Report screenshot: settings to change, sorted by severity, with a copyable opt-out command block"></p>
 <p align="center"><sub>Demo report (generated from fake data)</sub></p>
@@ -45,7 +45,7 @@ WhoSeesMyDraft reads these settings locally and tells you which ones are still o
 
 The tool checks local settings, but whether a service trains on your data is decided by its terms. So we also studied the terms, and the study lives in this repository:
 
-- **Scope**: about 124 AI products (chat assistants, APIs, coding, literature, writing, meetings, research platforms; 170 rows by plan), plus the reviewer AI policies of 21 conferences, publishers and funders
+- **Scope**: about 129 AI products (chat assistants, APIs, coding, literature, writing, meetings, research platforms; 179 rows by plan), plus the reviewer AI policies of 21 conferences, publishers and funders
 - **Method**: official terms, privacy policies, DPAs and help docs only; **rated by default state**, with a second rating for the safest configuration; every row links to the official text and states how well it was verified
 - **Verified as of**: 2026-12-09
 

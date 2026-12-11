@@ -73,7 +73,7 @@
       "pattern": "api\\.deepseek\\.com",
       "note": "条款默认可用于训练；App 里的“数据用于优化体验”开关不覆盖 API，API 没有退出开关。不要发送未发表内容。",
       "tos": [
-        "DeepSeek|网页版/App/国际 API（英文政策）",
+        "DeepSeek|国际开放平台 API（英文条款）",
         "DeepSeek|中国大陆开放平台API"
       ],
       "en": {

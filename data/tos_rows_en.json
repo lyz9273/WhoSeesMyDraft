@@ -14,7 +14,7 @@
  "Anthropic Claude|Free/Pro/Max/Ultra（消费版）": {
   "service": "Anthropic Claude",
   "tier": "Free/Pro/Max/Ultra (consumer)",
-  "training_default": "User's choice; used for training when on. Official announcement doesn't state whether default is on or off; third-party checks say the 2025 pop-up was pre-set to on",
+  "training_default": "Used for training by default: consumer terms §4 allow training on Materials \"unless you opt out of training through your account settings\" (independently spot-checked); the 2025 pop-up was reportedly pre-set to on",
   "safe_config": "Turn off the model-improvement toggle in Privacy Settings and verify it yourself; don't submit thumbs-up/down feedback"
  },
  "Anthropic Claude|Team/Enterprise/API/Gov/教育（商业版）": {
@@ -58,12 +58,6 @@
   "tier": "Work/school Entra account (EDP) / Azure OpenAI (Foundry Models)",
   "training_default": "Not used to train foundation LLMs; Azure OpenAI does not train without permission and is not available to OpenAI or other customers",
   "safe_config": "Use only work accounts; apply for Modified Abuse Monitoring on Azure; admins should be cautious enabling third-party models"
- },
- "DeepSeek|网页版/App/国际 API（英文政策）": {
-  "service": "DeepSeek",
-  "tier": "Web/App/international API (English policy)",
-  "training_default": "Used to train and improve models by default",
-  "safe_config": "On web/App, turn off \"数据用于优化体验\" (Use data to improve experience); international API users opt out by email and keep the receipt; don't input unpublished content"
  },
  "Elicit|个人版（elicit.com 网页，免费/付费）": {
   "service": "Elicit",
@@ -128,7 +122,7 @@
  "Claude Code（Anthropic）|个人版 Free/Pro/Max/Ultra": {
   "service": "Claude Code (Anthropic)",
   "tier": "Personal Free/Pro/Max/Ultra",
-  "training_default": "Follows the consumer account training toggle; trains when on; the toggle was historically on by default",
+  "training_default": "Used for training by default: follows the consumer account training toggle, under the consumer terms' \"unless you opt out\" wording (independently spot-checked); the toggle was historically on by default",
   "safe_config": "Turn off the model-improvement toggle; turn off telemetry; don't use /feedback, /bug, /share or survey sharing"
  },
  "Claude Code（Anthropic）|商业版（Team/Enterprise/API/第三方平台/Gov）": {
@@ -199,9 +193,9 @@
  },
  "TRAE（字节）|个人版": {
   "service": "TRAE (ByteDance)",
-  "tier": "Personal",
-  "training_default": "By default chat interactions (incl. code snippets and outputs) may be used for analysis, improvement and model training; codebase files themselves are not used for training",
-  "safe_config": "Sign in and turn on Privacy Mode; don't use cloud agent"
+  "tier": "Personal (mainland China, trae.cn)",
+  "training_default": "Usable by default: the user agreement allows your content to be used to train and optimize models; chats, code snippets and AI outputs are used unless Privacy Mode is on; codebase files themselves are not used for training",
+  "safe_config": "Stay signed in with Privacy Mode on; use local desktop features only, not web or cloud features; be careful with third-party models; don't send feedback or diagnostics"
  },
  "腾讯会议|AI 小助手 / 元宝纪要": {
   "service": "Tencent Meeting",
@@ -406,5 +400,23 @@
   "tier": "Mainland China open platform API",
   "training_default": "May train by default (after de-identification), unless otherwise agreed in writing (§7.2)",
   "safe_config": "Sign a written agreement with DeepSeek excluding training"
+ },
+ "DeepSeek|网页版/App（中英文政策）": {
+  "service": "DeepSeek",
+  "tier": "Web/App (Chinese and English policies)",
+  "training_default": "Used for training by default: both the Chinese and English terms and privacy policies allow de-identified inputs and outputs to be used to train models",
+  "safe_config": "Turn off \"Improve the model for everyone\" (Chinese UI: 数据用于优化体验); don't use share links; delete chats regularly; don't input unpublished work"
+ },
+ "DeepSeek|国际开放平台 API（英文条款）": {
+  "service": "DeepSeek",
+  "tier": "International open platform API (English terms)",
+  "training_default": "May be used for training by default: the API agreement is governed by the Terms of Use, whose §4.3 allows de-identified inputs and outputs to be used to improve services; the privacy policy lists model training as a purpose. No API-specific English privacy policy",
+  "safe_config": "Email privacy@deepseek.com to opt out of training and keep the reply; don't send unpublished work; for a no-training guarantee, self-host the open weights"
+ },
+ "TRAE 国际版（trae.ai）|个人版（免费/Pro 个人账户，非 Enterprise）": {
+  "service": "TRAE International (trae.ai)",
+  "tier": "Personal (Free/Pro individual accounts, not Enterprise)",
+  "training_default": "Usable by default: ToS §7 allows Your Content to train models of TRAE and its affiliates; chats, code snippets and AI outputs are used unless Privacy Mode is on; codebase files themselves are not used for training",
+  "safe_config": "Stay signed in with Privacy Mode on; use local desktop features only, not the web version, cloud agent or third-party deployments; don't send feedback"
  }
 }

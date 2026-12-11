@@ -1,6 +1,10 @@
 {
  "_note": "人工决策。replace: 新行替代旧行；drop: 删除；patch: 字段修订（patch 在合并后按原 service|tier 定位）。",
- "replace": {},
+ "replace": {
+  "DeepSeek|网页版/App（中英文政策）": [
+   "DeepSeek|网页版/App/国际 API（英文政策）"
+  ]
+ },
  "drop": [
   "Claude / Claude Code|个人版 Free/Pro/Max/Ultra（Ultra确认存在，$200/月）"
  ],
@@ -48,16 +52,6 @@
   },
   "Weights & Biases|Self-Managed（自管云 / 本地部署）": {
    "rationale": "数据在客户环境内，W&B 实际可接触面取决于遥测设置；独立抽查指出 MSA 4(a) 字面未限定为云端数据，签约时可要求明确排除。"
-  },
-  "DeepSeek|网页版/App/国际 API（英文政策）": {
-   "opt_out": "网页版/App 内可关闭：头像区域 > 设置 > 数据管理 > 关闭“数据用于优化体验”，关闭后输入输出不再用于模型训练（中文隐私政策 §六.2.1、§一.2）；也可发邮件至 privacy@deepseek.com。英文政策只写有权退出训练，未写开关位置；政策未写默认状态；国际 API 是否适用该开关未写明。是否追溯未在官方页面找到明确说明",
-   "safe_config": "网页版/App 关闭“数据用于优化体验”；国际 API 用户发邮件行使退出权并留存回执；不输入未发表内容",
-   "sources": [
-    "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-    "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
-    "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
-   ],
-   "rationale": "默认训练、账号存续期保留、无 ZDR、存储于中国，符合高(a)；关闭“数据用于优化体验”（或邮件退出）后仍为无期限保留、存储于中国，安全配置为中。【2026-12-09 更正：原写“无开关，只能发邮件”，中文隐私政策实有产品内开关】"
   },
   "Google Gemini|Gemini App 个人账号": {
    "training_default": "18 岁以上默认用聊天内容（含文字与上传）训练生成式 AI 模型；音频与 Gemini Live 视频/屏幕共享默认不用于训练",

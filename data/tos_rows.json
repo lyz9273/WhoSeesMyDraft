@@ -154,22 +154,6 @@
    ]
   },
   {
-   "service": "DeepSeek",
-   "tier": "网页版/App/国际 API（英文政策）",
-   "category": "对话助手",
-   "region": "中国",
-   "risk_default": "高",
-   "risk_safe": "中",
-   "training_default": "默认用于训练和改进模型",
-   "safe_config": "网页版/App 关闭“数据用于优化体验”；国际 API 用户发邮件行使退出权并留存回执；不输入未发表内容",
-   "verification": "已核实",
-   "sources": [
-    "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-    "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
-    "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
-   ]
-  },
-  {
    "service": "Qwen Chat（国际版）",
    "tier": "网页版消费版（qwen.ai / chat.qwen.ai）",
    "category": "对话助手",
@@ -1176,12 +1160,13 @@
    "region": "中国",
    "risk_default": "高",
    "risk_safe": "中",
-   "training_default": "默认聊天互动（含代码片段与输出）可用于分析、改进与模型训练；代码库文件本身不用于训练",
-   "safe_config": "登录并开启 Privacy Mode；不用云端 agent",
-   "verification": "部分核实",
+   "training_default": "默认可用：用户协议第七条写明可用你的内容“训练和优化模型”；隐私政策称服务数据在加密、去标识化后可用于评估、分析和模型训练；隐私模式文档称未开启时对话、代码片段、AI 输出可用于分析、产品优化和模型训练；代码库文件本身声明不用于训练",
+   "safe_config": "保持登录并开启隐私模式；只用桌面本地功能，不用 Web 端/云功能；谨慎选择第三方模型；不提交反馈与诊断",
+   "verification": "已核实",
    "sources": [
-    "https://www.trae.ai/privacy-policy?language=EN",
-    "https://docs.trae.ai/solo/privacy-mode"
+    "https://docs.trae.cn/ide_terms-of-service",
+    "https://docs.trae.cn/ide_privacy-policy",
+    "https://docs.trae.cn/ide/privacy-mode"
    ]
   },
   {
@@ -2541,6 +2526,174 @@
     "https://terms.alicdn.com/legal-agreement/terms/common_product_agreement/20260207131114217/20260207131114217.html",
     "https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud201902141711_54837.html",
     "https://www.alibabacloud.com/help/tc/model-studio/data-retention-policy"
+   ]
+  },
+  {
+   "service": "TRAE 国际版（trae.ai）",
+   "tier": "个人版（免费/Pro 个人账户，非 Enterprise）",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认可用：ToS §7 写明可用 Your Content 训练“我们及关联方”驱动服务的模型；Privacy Mode 文档称对话、代码片段与 AI 输出默认可用于分析、产品优化和模型训练；代码库文件本身声明不用于训练",
+   "safe_config": "保持登录并开启 Privacy Mode；只用桌面本地功能、不用网页版/云端 agent/第三方部署；不提交反馈",
+   "verification": "已核实",
+   "sources": [
+    "https://www.trae.ai/terms-of-service",
+    "https://www.trae.ai/privacy-policy?language=EN",
+    "https://docs.trae.ai/ide/privacy-mode",
+    "https://docs.trae.ai/solo/privacy-mode"
+   ]
+  },
+  {
+   "service": "Coze 国际版（coze.com）",
+   "tier": "个人/免费档（含 Premium 个人订阅）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "默认可用：隐私政策列明“训练和改进 AI 模型”为用途，User Content 含 prompt、聊天记录、上传文件；集团内实体可将其用于 AI 模型训练，训练后的模型可供集团使用；美国补充条款明写可用于训练大语言模型",
+   "safe_config": "未找到训练开关；只能不上传未发表内容、不发布 Bot、不用第三方插件/模型，或通过邮件行使 GDPR 反对权；广泛许可条款无法通过设置关闭",
+   "verification": "已核实",
+   "sources": [
+    "https://www.coze.com/open/docs/guides/terms_of_service",
+    "https://www.coze.com/open/docs/guides/policy",
+    "https://www.coze.com/open/docs/guides/dpa",
+    "https://www.coze.com/open/docs/guides/sub_processor"
+   ]
+  },
+  {
+   "service": "豆包海外版（Dola，原 Cici）",
+   "tier": "个人版（免费/个人订阅，非 Lark 企业接入）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认可用：训练 FAQ 称提问与生成回复可用于训练“我们及关联方”开发的模型，除非用户退出；隐私政策列明训练和改进 AI 模型；集团内可用于 AI 模型训练",
+   "safe_config": "设置中关闭模型训练与个性化开关；不启用第三方应用/浏览器插件；不提交反馈",
+   "verification": "已核实",
+   "sources": [
+    "https://www.dola.com/legal/privacy/en",
+    "https://www.dola.com/legal/trainingfaq/en",
+    "https://www.dola.com/legal/terms/en"
+   ]
+  },
+  {
+   "service": "WorkBuddy（腾讯，国内版）",
+   "tier": "个人版（国内站 workbuddy.cn，PC 端）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认使用：隐私指引写明会在加密、脱敏后用输入和输出“优化模型”，除非用户关闭体验优化计划（措辞为可随时关闭，即默认参与）",
+   "safe_config": "关闭体验优化计划和个性化推荐；可改用自定义模型（自带零留存 API Key）；不开电脑操控和远程控制",
+   "verification": "已核实",
+   "sources": [
+    "https://privacy.qq.com/document/preview/771d9a58551449e9a7e7445ebfe04966",
+    "https://rule.tencent.com/rule/202603180001",
+    "https://www.workbuddy.cn/"
+   ]
+  },
+  {
+   "service": "Lingma（国际版）",
+   "tier": "个人版（Alibaba Cloud 国际站账号登录，产品已并入 Qoder CN 系列）",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "默认不训练：国际站产品条款 4.56 称内容按用户目的、代用户处理，只有经单独同意才收集点赞、点踩、反馈（去标识化）用于改进；国际站 FAQ 同样称不存储代码",
+   "safe_config": "不同意反馈收集；团队版开启数据隐私模式；有驻留要求的先向厂商确认部署区域",
+   "verification": "已核实（国际站产品条款 4.56、会员协议、FAQ）；部署区域部分核实",
+   "sources": [
+    "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+    "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-membership-agreement",
+    "https://www.alibabacloud.com/help/en/lingma/support/faq",
+    "https://www.alibabacloud.com/help/en/lingma/introduction-of-lingma",
+    "https://marketplace.visualstudio.com/items?itemName=Alibaba-Cloud.tongyi-lingma"
+   ]
+  },
+  {
+   "service": "CodeBuddy（腾讯，国内版）",
+   "tier": "个人免费版（codebuddy.cn 插件、IDE、CLI）",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认使用：隐私声明写明在加密、脱敏后用输入和输出优化模型，可关闭体验优化计划；软件许可协议 9.4 要求个人免费版授予腾讯云全球、免费、非排他的使用权，把输入和对应输出用于模型服务优化",
+   "safe_config": "关闭体验优化计划，并通过客服书面拒绝 9.4 授权；用自带零留存 Key 的自定义模型；需要更严时改用企业版或私有化部署（条款未单独核实）",
+   "verification": "已核实",
+   "sources": [
+    "https://privacy.qq.com/document/preview/284d799a07164d09bfc7cedd0ec3e089",
+    "https://www.codebuddy.cn/agreement/",
+    "https://www.codebuddy.cn/home/"
+   ]
+  },
+  {
+   "service": "CodeBuddy（腾讯，国际版）",
+   "tier": "个人版（codebuddy.ai IDE、插件、CLI）",
+   "category": "编程工具",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "未见训练条款：DPSA 称代码和项目内容只用于提供 IDE 功能，且不为此永久存储；服务协议的内容许可限于运营和提供服务",
+   "safe_config": "不用协作或分享链接；敏感项目改用企业版（另有企业版服务协议和隐私协议，本批未核实）",
+   "verification": "已核实（服务协议、隐私模块、DPSA 模块）；服务区域和子处理方为部分核实",
+   "sources": [
+    "https://www.codebuddy.ai/document/term",
+    "https://www.codebuddy.ai/document/privacy-policy",
+    "https://www.codebuddy.ai/document/dpsa",
+    "https://www.tencentcloud.com/document/product/301/17345"
+   ]
+  },
+  {
+   "service": "DeepSeek",
+   "tier": "国际开放平台 API（英文条款）",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认可用于训练：英文《开放平台服务协议》本身未提训练，但声明为《DeepSeek Terms of Use》的具体协议；Terms of Use §4.3 允许在加密、去标识化前提下用输入输出开发/改进服务；英文隐私政策把“训练和改进机器学习模型”列为用途，关联公司参与“基础模型训练和优化”。英文版没有单独的开放平台隐私政策（en-US 对应 URL 返回 404），协议 §5.5 直接指向通用英文隐私政策",
+   "safe_config": "发邮件至 privacy@deepseek.com 要求停止把数据用于训练并留存回执；不提交未发表内容；需要不训练承诺时改用自托管开源权重",
+   "verification": "已核实",
+   "sources": [
+    "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+    "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+    "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+    "https://cdn.deepseek.com/policies/en-US/model-algorithm-disclosure.html",
+    "https://static.deepseek.com/faq/index.html?lang=en#/question/cooperation-agreement"
+   ]
+  },
+  {
+   "service": "DeepSeek",
+   "tier": "网页版/App（中英文政策）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认用于训练：中文用户协议和中文隐私政策写明，去标识化后可把输入及对应输出用于模型训练；英文 Terms of Use §4.3 和英文隐私政策同样把训练列为用途",
+   "safe_config": "关闭“数据用于优化体验”（英文界面为 “Improve the model for everyone”）；不用分享链接；定期删除对话；不输入未发表内容",
+   "verification": "已核实",
+   "sources": [
+    "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
+    "https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html",
+    "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+    "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
+   ]
+  },
+  {
+   "service": "Kimi（国际版）",
+   "tier": "个人版（kimi.ai 网页/App/浏览器扩展，中国大陆以外用户）",
+   "category": "对话助手",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认用于训练：ToS 授权平台用内容训练、评估、改进服务，前提是用户未退出；隐私政策把用户内容用于“训练和优化 AI 模型”列为用途，法律依据为正当利益或同意（视法域而定）",
+   "safe_config": "发邮件至 membership@moonshot.ai 退出训练（只对之后生效）；不提交反馈、不分享；删除对话或注销账号",
+   "verification": "已核实",
+   "sources": [
+    "https://www.kimi.ai/user/agreement/en/modelUse?version=v2",
+    "https://www.kimi.ai/user/agreement/en/userPrivacy?version=v2",
+    "https://www.kimi.com/user/agreement/en/userPrivacy?version=v2"
    ]
   },
   {
