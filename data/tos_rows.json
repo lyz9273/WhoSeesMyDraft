@@ -39,7 +39,7 @@
    "region": "国际",
    "risk_default": "高",
    "risk_safe": "中",
-   "training_default": "由用户选择；开启即用于训练。官方公告未写明默认开或关，第三方核查称 2025 年弹窗预设为开启",
+   "training_default": "默认用于训练：消费者条款第 4 节写明可用 Materials 训练模型，“unless you opt out of training through your account settings”（独立抽查已核实）；官方公告未写明弹窗默认值，第三方核查称 2025 年弹窗预设为开启",
    "safe_config": "Privacy Settings 关闭改进模型开关并亲眼确认；不提交点赞/点踩反馈",
    "verification": "已核实",
    "sources": [
@@ -191,12 +191,15 @@
    "region": "中国",
    "risk_default": "中",
    "risk_safe": "低",
-   "training_default": "默认不训练，除非另行同意（Product Terms §4.48，次级来源转述）",
-   "safe_config": "选非大陆区域、按工作区申请 ZDR、避开第三方厂商模型",
-   "verification": "部分核实",
+   "training_default": "默认不训练：国际站 Product Terms v3.8.0 §4.48 原话含义为未经单独同意不会用 Member Content 开发或改进模型；数据保留政策页亦称未经授权不会用输入、输出、文件训练、微调或改进任何基础模型",
+   "safe_config": "选非中国内地区域，经客户经理为工作区开 ZDR，只调 ZDR 支持列表内的阿里云自有模型，避开第三方模型和 RAG/批量/Agent 功能；被拦截内容仍可能留存 2 年",
+   "verification": "已核实（Product Terms v3.8.0 §4.48、数据保留政策英文与繁中版、会员协议原文）",
    "sources": [
+    "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+    "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy",
     "https://www.alibabacloud.com/help/tc/model-studio/data-retention-policy",
-    "https://privacywatch.wyrdwerk.com/p/alibaba-qwen（次级）"
+    "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-membership-agreement",
+    "https://www.alibabacloud.com/help/en/model-studio/related-agreements"
    ]
   },
   {
@@ -550,7 +553,7 @@
    "region": "国际",
    "risk_default": "高",
    "risk_safe": "中",
-   "training_default": "随消费账户训练开关，开启时训练；该开关历史上曾默认开启",
+   "training_default": "默认用于训练：跟随消费账户的训练开关，消费者条款为“unless you opt out”的写法（独立抽查已核实）；该开关历史上曾默认开启",
    "safe_config": "关闭改进模型开关；关闭遥测；不用 /feedback、/bug、/share 与调查分享",
    "verification": "已核实",
    "sources": [
@@ -2056,7 +2059,7 @@
    "service": "阿里悟空",
    "tier": "国际版（DingTalk Singapore）",
    "category": "编程工具",
-   "region": "国际",
+   "region": "中国",
    "risk_default": "高",
    "risk_safe": "中",
    "training_default": "条款许可明文含“视设置”训练、开发模型的用途；默认值未在官方页面找到明确说明",
@@ -2100,7 +2103,7 @@
    "service": "Qoder",
    "tier": "国际版（个人）",
    "category": "编程工具",
-   "region": "国际",
+   "region": "中国",
    "risk_default": "高",
    "risk_safe": "中",
    "training_default": "默认可将去标识化用户内容（输入和输出）用于研究、开发和改进；CLI 隐私开关默认为共享",
@@ -2116,7 +2119,7 @@
    "service": "Qoder",
    "tier": "国际版 Teams / Enterprise",
    "category": "编程工具",
-   "region": "国际",
+   "region": "中国",
    "risk_default": "中",
    "risk_safe": "中",
    "training_default": "管理员可强制隐私模式；默认值未在官方页面找到明确说明",
@@ -2458,7 +2461,7 @@
    "service": "Kimi API（Moonshot AI PTE）",
    "tier": "国际开放平台（platform.kimi.ai）",
    "category": "API·推理",
-   "region": "国际",
+   "region": "中国",
    "risk_default": "高",
    "risk_safe": "中",
    "training_default": "ToS §4 可用内容开发和改进服务；国际版隐私政策写明不适用于开放平台企业客户数据处理，并提供退出训练途径；帮助页称 API 不训练",
@@ -2498,6 +2501,83 @@
     "https://docs.volcengine.com/docs/ark/use-mlp-inference-service?lang=zh",
     "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-ai-service-rules-and-disclaimer?lang=zh",
     "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement?lang=zh"
+   ]
+  },
+  {
+   "service": "阿里云百炼（中国站）",
+   "tier": "按量计费 API（大模型服务平台百炼）",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "中",
+   "training_default": "默认不训练：服务协议 6.2.5 称未获授权不会用对话数据训练模型（Coding Plan / Token Plan 个人版另有默认授权，见单独一行）",
+   "safe_config": "只用按量计费 API，不用 Token Plan 个人版 / Coding Plan；只调阿里云自有模型，避开三方模型；无 ZDR 可开，保留与人工审核仍无法关闭",
+   "verification": "已核实（服务协议、隐私说明页、内容安全页、三方模型清单、阿里云隐私政策原文）；审核日志保留期未核实",
+   "sources": [
+    "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html",
+    "https://help.aliyun.com/zh/model-studio/related-agreements",
+    "https://help.aliyun.com/zh/model-studio/privacy-notice",
+    "https://help.aliyun.com/zh/model-studio/content-security",
+    "https://terms.alicdn.com/legal-agreement/terms/common_product_agreement/20260207131114217/20260207131114217.html",
+    "https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud201902141711_54837.html",
+    "https://www.alibabacloud.com/help/tc/model-studio/data-retention-policy"
+   ]
+  },
+  {
+   "service": "阿里云百炼（中国站）",
+   "tier": "Coding Plan / Token Plan 个人版（订阅）",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "中",
+   "training_default": "默认用于模型优化：服务协议 5.2.2 规定 Token Plan 个人版 / Coding Plan 使用期间，输入输出默认授权阿里云及关联公司用于服务改进与模型优化（团队版不含）",
+   "safe_config": "改用按量计费 API 或 Token Plan 团队版；只调阿里云自有模型",
+   "verification": "已核实（服务协议、隐私说明页、内容安全页、三方模型清单、阿里云隐私政策原文）；审核日志保留期未核实",
+   "sources": [
+    "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html",
+    "https://help.aliyun.com/zh/model-studio/related-agreements",
+    "https://help.aliyun.com/zh/model-studio/privacy-notice",
+    "https://help.aliyun.com/zh/model-studio/content-security",
+    "https://terms.alicdn.com/legal-agreement/terms/common_product_agreement/20260207131114217/20260207131114217.html",
+    "https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud201902141711_54837.html",
+    "https://www.alibabacloud.com/help/tc/model-studio/data-retention-policy"
+   ]
+  },
+  {
+   "service": "智谱开放平台（bigmodel.cn）",
+   "tier": "国内开放平台 API",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "中",
+   "risk_safe": "低",
+   "training_default": "默认不训练：《用户协议》§七.2 与《隐私政策》§二(七)4 均写明原则上未经用户单独同意，不将用户数据用于模型训练或优化；例外为安全审核、排障/处理反馈、不关联身份的聚合统计分析",
+   "safe_config": "使用标准 API（不用 Batch/File API、托管智能体）；不提交反馈；在 MaaS 控制台申请开通“数据内容不留存”并取得书面确认（该功能仅有次级来源，官方文档未见）",
+   "verification": "已核实（用户协议、隐私政策、服务协议、内容安全文档原文直接读取）；“数据内容不留存”为次级来源（凤凰网转载 IT之家、21世纪经济报道，2026-09-20）",
+   "sources": [
+    "https://docs.bigmodel.cn/cn/terms/user-agreement",
+    "https://docs.bigmodel.cn/cn/terms/privacy-policy",
+    "https://docs.bigmodel.cn/cn/terms/service-agreement",
+    "https://docs.bigmodel.cn/cn/guide/platform/securityaudit",
+    "https://docs.bigmodel.cn/cn/update/new-releases",
+    "https://tech.ifeng.com/c/8waDqBCShbX"
+   ]
+  },
+  {
+   "service": "MiniMax 开放平台",
+   "tier": "国内开放平台 API（platform.minimaxi.com）",
+   "category": "API·推理",
+   "region": "中国",
+   "risk_default": "高",
+   "risk_safe": "高",
+   "training_default": "默认可用于优化：《用户协议》§6.3 写明在加密、去标识化且无法重新识别个人的前提下，可将服务收集的输入及对应输出用于服务优化、统计分析、问题排查、安全风控；§5.4 称为提供服务和提升算法服务之目的访问和处理客户数据。条款写的是“服务的优化”，未单独写“模型训练”，但未排除训练",
+   "safe_config": "官方页面未找到关闭优化用途或零留存的配置；只能通过商务签订书面协议（数据隐私和安全协议/订单）排除§6.3 用途，否则不要提交未发表内容",
+   "verification": "已核实（内置浏览器直接读取用户协议、隐私政策全文；platform.minimaxi.com 的协议页 302 跳转到 platform.minimax.cn）；人工审核未核实",
+   "sources": [
+    "https://platform.minimaxi.com/protocol/user-agreement",
+    "https://platform.minimaxi.com/protocol/privacy-policy",
+    "https://platform.minimax.cn/protocol/user-agreement",
+    "https://platform.minimax.cn/protocol/privacy-policy",
+    "https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124"
    ]
   }
  ]
