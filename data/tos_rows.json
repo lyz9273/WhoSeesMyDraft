@@ -2417,7 +2417,7 @@
    "region": "国际",
    "risk_default": "中",
    "risk_safe": "低",
-   "training_default": "不用类通信内容训练（§10.2），但账户设置授权的情况除外",
+   "training_default": "默认不训练：条款 §10.2 写明不用通信类内容（音频、视频、聊天、共享文件等）训练 AI 模型；账户所有者或管理员在设置里授权的除外",
    "safe_config": "管理员确认未开启任何授权AI训练或数据共享的设置，必要时关闭第三方模型",
    "verification": "已核实",
    "sources": [

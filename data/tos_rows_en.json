@@ -380,7 +380,7 @@
  "Zoom AI Companion|付费账户": {
   "service": "Zoom AI Companion",
   "tier": "Paid accounts",
-  "training_default": "Communications-like content not used for training (§10.2), except where authorized in account settings",
+  "training_default": "No training by default: Terms §10.2 say communications-like content (audio, video, chat, shared files) is not used to train AI models, unless the account owner or an admin grants permission in settings",
   "safe_config": "Admin confirms no settings authorizing AI training or data sharing are on; turn off third-party models if needed"
  },
  "Kimi API（月之暗面）|中国开放平台（platform.kimi.com）": {
